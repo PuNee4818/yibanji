@@ -6,7 +6,19 @@ import Icon from '../components/Icon.astro';
 import { book, articleUrl } from '../lib/book';
 import { genreOf, genreNames } from '../lib/presentation';
 const prefaces = book.articles.filter((a) => a.category === '卷首');
+const volumeInks = [
+  '#9a4433',
+  '#7c6a4a',
+  '#5f7359',
+  '#6d5a72',
+  '#4f6875',
+  '#8a5a3c',
+  '#59634f',
+  '#7d5a52',
+  '#6a6255',
+];
 const descriptions: Record<string, string> = {
+  卷首: '开卷之前，先说几句。',
   故园: '旧日校园，纸上重逢。',
   笑谈: '日子里的笑声与荒唐。',
   诗笺: '有些心事，只写成诗。',
@@ -14,15 +26,13 @@ const descriptions: Record<string, string> = {
   迷梦: '梦醒了，故事还在。',
   天外: '地球以外，故事照常。',
   剪刀: '同一个世界，各有各的讲法。',
+  卷末: '合上书之前，再留一页。',
 };
 ---
 
 <Layout>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">
-        <span class="red-dot"></span> 一班集
-      </p>
       <h1>
         各有笔墨，
         <br />
@@ -38,9 +48,9 @@ const descriptions: Record<string, string> = {
           翻开文集 <Icon name="arrow" size={18} />
         </a>
         <a class="button" href="/write/">
-          写一篇文章 ↗
+          写一篇文章
         </a>
-        <span class="muted">九卷 · 五十四篇</span>
+        <span class="muted">{book.categories.length} 卷 · {book.articles.length} 篇</span>
       </div>
     </div>
     <HeroArt />
@@ -48,8 +58,8 @@ const descriptions: Record<string, string> = {
   <section class="reading-return" data-continue-reading hidden aria-label="继续上次阅读"></section>
   <section class="preface-strip" aria-label="三篇序言">
     <div class="preface-label">
-      <span class="eyebrow">开卷之前</span>
       <h2>开卷三序</h2>
+      <p>三位作者，三种开场。</p>
     </div>
     {prefaces.map((a, i) => (
       <a href={articleUrl(a)} class="preface-link">
@@ -65,13 +75,12 @@ const descriptions: Record<string, string> = {
   <section class="home-reading">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">本周阅读</p>
-        <h2>这几篇，不妨读读</h2>
+        <h2>先从这三篇读起</h2>
       </div>
-      <a href="/catalog/">全部作品 ↗</a>
+      <a href="/catalog/">全部 {book.articles.length} 篇 →</a>
     </div>
     <p class="muted small" data-hot-caption>
-      先读这几篇，看看哪篇合你心意。
+      先读这三篇，看看哪篇合你口味。
     </p>
     <div class="hot-works" data-hot-works>
       {['a03', 'a10', 'tianhuaban'].map((id, i) => {
@@ -87,7 +96,7 @@ const descriptions: Record<string, string> = {
             <span class="work-excerpt">
               {(a.body[0] ?? a.chapters?.[0]?.body[0] ?? '').slice(0, 60)}…
             </span>
-            <span class="text-link">开始阅读 ↗</span>
+            <span class="text-link">开始阅读 →</span>
           </a>
         );
       })}
@@ -97,24 +106,35 @@ const descriptions: Record<string, string> = {
   <section class="volume-section">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">循卷而读</p>
-        <h2>各有天地</h2>
+        <h2>九卷，各有天地</h2>
       </div>
-      <span class="muted">从故园，走向天外</span>
+      <span class="muted">{book.categories.length} 卷 · {book.articles.length} 篇</span>
     </div>
     <div class="volume-grid">
       {book.categories
         .filter((c) => descriptions[c.name])
         .map((c, i) => (
-          <a class="volume-card" href={'/catalog/#' + c.id}>
+          <a
+            class="volume-card"
+            href={'/catalog/#' + c.id}
+            style={`--vol: ${volumeInks[i % volumeInks.length]}`}
+          >
             <span class="number">0{i + 1}</span>
             <div>
               <h3>{c.name}</h3>
               <p>{descriptions[c.name]}</p>
             </div>
-            <span class="volume-meta">{c.articles.length} 篇 ↗</span>
+            <span class="volume-meta">{c.articles.length} 篇</span>
           </a>
         ))}
+      <a class="volume-card volume-card-open" href="/submissions/">
+        <span class="number" aria-hidden="true">＋</span>
+        <div>
+          <h3>卷外</h3>
+          <p>后来写的，也收在这里。</p>
+        </div>
+        <span class="volume-meta">持续更新</span>
+      </a>
     </div>
   </section>
   <section data-home-bookmarks hidden>
@@ -141,8 +161,10 @@ const descriptions: Record<string, string> = {
       <h2>最近的讨论</h2>
       <a href="/community/?tab=latest">最近讨论 →</a>
     </div>
-    <div data-recent-discussions class="recent-grid">
-      正在加载讨论…
+    <div data-recent-discussions class="recent-grid" aria-busy="true">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
     </div>
   </section>
   <script>

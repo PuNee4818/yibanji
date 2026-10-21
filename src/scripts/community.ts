@@ -217,11 +217,22 @@ async function initializeCommunity() {
         p_page: 0,
       });
       recent.replaceChildren();
+      recent.setAttribute('aria-busy', 'false');
       for (const row of rows.slice(0, 3))
         recent.append(discussionCard(row, user?.id, async () => location.reload()));
       if (!rows.length) recent.textContent = '还没有新的讨论，读完一篇来聊两句吧。';
     } catch {
-      recent.textContent = '最近讨论暂时无法加载。';
+      recent.replaceChildren();
+      recent.setAttribute('aria-busy', 'false');
+      const note = document.createElement('p');
+      note.className = 'recent-error';
+      note.textContent = '最近讨论暂时无法加载。';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = '重试';
+      retry.addEventListener('click', () => location.reload());
+      note.append(retry);
+      recent.append(note);
     }
   }
   const post = document.querySelector<HTMLElement>('[data-post-id]');

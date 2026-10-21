@@ -25,21 +25,24 @@
 .search-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  align-items: center;
+  gap: 14px 18px;
   margin-bottom: 20px;
 }
 .search-filters label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   font-size: 12px;
   color: var(--muted);
 }
 .search-filters select {
-  background: transparent;
-  border-color: transparent;
-  min-height: 40px;
-  padding: 6px 10px;
+  background-color: var(--raised);
+  border-color: var(--line);
+  min-height: 36px;
+  padding: 5px 34px 5px 12px;
+  font-size: 12.5px;
+  border-radius: 999px;
 }
 .search-workspace {
   display: grid;
@@ -115,15 +118,37 @@ mark {
 }
 .search-history {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 12px 0 24px;
 }
+.search-history:not(:empty)::before {
+  content: '最近搜索';
+  flex-basis: 100%;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
 .search-history button {
-  font-size: 12px;
-  min-height: 36px;
-  border-radius: 20px;
-  padding: 7px 13px;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.search-history button:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: transparent;
+}
+.search-history .quiet-button {
+  border: 0;
+  padding-inline: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 #search-dialog {
   width: min(960px, calc(100vw - 32px));
@@ -181,4 +206,36 @@ mark {
   .search-row button {
     padding-inline: 16px;
   }
+}
+
+.search-starters {
+  margin: 2px 0 28px;
+}
+.search-starters-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.search-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.search-chips button {
+  min-height: 34px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  background: var(--panel);
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.search-chips button:hover {
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--accent);
+}
+.search-chips > span {
+  font-size: 12px;
+  color: var(--muted);
 }

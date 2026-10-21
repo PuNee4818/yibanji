@@ -53,7 +53,7 @@ const headings = item
                 </ol>
               </div>
               <a href={'/u/' + encodeURIComponent(item.username) + '/?stream=works'}>
-                作者的其他作品 ↗
+                作者的其他作品 →
               </a>
             </nav>
           </details>
@@ -69,7 +69,7 @@ const headings = item
           <div class="submission-card-foot">
             <div class="author-identity">
               <a class="submission-author" href={'/u/' + encodeURIComponent(item.username) + '/'}>
-                {item.display_name} ↗
+                {item.display_name} →
               </a>
               {item.level && (
                 <span class="level-badge" data-level={normalizedLevel(item.level)}>
@@ -117,7 +117,7 @@ const headings = item
           <div class="section-heading">
             <h2>继续翻一页</h2>
             <a href={'/u/' + encodeURIComponent(item.username) + '/?stream=works'}>
-              这位作者的其他作品 ↗
+              这位作者的其他作品 →
             </a>
           </div>
           <div class="submission-grid" data-related-works aria-live="polite">
@@ -128,7 +128,7 @@ const headings = item
           </noscript>
           <div class="submission-actions">
             <a href="/submissions/">浏览更多作品 →</a>
-            <a href="/write/">也写下一篇 ↗</a>
+            <a href="/write/">也写下一篇 →</a>
           </div>
         </section>
       </ReaderFrame>

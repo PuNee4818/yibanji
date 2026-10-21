@@ -140,7 +140,7 @@ function render() {
           : '这里还没有撤回的作品。',
       '想好了可以发表，没写完就先存着。',
     );
-    empty.append(link('开始写作 ↗', '/write/', 'button'));
+    empty.append(link('开始写作 →', '/write/', 'button'));
     list.append(empty);
   }
 }

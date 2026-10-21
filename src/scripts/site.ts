@@ -21,6 +21,13 @@ function legacyRoute() {
 legacyRoute();
 window.addEventListener('hashchange', legacyRoute);
 
+// The shortcut works with Ctrl or Cmd; show the key the reader actually has.
+if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+  document
+    .querySelectorAll<HTMLElement>('[data-search-kbd]')
+    .forEach((el) => (el.textContent = 'Ctrl K'));
+}
+
 document.querySelector('[data-share]')?.addEventListener('click', async () => {
   try {
     const url = new URL(location.href);

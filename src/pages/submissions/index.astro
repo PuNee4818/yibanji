@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SubmissionDiscovery from '../../components/SubmissionDiscovery.astro';
-import SubmissionArt from '../../components/SubmissionArt.astro';
+import SubmissionPlate from '../../components/SubmissionPlate.astro';
 import { submissionGenres, submissionTags } from '../../lib/submissions';
 ---
 
@@ -11,9 +11,7 @@ import { submissionGenres, submissionTags } from '../../lib/submissions';
 >
   <section class="submission-masthead">
     <div>
-      <p class="eyebrow">
-        <span class="red-dot"></span> 一班集 · 自由投稿
-      </p>
+      <p class="eyebrow">自由投稿</p>
       <h1>
         还有些话，
         <br />
@@ -26,25 +24,24 @@ import { submissionGenres, submissionTags } from '../../lib/submissions';
       </p>
       <div class="submission-actions">
         <a class="button primary" href="/write/">
-          写一篇文章 ↗
+          写一篇文章 →
         </a>
         <a href="/me/writing/">我的创作 →</a>
       </div>
     </div>
-    <SubmissionArt />
+    <SubmissionPlate />
   </section>
   <SubmissionDiscovery />
   <section class="submission-discovery" aria-labelledby="submission-feed-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">读点新的</p>
-        <h2 id="submission-feed-title">刚落在纸上的文字</h2>
+        <h2 id="submission-feed-title">最新来稿</h2>
       </div>
       <button type="button" data-submission-random class="quiet-button">
-        偶遇一篇 ↗
+        偶遇一篇 →
       </button>
     </div>
-    <nav class="submission-feed-tabs" aria-label="作品动态">
+    <nav class="submission-feed-tabs segmented" aria-label="作品动态">
       <button data-feed-tab="latest" aria-pressed="true">
         最新发表
       </button>
@@ -86,14 +83,6 @@ import { submissionGenres, submissionTags } from '../../lib/submissions';
             {submissionTags.map((tag) => (
               <option>{tag}</option>
             ))}
-          </select>
-        </label>
-        <label>
-          排序
-          <select name="sort">
-            <option value="latest">最新发表</option>
-            <option value="popular">近期受欢迎</option>
-            <option value="following">我关注的</option>
           </select>
         </label>
         <label class="submission-short">

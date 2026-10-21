@@ -21,7 +21,7 @@ test('independent submissions and comfortable guest writing retain poetry, draft
     path: `tmp/ux-review/submissions-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.getByRole('link', { name: '写一篇文章 ↗', exact: true }).first().click();
+  await page.getByRole('link', { name: '写一篇文章 →', exact: true }).first().click();
   await expect(page.locator('#writing-title')).toBeEnabled();
   await page.getByLabel('文章标题', { exact: true }).fill('把晚风装进信里');
   const poem =

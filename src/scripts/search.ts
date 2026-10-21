@@ -98,6 +98,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
   const preview = panel.querySelector<HTMLElement>('[data-search-preview]')!;
   const previewBody = panel.querySelector<HTMLElement>('[data-preview-body]')!;
   const historyBox = panel.querySelector<HTMLElement>('[data-search-history]')!;
+  const starters = panel.querySelector<HTMLElement>('[data-search-starters]');
   const full = panel.dataset.full === 'true';
   let version = 0;
   let controller: AbortController | undefined;
@@ -170,7 +171,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
       highlight(p, result.text, query);
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = '预览 ↗';
+      button.textContent = '预览';
       button.setAttribute('aria-label', '预览 ' + result.title);
       button.addEventListener('click', () => {
         selectedTrigger = button;
@@ -238,6 +239,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     remoteMore = false;
     more.hidden = true;
     genre.disabled = !['works', 'all', 'submissions'].includes(source.value);
+    if (starters) starters.hidden = !!query;
     if (!query) {
       state.textContent = '输入几个字，从这里找起。';
       if (full) historyReplace();
@@ -423,6 +425,13 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     remember();
     void search();
   });
+  panel.querySelectorAll<HTMLButtonElement>('[data-search-suggest]').forEach((button) =>
+    button.addEventListener('click', () => {
+      input.value = button.dataset.searchSuggest ?? '';
+      clearTimeout(debounce);
+      void search();
+    }),
+  );
   for (const select of [source, genre]) select.addEventListener('change', () => void search());
   more.addEventListener('click', () => {
     remotePage++;

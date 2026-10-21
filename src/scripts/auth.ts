@@ -149,6 +149,38 @@ if (authForm) {
   authForm.querySelector('button')!.disabled = false;
   document.querySelector('#auth-message')!.textContent = '';
 }
+const authModeInputs = authForm?.querySelectorAll<HTMLInputElement>('input[name="mode"]');
+function syncAuthMode() {
+  if (!authForm) return;
+  const signup = authForm.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value === 'signup';
+  const password = authForm.querySelector<HTMLInputElement>('input[name="password"]');
+  const hint = authForm.querySelector<HTMLElement>('[data-auth-hint]');
+  if (password) password.autocomplete = signup ? 'new-password' : 'current-password';
+  if (hint)
+    hint.textContent = signup
+      ? '至少 8 位。注册后可能需要查收邮件完成确认。'
+      : '使用邮箱和密码登录。忘记密码可以在下方重设。';
+}
+authModeInputs?.forEach((input) => input.addEventListener('change', syncAuthMode));
+syncAuthMode();
+authForm?.querySelector<HTMLButtonElement>('[data-auth-forgot]')?.addEventListener('click', async () => {
+  if (!authForm) return;
+  const emailInput = authForm.querySelector<HTMLInputElement>('input[name="email"]')!;
+  const message = document.querySelector('#auth-message')!;
+  const email = emailInput.value.trim();
+  if (!email) {
+    message.textContent = '先填写邮箱，再点“忘记密码”。';
+    emailInput.focus();
+    return;
+  }
+  message.textContent = '正在发送重设邮件…';
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: new URL('/auth/', location.origin).href,
+  });
+  message.textContent = error
+    ? friendlyError(error)
+    : '如果这个邮箱注册过，重设链接已经发出，请查收。';
+});
 authForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = new FormData(authForm);

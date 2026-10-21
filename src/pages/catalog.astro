@@ -2,41 +2,64 @@
 import Layout from '../layouts/Layout.astro';
 import ArticleList from '../components/ArticleList.astro';
 import { book } from '../lib/book';
+const volumeInks = [
+  '#9a4433',
+  '#7c6a4a',
+  '#5f7359',
+  '#6d5a72',
+  '#4f6875',
+  '#8a5a3c',
+  '#59634f',
+  '#7d5a52',
+  '#6a6255',
+];
 ---
 
 <Layout title="目录">
   <header class="page-head">
-    <p class="eyebrow">九卷 · 五十四篇</p>
+    <p class="eyebrow">{book.categories.length} 卷 · {book.articles.length} 篇</p>
     <h1>一班集目录</h1>
     <p>从故园出发，向天外行去。</p>
   </header>
-  <div class="catalog-filter" aria-label="按文体筛选">
-    <button data-genre-filter="" aria-pressed="true">
-      全部
-    </button>
-    <button data-genre-filter="poetry" aria-pressed="false">
-      诗歌
-    </button>
-    <button data-genre-filter="essay" aria-pressed="false">
-      散文
-    </button>
-    <button data-genre-filter="story" aria-pressed="false">
-      短篇小说
-    </button>
-    <button data-genre-filter="novel" aria-pressed="false">
-      长篇小说
-    </button>
+  <div class="catalog-controls">
+    <div class="catalog-filter" aria-label="按文体筛选">
+      <button data-genre-filter="" aria-pressed="true">
+        全部
+      </button>
+      <button data-genre-filter="poetry" aria-pressed="false">
+        诗歌
+      </button>
+      <button data-genre-filter="essay" aria-pressed="false">
+        散文
+      </button>
+      <button data-genre-filter="story" aria-pressed="false">
+        短篇小说
+      </button>
+      <button data-genre-filter="novel" aria-pressed="false">
+        长篇小说
+      </button>
+    </div>
+    <p data-catalog-count class="catalog-count" role="status">
+      共 {book.articles.length} 篇作品
+    </p>
   </div>
-  <p data-catalog-count class="muted small" role="status"></p>
-  <nav class="tabs" aria-label="卷目">
+  <nav class="tabs catalog-volumes" aria-label="卷目">
     {book.categories.map((c) => (
       <a href={`#${c.id}`}>{c.name}</a>
     ))}
   </nav>
   <div class="catalog-grid">
-    {book.categories.map((c) => (
-      <section id={c.id} data-volume={c.name}>
-        <h2>{c.name}</h2>
+    {book.categories.map((c, i) => (
+      <section
+        id={c.id}
+        data-volume={c.name}
+        style={`--vol: ${volumeInks[i % volumeInks.length]}`}
+      >
+        <h2>
+          <span class="volume-no">{String(i + 1).padStart(2, '0')}</span>
+          {c.name}
+          <span class="volume-count">{c.articles.length} 篇</span>
+        </h2>
         <ArticleList articles={book.articles.filter((a) => a.category === c.name)} />
       </section>
     ))}

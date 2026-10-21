@@ -41,9 +41,11 @@ if (root) {
         [s.view_count, '次阅读'],
         [s.like_count, '人点赞'],
         [s.bookmark_count, '人收藏'],
-        [s.egg_count, '枚臭鸡蛋'],
         [s.comment_count, '条评论'],
+        [s.egg_count, '枚臭鸡蛋'],
       ] as const) {
+        // 零计数只会告诉读者“这里没人”，不如不显示。
+        if (value === 0 && label !== '次阅读') continue;
         const row = document.createElement('span');
         row.className = 'article-stat';
         const count = document.createElement('strong');
@@ -97,14 +99,16 @@ if (root) {
   }
   like.addEventListener('click', () => void change('like', like));
   bookmark.addEventListener('click', () => void change('bookmark', bookmark));
-  root.querySelector('[data-egg-open]')!.addEventListener('click', () => {
-    if (!user) {
-      login();
-      return;
-    }
-    dialog.showModal();
-    void refresh().catch((e) => announce(e.message));
-  });
+  document.querySelectorAll<HTMLElement>('[data-egg-open]').forEach((trigger) =>
+    trigger.addEventListener('click', () => {
+      if (!user) {
+        login();
+        return;
+      }
+      dialog.showModal();
+      void refresh().catch((e) => announce(e.message));
+    }),
+  );
   let pending: { key: string; quantity: number } | null = null;
   form.querySelectorAll<HTMLButtonElement>('[data-quantity]').forEach((button) =>
     button.addEventListener('click', () => {

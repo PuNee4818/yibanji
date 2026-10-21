@@ -103,8 +103,9 @@ export function discussionCard(
   const menu = document.createElement('details');
   menu.className = 'discussion-overflow';
   const summary = document.createElement('summary');
-  summary.textContent = '···';
+  summary.textContent = '⋯';
   summary.setAttribute('aria-label', '更多讨论操作');
+  summary.setAttribute('title', '更多操作');
   const menuItems = document.createElement('div');
   menu.append(summary, menuItems);
   const login = () => {
@@ -232,7 +233,12 @@ export function discussionCard(
   }
   const link = document.createElement('a');
   link.href = discussionUrl(item);
-  link.textContent = item.kind === 'post' ? '评论 ' + item.reply_count + ' →' : '查看原文评论 →';
+  link.textContent =
+    item.kind === 'post'
+      ? item.reply_count
+        ? '评论 ' + item.reply_count + ' →'
+        : '来说第一句 →'
+      : '查看原文评论 →';
   actions.append(menu);
   if (!detailed) actions.append(link);
   card.append(actions);

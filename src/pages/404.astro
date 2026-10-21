@@ -1,4 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { book, articleUrl } from '../lib/book';
+const picks = ['a01', 'tianhuaban', 'a03']
+  .map((id) => book.articles.find((a) => a.id === id))
+  .filter((a) => a !== undefined);
 ---
-<Layout title="这一页走失了"><section class="page-head"><p>404</p><h1>这一页走失了</h1><p>可以回到目录，找到下一篇想读的文章。</p><a class="button" href="/catalog/">打开目录</a></section></Layout>
+<Layout title="找不到这一页">
+  <section class="not-found">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1>这一页不在书里</h1>
+    <p class="not-found-lede">链接可能过期了。搜一下篇名，或者从目录重新找。</p>
+    <form class="not-found-search" action="/search/" method="get" role="search">
+      <label class="sr-only" for="notfound-q">搜索内容</label>
+      <input
+        id="notfound-q"
+        name="q"
+        type="search"
+        maxlength="100"
+        placeholder="篇名、作者，或记得的一句话"
+      />
+      <button class="primary">搜索</button>
+    </form>
+    <div class="not-found-picks">
+      <p class="eyebrow">不妨先读</p>
+      <div class="not-found-list">
+        {picks.map((a) => (
+          <a href={articleUrl(a)}>
+            <span>{a.title}</span>
+            <small>{a.author}</small>
+          </a>
+        ))}
+      </div>
+    </div>
+    <a class="not-found-catalog" href="/catalog/">打开完整目录 →</a>
+  </section>
+</Layout>

@@ -91,7 +91,7 @@ if (response?.ok) {
       if (a) {
         const link = document.createElement('a');
         link.href = readingUrl(id);
-        link.textContent = '↗ ' + a.title;
+        link.textContent = a.title;
         list.append(link);
       }
     }
@@ -138,10 +138,10 @@ if (response?.ok) {
         .filter((x) => x.entry)
         .slice(0, 3);
       if (!works.length) {
-        caption.textContent = '本周还没有热文，先从这几篇读起。';
+        caption.textContent = '这周还没有热文，先从这三篇读起。';
         return;
       }
-      caption.textContent = '本周热文 · 根据阅读与讨论更新';
+      caption.textContent = '按近七日的阅读与讨论排序。';
       const list = document.querySelector('[data-hot-works]')!;
       list.replaceChildren();
       const genres: Record<string, string> = {
@@ -161,7 +161,7 @@ if (response?.ok) {
           ['h3', '', a.title],
           ['p', '', a.author],
           ['span', 'work-excerpt', a.excerpt.slice(0, 60) + '…'],
-          ['span', 'text-link', discussions + ' 条讨论 · 开始阅读 ↗'],
+          ['span', 'text-link', (discussions ? discussions + ' 条讨论 · ' : '') + '开始阅读 →'],
         ] as [string, string, string][]) {
           const el = document.createElement(tag);
           el.className = cls;
@@ -172,6 +172,6 @@ if (response?.ok) {
       });
     })
     .catch(() => {
-      caption.textContent = '热文暂未更新，先从这几篇读起。';
+      caption.textContent = '热文暂未更新，先读这三篇。';
     });
 }

@@ -23,7 +23,8 @@ test('slow discussion data never blocks local continue-reading or bookmarks on h
       '/articles/tianhuaban/7/?resume=1',
     );
     await expect(page.locator('[data-home-bookmark-list]')).toContainText('序言');
-    await expect(page.locator('[data-recent-discussions]')).toContainText('正在加载讨论');
+    await expect(page.locator('[data-recent-discussions]')).toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('[data-recent-discussions] .skeleton')).toHaveCount(3);
   } finally {
     release();
   }

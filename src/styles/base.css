@@ -162,8 +162,11 @@ h2,
 h3 {
   font-family: var(--serif);
   line-height: 1.4;
-  font-weight: 600;
+  /* Reading Serif 只有 400；用字号与字距建立层级，避免合成粗体发糊。 */
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-wrap: balance;
+  font-synthesis: none;
 }
 h1 {
   font-size: clamp(32px, 4vw, 50px);
@@ -183,7 +186,7 @@ svg {
 }
 small,
 .small {
-  font-size: 12px;
+  font-size: 13px;
 }
 ::selection {
   background: var(--accent);
@@ -194,17 +197,17 @@ small,
 }
 .eyebrow {
   color: var(--muted);
-  font: 12px/1.7 var(--ui);
-  letter-spacing: 0.12em;
+  font: 12.5px/1.7 var(--ui);
+  letter-spacing: 0.08em;
 }
 .muted,
 small {
   color: var(--muted);
 }
 .number {
-  font:
-    italic 15px Georgia,
-    serif;
+  font: 11px/1 var(--ui);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 .button {
@@ -223,9 +226,20 @@ small {
   background: var(--raised);
   border-color: var(--line);
 }
-.button.primary {
+.button.primary,
+button.primary {
   background: var(--accent);
   color: var(--on-accent);
+  border-color: transparent;
+}
+.button.primary:hover,
+button.primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+button.primary:disabled {
+  opacity: 0.55;
 }
 .quiet-button {
   background: transparent;

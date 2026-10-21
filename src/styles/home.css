@@ -30,14 +30,6 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.red-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  margin-right: 8px;
-}
 .hero-art {
   position: relative;
 }
@@ -64,7 +56,12 @@
 }
 .preface-label h2 {
   font-size: 20px;
-  margin: 4px 0 0;
+  margin: 0 0 6px;
+}
+.preface-label p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
 }
 .preface-link {
   display: flex;
@@ -103,11 +100,17 @@
 .reading-return strong {
   font-family: var(--serif);
 }
-.home-reading,
-.volume-section,
+.home-reading {
+  margin-top: 56px;
+}
+.volume-section {
+  margin-top: 84px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
 .recent-section,
 [data-home-bookmarks] {
-  margin-top: 64px;
+  margin-top: 72px;
 }
 .hot-works {
   display: grid;
@@ -126,10 +129,10 @@
 .work-index {
   position: absolute;
   right: 4px;
-  top: 20px;
-  font:
-    italic 28px Georgia,
-    serif;
+  top: 28px;
+  font: 11px/1 var(--ui);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 .hot-work h3 {
@@ -161,6 +164,9 @@
   border-top: 1px solid var(--line);
   padding: 24px 0;
 }
+.volume-card .number {
+  color: color-mix(in srgb, var(--vol, var(--muted)) 60%, var(--ink));
+}
 .volume-card h3 {
   margin: 0 0 4px;
   font-size: 24px;
@@ -172,9 +178,17 @@
 }
 .volume-meta {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
   white-space: nowrap;
+}
+.volume-card-open .volume-meta {
+  color: var(--accent);
+}
+.volume-card-open .number {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--accent);
 }
 .community-invitation {
   margin-top: 60px;
@@ -313,3 +327,25 @@
     font-size: 13px;
   }
 }
+
+.recent-grid .skeleton {
+  min-height: 128px;
+}
+.recent-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+}
+.recent-error button {
+  min-height: 34px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+}
+

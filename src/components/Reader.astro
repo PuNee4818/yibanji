@@ -159,6 +159,10 @@ const words = chapter ? chapter.body.join('').length : article.chars;
   <div class="reading-end" aria-hidden="true">
     · · ·
   </div>
+  <p class="reading-feedback">
+    读完了。觉得哪里不对味，可以
+    <button type="button" class="link-button" data-egg-open>扔一枚臭鸡蛋</button>。
+  </p>
   <nav class="chapter-nav" aria-label="翻章">
     {previous ? (
       <a data-read-prev href={previous.url}>

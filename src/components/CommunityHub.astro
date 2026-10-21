@@ -11,7 +11,7 @@ const posts = stream === 'posts';
 <Layout title={posts ? '社区 · 帖子' : '社区 · 文章评论'}>
   <header class="page-head community-head">
     <div>
-      <p class="eyebrow">一班集 · 社区</p>
+      <p class="eyebrow">社区</p>
       <h1>书友之间</h1>
       <p>{posts ? '书可以合上，话还可以接着聊。' : '读后的一句话，留在原文旁边。'}</p>
     </div>
@@ -45,11 +45,11 @@ const posts = stream === 'posts';
         </div>
         <a class="compose-entry" href="/community/new/" data-auth-only hidden>
           <Icon name="note" />
-          写下一个标题，开始新话题 <span>发布帖子 ↗</span>
+          写下一个标题，开始新话题 <span>发布帖子 →</span>
         </a>
       </div>
       <div class="feed-controls">
-        <nav class="tabs" aria-label="社区排序">
+        <nav class="segmented" aria-label="社区排序">
           <a href="?tab=hot" data-feed-tab="hot">
             热门
           </a>
@@ -93,7 +93,7 @@ const posts = stream === 'posts';
       </section>
       <div data-highlights></div>
       <a class="community-rules" href="/community/guidelines/">
-        社区规范 ↗
+        社区规范 →
       </a>
     </aside>
   </div>

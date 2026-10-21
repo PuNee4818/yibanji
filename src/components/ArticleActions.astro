@@ -14,49 +14,51 @@ const pdf = '/pdf/' + id + (chapter ? '-' + chapter : '') + '.pdf';
 ---
 
 <section class="reader-actions" data-interactions={id} aria-label="文章互动">
-  <div class="article-actions">
-    <button data-like aria-pressed="false">
-      <Icon name="heart" />
-      <span data-action-label>点赞</span>
-    </button>
-    <a class="rail-action" href="#comments">
-      <Icon name="comment" />
-      <span>评论</span>
-    </a>
-    <button data-article-bookmark aria-pressed="false">
-      <Icon name="bookmark" />
-      <span data-action-label>收藏</span>
-    </button>
-    {source === 'catalog' ? (
-      <a
-        class="rail-action"
-        data-pdf-open
-        href={pdf}
-        aria-haspopup="dialog"
-        aria-controls="pdf-dialog"
-        data-astro-prefetch="false"
-      >
-        <Icon name="download" />
-        <span>PDF 预览</span>
-      </a>
-    ) : (
-      <button data-print>
-        <Icon name="download" />
-        <span>打印 / PDF</span>
+  <div class="article-actions" role="group" aria-label="阅读操作">
+    <div class="action-group action-group-social">
+      <button data-like aria-pressed="false">
+        <Icon name="heart" />
+        <span data-action-label>点赞</span>
       </button>
-    )}
-    <button data-share>
-      <Icon name="share" />
-      <span>分享链接</span>
-    </button>
-    <button data-focus-reading aria-pressed="false">
-      <Icon name="focus" />
-      <span>沉浸阅读</span>
-    </button>
-    <button data-egg-open>
-      <Icon name="egg" />
-      <span>臭鸡蛋</span>
-    </button>
+      <a class="rail-action" href="#comments">
+        <Icon name="comment" />
+        <span>评论</span>
+      </a>
+      <button data-article-bookmark aria-pressed="false">
+        <Icon name="bookmark" />
+        <span data-action-label>收藏</span>
+      </button>
+    </div>
+    <div class="action-group action-group-tools">
+      <button data-focus-reading aria-pressed="false" aria-label="沉浸阅读" title="沉浸阅读">
+        <Icon name="focus" />
+        <span aria-hidden="true">沉浸</span>
+      </button>
+      {source === 'catalog' ? (
+        <a
+          class="rail-action"
+          data-pdf-open
+          href={pdf}
+          aria-haspopup="dialog"
+          aria-controls="pdf-dialog"
+          aria-label="PDF 预览"
+          title="PDF 预览"
+          data-astro-prefetch="false"
+        >
+          <Icon name="download" />
+          <span aria-hidden="true">PDF</span>
+        </a>
+      ) : (
+        <button data-print aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <Icon name="download" />
+          <span aria-hidden="true">打印</span>
+        </button>
+      )}
+      <button data-share aria-label="分享链接" title="分享链接">
+        <Icon name="share" />
+        <span aria-hidden="true">分享</span>
+      </button>
+    </div>
   </div>
   <div class="article-statistics" data-article-stats aria-live="polite">
     <span class="muted">互动加载中</span>

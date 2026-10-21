@@ -7,7 +7,7 @@ const form = document.querySelector<HTMLFormElement>('#submission-filters')!;
 const query = form.elements.namedItem('q') as HTMLInputElement;
 const genre = form.elements.namedItem('genre') as HTMLSelectElement;
 const tag = form.elements.namedItem('tag') as HTMLSelectElement;
-const sort = form.elements.namedItem('sort') as HTMLSelectElement;
+let sortValue = 'latest';
 const short = form.elements.namedItem('short') as HTMLInputElement;
 const list = document.querySelector<HTMLElement>('[data-submission-list]')!;
 const state = document.querySelector<HTMLElement>('[data-submission-status]')!;
@@ -25,8 +25,8 @@ function readUrl() {
   if (topic && !Array.from(tag.options).some((o) => o.value === topic))
     tag.add(new Option(topic, topic));
   tag.value = topic;
-  sort.value = params.get('sort') || 'latest';
-  if (!sort.value) sort.value = 'latest';
+  const nextSort = params.get('sort') || 'latest';
+  sortValue = ['popular', 'following'].includes(nextSort) ? nextSort : 'latest';
   short.checked = params.get('short') === '1';
 }
 function address() {
@@ -34,7 +34,7 @@ function address() {
   if (query.value.trim()) params.set('q', query.value.trim());
   if (genre.value) params.set('genre', genre.value);
   if (tag.value) params.set('tag', tag.value);
-  if (sort.value !== 'latest') params.set('sort', sort.value);
+  if (sortValue !== 'latest') params.set('sort', sortValue);
   if (short.checked) params.set('short', '1');
   history.replaceState(null, '', '/submissions/' + (params.size ? '?' + params : ''));
   reset.hidden = !params.size;
@@ -50,18 +50,18 @@ async function load(append = false) {
   document
     .querySelectorAll<HTMLButtonElement>('[data-feed-tab]')
     .forEach((button) =>
-      button.setAttribute('aria-pressed', String(button.dataset.feedTab === sort.value)),
+      button.setAttribute('aria-pressed', String(button.dataset.feedTab === sortValue)),
     );
   document.querySelector('#submission-feed-title')!.textContent =
-    sort.value === 'popular'
+    sortValue === 'popular'
       ? '近期热门'
-      : sort.value === 'following'
-        ? '关注作者的新作'
-        : '刚落在纸上的文字';
+      : sortValue === 'following'
+        ? '关注的作者'
+        : '最新来稿';
   state.textContent = '正在加载作品…';
   if (!append) list.replaceChildren();
   try {
-    if (sort.value === 'following' && !(await getCurrentUser())) {
+    if (sortValue === 'following' && !(await getCurrentUser())) {
       if (request !== version) return;
       const empty = emptySubmissions('关注喜欢的作者', '登录后，在这里阅读你关注的作者的新作。');
       empty.append(
@@ -80,7 +80,7 @@ async function load(append = false) {
       p_query: query.value.trim(),
       p_genre: genre.value,
       p_tag: tag.value,
-      p_sort: sort.value,
+      p_sort: sortValue,
       p_page: next,
       p_short: short.checked,
     });
@@ -93,7 +93,7 @@ async function load(append = false) {
     more.hidden = rows.length < 20;
     if (!list.childElementCount) {
       const filtered = Boolean(query.value || genre.value || tag.value || short.checked);
-      const following = sort.value === 'following';
+      const following = sortValue === 'following';
       const empty = emptySubmissions(
         filtered ? '没有找到相关作品' : following ? '关注的作者还没有新作' : '还没有公开作品',
         filtered
@@ -105,7 +105,7 @@ async function load(append = false) {
       empty.append(
         following || filtered
           ? link('浏览全部作品 →', '/submissions/', 'button')
-          : link('写一篇文章 ↗', '/write/', 'button'),
+          : link('写一篇文章 →', '/write/', 'button'),
       );
       list.append(empty);
     }
@@ -135,9 +135,10 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   void load();
 });
-for (const input of [genre, tag, sort, short]) input.addEventListener('change', () => void load());
+for (const input of [genre, tag, short]) input.addEventListener('change', () => void load());
 reset.addEventListener('click', () => {
   form.reset();
+  sortValue = 'latest';
   void load();
 });
 more.addEventListener('click', () => void load(true));
@@ -169,7 +170,7 @@ void load();
 
 document.querySelectorAll<HTMLButtonElement>('[data-feed-tab]').forEach((button) =>
   button.addEventListener('click', () => {
-    sort.value = button.dataset.feedTab!;
+    sortValue = button.dataset.feedTab!;
     void load();
   }),
 );
@@ -189,20 +190,19 @@ async function highlights() {
       if (item.author_verified) identity.append(authorBadge());
       const title = el('h3');
       title.append(link(item.title, submissionUrl(item.id)));
+      const stats = [
+        [item.like_count, '点赞'],
+        [item.bookmark_count ?? 0, '收藏'],
+        [item.comment_count, '讨论'],
+      ]
+        .filter(([count]) => Number(count) > 0)
+        .map(([count, label]) => count + ' ' + label)
+        .join(' · ');
       content.append(
         identity,
         title,
         el('p', item.summary, 'submission-hot-excerpt'),
-        el(
-          'span',
-          item.like_count +
-            ' 点赞 · ' +
-            (item.bookmark_count ?? 0) +
-            ' 收藏 · ' +
-            item.comment_count +
-            ' 讨论',
-          'muted small',
-        ),
+        el('span', stats || '新发表', 'muted small'),
       );
       row.append(el('span', String(index + 1).padStart(2, '0'), 'submission-hot-rank'), content);
       target.append(row);

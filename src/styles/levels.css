@@ -116,11 +116,6 @@
 .article-head .muted .author-identity span {
   margin: 0;
 }
-.article-list .author-identity {
-  font-size: 12px;
-  color: var(--muted);
-  padding-bottom: 12px;
-}
 .profile-catalog-works {
   margin-block: 32px;
   padding-block: 24px;

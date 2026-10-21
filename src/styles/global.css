@@ -11,6 +11,7 @@
 @import './search.css' layer(pages);
 @import './pdf.css' layer(pages);
 @import './submissions.css' layer(pages);
+@import './auth.css' layer(pages);
 @import './motion.css' layer(motion);
 @layer accessibility {
   html:not([data-auth-state='guest']) [data-guest-only],

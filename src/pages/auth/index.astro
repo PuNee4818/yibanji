@@ -1,4 +1,47 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 ---
-<Layout title="登录与注册"><div class="narrow-page"><header class="page-head"><p class="eyebrow">一班集 · 我的书房</p><h1>欢迎回来</h1><p>换一台设备，草稿、收藏和读到的那一页，也能接得上。</p></header><form id="auth-form" class="form-stack" method="post"><label>邮箱<input name="email" type="email" autocomplete="email" required /></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required /></label><label>进入方式<select name="mode"><option value="login">登录已有账号</option><option value="signup">注册新账号</option></select></label><button class="primary" disabled>继续</button><p id="auth-message" role="status">登录服务尚未就绪。若按钮持续不可用，请刷新页面或联系管理员。</p><noscript>登录与注册需要启用 JavaScript，文章正文仍可直接阅读。</noscript><p class="muted">注册即表示同意<a href="/community/guidelines/">社区规范</a>。新账号可能需要邮箱确认。</p></form></div></Layout>
+<Layout title="登录与注册">
+  <section class="auth-shell">
+    <div class="auth-intro">
+      <p class="eyebrow">我的书房</p>
+      <h1>把读到的那一页，<br />留在这里。</h1>
+      <p class="auth-lede">
+        换一台设备，草稿、收藏和阅读进度也能接得上。没有账号，也可以先读。
+      </p>
+      <ul class="auth-points">
+        <li>草稿自动保存，写一半也不会丢</li>
+        <li>收藏与阅读进度跟随账号</li>
+        <li>作品发布后，所有人都能读到</li>
+      </ul>
+    </div>
+    <div class="auth-card">
+      <form id="auth-form" class="form-stack" method="post">
+        <fieldset class="auth-tabs">
+          <legend class="sr-only">进入方式</legend>
+          <label>
+            <input type="radio" name="mode" value="login" checked />
+            <span>登录</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="signup" />
+            <span>注册</span>
+          </label>
+        </fieldset>
+        <label>邮箱<input name="email" type="email" autocomplete="email" required /></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required /></label>
+        <p class="auth-hint" data-auth-hint>使用邮箱和密码登录。忘记密码可以在下方重设。</p>
+        <div class="auth-row">
+          <button class="primary" disabled>继续</button>
+          <button type="button" class="quiet-link" data-auth-forgot>忘记密码</button>
+        </div>
+        <p id="auth-message" role="status">登录服务尚未就绪。若按钮持续不可用，请刷新页面或联系管理员。</p>
+        <noscript>登录与注册需要启用 JavaScript，文章正文仍可直接阅读。</noscript>
+        <p class="muted auth-terms">
+          注册即表示同意<a href="/community/guidelines/">社区规范</a>。新账号可能需要邮箱确认。
+        </p>
+      </form>
+      <a class="auth-skip" href="/catalog/">不登录，先翻翻文集 →</a>
+    </div>
+  </section>
+</Layout>
