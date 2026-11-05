@@ -51,16 +51,12 @@ const prefix = full ? 'search' : 'quick';
     </div>
   </form>
   <div data-search-history class="search-history"></div>
-  <p id={prefix + '-state'} data-search-state role="status" class="muted small">
-    输入几个字，从这里找起。
-  </p>
+  <p id={prefix + '-state'} data-search-state role="status" class="muted small"></p>
   <div class="search-starters" data-search-starters>
-    <p class="search-starters-label">试试这些</p>
     <div class="search-chips">
       <button type="button" data-search-suggest="管中赋">管中赋</button>
       <button type="button" data-search-suggest="第三关节">第三关节</button>
       <button type="button" data-search-suggest="飞鸟">飞鸟</button>
-      <span>也可以搜作者、社区讨论或书友。</span>
     </div>
   </div>
   <div class="search-workspace">

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
+import Sketch from './Sketch.astro';
 interface Props {
   stream?: 'posts' | 'comments';
 }
@@ -8,12 +9,11 @@ const { stream = 'posts' } = Astro.props;
 const posts = stream === 'posts';
 ---
 
-<Layout title={posts ? '社区 · 帖子' : '社区 · 文章评论'}>
+<Layout title={posts ? '社区' : '社区 · 文章评论'}>
   <header class="page-head community-head">
-    <div>
-      <p class="eyebrow">社区</p>
-      <h1>书友之间</h1>
-      <p>{posts ? '书可以合上，话还可以接着聊。' : '读后的一句话，留在原文旁边。'}</p>
+    <div class="community-head-main">
+      <Sketch name="cup" class="community-head-sketch" />
+      <h1>{posts ? '社区' : '文章评论'}</h1>
     </div>
     <a class="button primary" href="/community/new/">
       <Icon name="note" size={18} />
@@ -21,31 +21,26 @@ const posts = stream === 'posts';
     </a>
   </header>
   <nav class="community-streams" aria-label="社区内容类型">
-    <a href="/community/" aria-current={posts ? 'page' : undefined}>
-      帖子广场 <small>独立话题与交流</small>
-    </a>
-    <a href="/community/comments/" aria-current={!posts ? 'page' : undefined}>
-      文章评论 <small>查看作品下的讨论</small>
-    </a>
+    <a href="/community/" aria-current={posts ? 'page' : undefined}>讨论</a>
+    <a href="/community/comments/" aria-current={!posts ? 'page' : undefined}>文章评论</a>
   </nav>
   <div class="community-layout">
     <section data-community-stream={stream}>
       <div id="compose" class="compose-section">
-        <div class="guest-compose" data-guest-only>
+        <a
+          class="guest-compose"
+          data-guest-only
+          href={'/auth/?next=' + encodeURIComponent('/community/new/')}
+        >
           <span class="compose-glyph" aria-hidden="true">
-            <Icon name="note" size={36} />
+            <Icon name="note" size={16} />
           </span>
-          <div>
-            <h2>最近读到了什么？</h2>
-            <p>开一个新话题，或去文章下留一段读后感。</p>
-            <a href={'/auth/?next=' + encodeURIComponent('/community/new/')} class="text-link">
-              登录参与 →
-            </a>
-          </div>
-        </div>
+          <span class="compose-hint">想说什么？登录后可以发帖</span>
+          <span class="compose-go">登录参与 →</span>
+        </a>
         <a class="compose-entry" href="/community/new/" data-auth-only hidden>
           <Icon name="note" />
-          写下一个标题，开始新话题 <span>发布帖子 →</span>
+          写一个新帖 <span>发布 →</span>
         </a>
       </div>
       <div class="feed-controls">
@@ -73,7 +68,7 @@ const posts = stream === 'posts';
           </label>
         )}
       </div>
-      <p class="muted small" data-feed-description>
+      <p class="sr-only" data-feed-description>
         正在加载{posts ? '帖子' : '文章评论'}…
       </p>
       <div data-feed aria-live="polite">
@@ -85,15 +80,13 @@ const posts = stream === 'posts';
     </section>
     <aside>
       <section class="community-guide">
-        <span class="eyebrow">逛逛社区</span>
-        <h2>{posts ? '总有一句，想接着说' : '从一篇文章开始'}</h2>
-        <p>想起一个问题，可以单独发帖；读到一处有感触，就在原文下聊聊。</p>
-        <a href="/catalog/">挑一篇来读 →</a>
-        <a href="/me/rewards/">看看墨迹与等级 →</a>
+        <h2>{posts ? '去哪里' : '从一篇文章开始'}</h2>
+        <a href="/catalog/">读一读文集 →</a>
+        <a href="/me/rewards/">积分与等级 →</a>
       </section>
       <div data-highlights></div>
       <a class="community-rules" href="/community/guidelines/">
-        社区规范 →
+        社区规范
       </a>
     </aside>
   </div>

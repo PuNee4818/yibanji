@@ -154,12 +154,7 @@ function syncAuthMode() {
   if (!authForm) return;
   const signup = authForm.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value === 'signup';
   const password = authForm.querySelector<HTMLInputElement>('input[name="password"]');
-  const hint = authForm.querySelector<HTMLElement>('[data-auth-hint]');
   if (password) password.autocomplete = signup ? 'new-password' : 'current-password';
-  if (hint)
-    hint.textContent = signup
-      ? '至少 8 位。注册后可能需要查收邮件完成确认。'
-      : '使用邮箱和密码登录。忘记密码可以在下方重设。';
 }
 authModeInputs?.forEach((input) => input.addEventListener('change', syncAuthMode));
 syncAuthMode();

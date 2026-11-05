@@ -1,6 +1,8 @@
 @layer tokens, base, layout, components, pages, motion, accessibility;
 @import './tokens.css' layer(tokens);
 @import './base.css' layer(base);
+@import './glass.css' layer(components);
+@import './sketch.css' layer(components);
 @import './layout.css' layer(layout);
 @import './publication.css' layer(components);
 @import './levels.css' layer(components);

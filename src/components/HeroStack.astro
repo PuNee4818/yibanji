@@ -1,0 +1,20 @@
+---
+import Sketch from './Sketch.astro';
+import { book, articleUrl } from '../lib/book';
+
+const feature = book.articles.find((a) => a.category === '卷首') ?? book.articles[0];
+---
+
+<div class="hero-feature">
+  <Sketch name="desk" class="hero-sketch" />
+  {feature && (
+    <a class="feature-card glass" data-specular href={articleUrl(feature)}>
+      <span class="feature-kicker">
+        <span class="feature-dot" aria-hidden="true"></span>
+        卷首
+      </span>
+      <strong class="feature-title">{feature.title}</strong>
+      <span class="feature-go">阅读 →</span>
+    </a>
+  )}
+</div>

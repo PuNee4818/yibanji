@@ -1,170 +1,311 @@
+/* ---------- 页头 ---------- */
 .community-head {
   display: flex;
   justify-content: space-between;
   gap: 32px;
   align-items: center;
   max-width: none;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
-.community-head p:last-child {
-  color: var(--muted);
-  margin: 0;
-  max-width: 620px;
+.community-head-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.community-head-sketch {
+  width: 76px;
+  flex: none;
+  opacity: 0.8;
 }
 .community-head .button {
   white-space: nowrap;
 }
+
+/* ---------- 两个内容流：玻璃胶囊 ---------- */
+.community-streams {
+  display: flex;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  margin-bottom: 26px;
+  border-radius: var(--r-pill);
+  background-color: var(--well);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 var(--hair) var(--glass-edge),
+    inset 0 1px 2px rgb(var(--shadow-rgb) / 0.06);
+}
+.community-streams a {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  min-height: 34px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--muted);
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+.community-streams a:hover {
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--white) 40%, transparent);
+}
+.community-streams [aria-current] {
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--white) 88%, transparent);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-rgb) / 0.08),
+    inset 0 1px 0 var(--glass-hi);
+}
+
+/* ---------- 版式 ---------- */
 .community-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 64px;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 40px;
 }
 .community-layout > section {
   min-width: 0;
 }
 .community-layout > aside {
-  font-size: 13px;
-}
-.community-guide {
-  padding: 0 0 24px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
-}
-.community-guide h2 {
-  font-size: 22px;
-}
-.community-guide p {
-  color: var(--muted);
-  line-height: 1.9;
-}
-.community-guide a {
-  display: block;
-  margin-top: 12px;
-  text-decoration: none;
-  color: var(--accent);
-}
-.community-layout > aside h2 {
-  font-size: 21px;
-  margin: 28px 0 18px;
-}
-.community-layout > aside [data-highlights] a {
-  display: flex;
+  font-size: var(--fs-ui);
+  position: sticky;
+  top: calc(var(--dock-top) + var(--dock-h) + 16px);
+  align-self: start;
+  display: grid;
   gap: 12px;
-  justify-content: space-between;
-  text-decoration: none;
-  padding: 8px 0;
 }
-.community-rules {
-  display: block;
-  border-top: 1px solid var(--line);
-  margin-top: 28px;
-  padding-top: 20px;
-  color: var(--muted);
-  text-decoration: none;
-}
+
+/* ---------- 发帖入口 ---------- */
 .compose-section {
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
+/* 发帖入口做成一个输入框的样子：一行，一个提示，一个动作 */
 .guest-compose {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 20px 22px;
-  background: transparent;
-  border: 1px dashed color-mix(in srgb, var(--line) 90%, var(--ink));
-  border-radius: 12px;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 8px 0 16px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--white) 26%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 2px rgb(var(--shadow-rgb) / 0.08),
+    inset 0 0 0 var(--hair) rgb(var(--shadow-rgb) / 0.1),
+    inset 0 -1px 0 rgb(255 255 255 / 0.6);
+  transition:
+    box-shadow var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+@media (hover: hover) {
+  .guest-compose:hover {
+    background-color: color-mix(in srgb, var(--white) 38%, transparent);
+    box-shadow:
+      inset 0 1px 2px rgb(var(--shadow-rgb) / 0.07),
+      inset 0 0 0 var(--hair) rgb(var(--shadow-rgb) / 0.12),
+      inset 0 -1px 0 rgb(255 255 255 / 0.7);
+  }
 }
 .compose-glyph {
-  color: var(--muted);
   display: grid;
   place-items: center;
   flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: var(--accent-deep);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
 }
-.guest-compose h2 {
-  margin: 0 0 4px;
-  font-size: 19px;
-}
-.guest-compose p {
+.compose-hint {
+  font-size: var(--fs-ui);
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 0 0 8px;
+}
+.compose-go {
+  margin-left: auto;
+  padding: 0 16px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-meta);
+  color: var(--on-accent);
+  background-color: var(--tint);
+  background-image: var(--tint-spec);
+  -webkit-backdrop-filter: blur(20px) saturate(2.1);
+  backdrop-filter: blur(20px) saturate(2.1);
+  box-shadow:
+    inset 0 1px 0 var(--tint-rim),
+    inset 0 -1px 0 rgb(255 220 200 / 0.36),
+    inset 0 -14px 20px -14px rgb(62 17 9 / 0.4),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.14),
+    0 12px 24px -12px color-mix(in srgb, var(--accent) 46%, transparent);
+  white-space: nowrap;
+}
+:root[data-theme='dark'] .compose-go {
+  color: var(--accent);
+  box-shadow:
+    inset 0 1px 0 var(--tint-rim),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    0 1px 1px rgb(0 0 0 / 0.34);
+}
+.compose-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  background-color: color-mix(in srgb, var(--white) 24%, transparent);
+  box-shadow:
+    inset 0 0 0 var(--hair) var(--glass-rim),
+    inset 0 1px 0 var(--glass-hi);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+.compose-entry:hover {
+  background-color: color-mix(in srgb, var(--white) 44%, transparent);
+  transform: translateY(-1px);
+}
+.compose-entry > span {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: var(--fs-meta);
 }
 .post-composer {
   max-width: none;
-  padding: 22px;
-  background: var(--panel);
-  border-radius: 16px;
+  padding: 20px 22px;
+  border-radius: var(--r-lg);
+  background-color: color-mix(in srgb, var(--white) 26%, transparent);
+  box-shadow:
+    inset 0 0 0 var(--hair) var(--glass-rim),
+    inset 0 1px 0 var(--glass-hi);
   gap: 14px;
 }
 .post-composer > label {
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 .post-composer textarea {
   min-height: 96px;
   border: 0;
   background: transparent;
-  padding: 12px 0;
+  padding: 10px 0;
   border-radius: 0;
-  font: 16px/1.8 var(--serif);
+  box-shadow: none;
+  font: 15px/1.8 var(--sans);
 }
 .composer-foot {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
   align-items: center;
 }
 .composer-foot details {
   margin-right: auto;
-  font-size: 12px;
+  font-size: var(--fs-meta);
 }
 .composer-foot summary {
-  min-height: 44px;
-  padding: 10px 0;
+  min-height: 36px;
+  padding: 8px 0;
   cursor: pointer;
 }
 .composer-foot details label {
-  margin: 12px 0;
+  margin: 10px 0;
 }
 .composer-foot > button {
-  color: var(--on-accent);
-  background: var(--accent);
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 .post-composer [data-post-status]:empty {
   display: none;
 }
-.discussion-section {
-  border-top: 1px solid var(--line);
-  margin-top: 32px;
-  padding-top: 30px;
-}
-.discussion-section .section-heading {
+
+/* ---------- 排序 ---------- */
+.feed-controls {
+  display: flex;
   align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
 }
-.discussion-section .section-heading label {
-  font-size: 12px;
+.feed-controls .tabs {
+  flex: 1;
+  margin: 0;
 }
-.discussion-section .form-stack {
-  max-width: none;
-  padding-bottom: 20px;
+.topic-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-meta);
+  color: var(--muted);
 }
-.discussion-section textarea {
-  background: var(--panel);
-  border-color: transparent;
+.topic-filter select {
+  min-height: 36px;
+  padding: 4px 34px 4px 12px;
+  font-size: var(--fs-meta);
+  border-radius: var(--r-pill);
+  background-color: color-mix(in srgb, var(--white) 36%, transparent);
+}
+
+/* ---------- 讨论卡 ---------- */
+[data-feed] {
+  display: grid;
+  gap: 10px;
 }
 .discussion-card {
   position: relative;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
   min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 20px 22px;
+  border-radius: var(--r-lg);
+  background-image: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--white) 34%, transparent),
+    color-mix(in srgb, var(--white) 14%, transparent)
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    0 0 0 var(--hair) var(--glass-edge),
+    inset 0 0 0 var(--hair) var(--glass-rim),
+    inset 0 1px 0 var(--glass-hi),
+    0 16px 32px -30px rgb(var(--shadow-rgb) / 0.35);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+@media (hover: hover) {
+  .discussion-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 var(--hair) var(--glass-edge),
+      inset 0 0 0 var(--hair) var(--glass-rim),
+      inset 0 1px 0 var(--glass-hi),
+      0 24px 44px -32px rgb(var(--shadow-rgb) / 0.45);
+  }
+}
+:root[data-theme='dark'] .discussion-card {
+  background-image: linear-gradient(158deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+  box-shadow:
+    0 0 0 var(--hair) rgb(0 0 0 / 0.4),
+    inset 0 0 0 var(--hair) rgb(255 255 255 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
 .discussion-meta {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--fs-ui);
 }
 .discussion-author {
   display: flex;
@@ -175,28 +316,31 @@
 .discussion-avatar {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--panel);
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
-  font-family: var(--serif);
+  font: 500 12px var(--sans);
   flex-shrink: 0;
+  box-shadow: inset 0 0 0 var(--hair) color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .discussion-meta time {
-  color: var(--muted);
+  color: var(--faint);
   font-size: 11px;
   margin-left: auto;
+  font-variant-numeric: tabular-nums;
 }
 .discussion-kind {
-  color: var(--muted);
+  color: var(--faint);
   font-size: 11px;
-  margin: 8px 0 0 44px;
+  margin: 8px 0 0 42px;
 }
 .discussion-content {
   white-space: pre-wrap;
-  font: 16px/1.95 var(--serif);
-  margin: 18px 0;
+  font: 14.5px/1.8 var(--sans);
+  color: var(--ink-soft);
+  margin: 14px 0 16px;
 }
 .discussion-content.is-collapsed {
   display: -webkit-box;
@@ -206,16 +350,26 @@
 }
 .discussion-actions {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--fs-meta);
 }
 .discussion-actions > button {
   background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: var(--muted);
-  padding: 7px 10px;
-  min-height: 38px;
+  padding: 0 10px;
+  min-height: 32px;
+  font-size: var(--fs-meta);
+  box-shadow: none;
+}
+.discussion-actions > button:hover {
+  background-color: color-mix(in srgb, var(--white) 50%, transparent);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
 }
 .discussion-actions > a {
   margin-left: auto;
@@ -223,180 +377,244 @@
   color: var(--accent);
 }
 .discussion-overflow {
-  margin-left: 4px;
+  margin-left: 2px;
   position: relative;
 }
 .discussion-overflow summary {
   list-style: none;
   cursor: pointer;
-  min-height: 38px;
-  min-width: 38px;
+  min-height: 32px;
+  min-width: 32px;
   text-align: center;
-  padding: 7px;
+  padding: 6px;
+  border-radius: var(--r-pill);
+}
+.discussion-overflow summary:hover {
+  background-color: color-mix(in srgb, var(--white) 46%, transparent);
 }
 .discussion-overflow > div {
   position: absolute;
   z-index: 10;
   right: 0;
-  top: 38px;
-  min-width: 130px;
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  top: 36px;
+  min-width: 132px;
   padding: 6px;
-  box-shadow: var(--shadow);
+  border-radius: var(--r-md);
+  background-color: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+  box-shadow:
+    0 0 0 var(--hair) var(--glass-edge),
+    inset 0 0 0 var(--hair) var(--glass-rim),
+    var(--sh-md);
 }
 .discussion-overflow button {
   width: 100%;
   display: block;
   text-align: left;
-  font-size: 12px;
+  font-size: var(--fs-meta);
+  min-height: 34px;
   background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 .discussion-replies {
-  padding: 18px 0 0 20px;
+  padding: 14px 0 0 16px;
 }
 .discussion-replies > summary {
   cursor: pointer;
   color: var(--muted);
-  font-size: 12px;
-  min-height: 44px;
+  font-size: var(--fs-meta);
+  min-height: 36px;
 }
 .quoted-article {
   display: block;
-  border-left: 2px solid var(--accent);
-  padding: 10px 16px;
-  margin: 16px 0;
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: var(--r-md);
   text-decoration: none;
-  font: 16px var(--serif);
-  background: transparent;
+  font-size: 14px;
+  background-color: var(--well);
+  box-shadow: inset 0 0 0 var(--hair) var(--line-soft);
 }
 .quoted-article small {
   display: block;
-  font: 11px var(--ui);
-  margin-top: 8px;
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 6px;
+}
+
+/* 首页那三张讨论卡：更矮，只留摘要 */
+.recent-grid .discussion-card {
+  padding: 18px;
 }
 .recent-grid .discussion-meta {
   flex-wrap: wrap;
 }
 .recent-grid .discussion-meta time {
-  margin-left: 44px;
+  margin-left: 42px;
 }
 .recent-grid .discussion-content {
-  font-size: 14px;
+  font-size: 13.5px;
+  -webkit-line-clamp: 3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .recent-grid .discussion-actions > a {
   margin-left: 0;
 }
+
+/* ---------- 侧栏 ---------- */
+/* 侧栏是一条细线清单，不是又一块玻璃 */
+.community-guide {
+  padding: 0;
+  border-top: var(--hair) solid var(--line-strong);
+}
+.community-guide .eyebrow {
+  display: block;
+  padding: 12px 0 8px;
+  color: var(--faint);
+}
+.community-guide h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  letter-spacing: -0.028em;
+}
+.community-guide p {
+  margin: 0 0 8px;
+  font-size: var(--fs-meta);
+  line-height: 1.75;
+  color: var(--muted);
+}
+.community-guide a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: var(--hair) solid var(--line-soft);
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: var(--fs-ui);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.community-guide a:hover {
+  color: var(--accent-deep);
+}
+.community-rules {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: var(--hair) solid var(--line-soft);
+  text-decoration: none;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.community-rules:hover {
+  color: var(--ink);
+}
+.community-layout > aside h2 {
+  font-size: 17px;
+  margin: 18px 0 12px;
+}
+.community-layout > aside [data-highlights] a {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  text-decoration: none;
+  padding: 9px 0;
+  font-size: var(--fs-meta);
+  border-top: var(--hair) solid var(--line-soft);
+}
+
 @media (max-width: 900px) {
   .community-layout {
-    gap: 32px;
-    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) 230px;
   }
 }
 @media (max-width: 760px) {
   .community-head {
     align-items: start;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
   .community-layout {
     grid-template-columns: 1fr;
   }
   .community-layout > aside {
-    border-top: 1px solid var(--line);
-    padding-top: 24px;
+    position: static;
   }
   .guest-compose {
-    padding: 20px;
-    gap: 16px;
+    padding: 18px;
+    gap: 14px;
   }
-  .compose-glyph {
-    font-size: 32px;
+  .community-streams {
+    width: 100%;
   }
-  .guest-compose h2 {
-    font-size: 20px;
+  .community-streams a {
+    flex: 1;
+    padding: 9px 12px;
   }
-  .discussion-section .section-heading {
-    flex-direction: column;
-    align-items: start;
-  }
-  .discussion-meta {
-    gap: 8px;
+  .discussion-card {
+    padding: 16px 16px;
   }
   .discussion-meta time {
-    font-size: 10px;
+    margin-left: 0;
+    flex-basis: 100%;
+    padding-left: 42px;
   }
-  .discussion-actions > a {
-    font-size: 11px;
+  .feed-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .feed-controls .tabs {
+    flex-basis: 100%;
+    margin-bottom: 0;
   }
   .composer-foot {
     gap: 8px;
   }
+  .post-editor-meta {
+    grid-template-columns: 1fr;
+  }
+  .compose-entry {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 680px) {
+  .post-title {
+    font-size: 23px;
+  }
 }
 
-.community-streams {
-  display: flex;
-  gap: 36px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 28px;
-}
-.community-streams a {
-  text-decoration: none;
-  padding: 0 0 16px;
-  font-family: var(--serif);
-  font-size: 22px;
-}
-.community-streams small {
-  display: block;
-  margin-top: 4px;
-  font: 11px var(--ui);
-}
-.community-streams [aria-current] {
-  color: var(--accent);
-  border-bottom: 2px solid var(--accent);
-}
-.compose-entry {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--muted);
-  font: 17px var(--serif);
-}
-.compose-entry > span {
-  margin-left: auto;
-  color: var(--accent);
-  font: 12px var(--ui);
-}
-.feed-controls {
-  display: flex;
-  align-items: start;
-  gap: 20px;
-}
-.feed-controls .tabs {
-  flex: 1;
-}
-.topic-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-.discussion-byline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
+/* ---------- 帖子详情 ---------- */
 .post-title {
-  font-size: 25px;
-  margin: 18px 0 12px;
+  font-size: 26px;
+  margin: 16px 0 10px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 .post-title a {
   text-decoration: none;
+}
+[data-post-body] > p {
+  font: 17px/1.95 var(--serif);
+  white-space: pre-wrap;
+  margin: 18px 0;
+}
+[data-post-id] .discussion-content {
+  font-size: 16px;
+  line-height: 1.85;
+  font-family: var(--serif);
+}
+[data-post-id] .discussion-meta time,
+[data-post-id] .discussion-kind {
+  font-size: 12px;
 }
 .post-editor .form-stack {
   max-width: none;
@@ -405,7 +623,7 @@
   display: grid;
   align-items: start;
   grid-template-columns: 1fr 2fr;
-  gap: 20px;
+  gap: 18px;
 }
 .reference-field {
   display: flex;
@@ -413,7 +631,7 @@
   gap: 8px;
 }
 .post-editor textarea {
-  font: 17px/1.9 var(--serif);
+  font: 16px/1.85 var(--serif);
   min-height: 320px;
 }
 .post-editor-actions {
@@ -424,55 +642,9 @@
 }
 .post-editor-actions > a {
   margin-left: auto;
-  font-size: 13px;
+  font-size: var(--fs-meta);
 }
 .post-draft-preview {
-  margin-top: 28px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-}
-@media (max-width: 680px) {
-  .community-streams {
-    gap: 24px;
-  }
-  .community-streams a {
-    font-size: 20px;
-  }
-  .feed-controls {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .feed-controls .tabs {
-    flex-basis: 100%;
-    margin-bottom: 0;
-  }
-  .topic-filter {
-    margin-bottom: 16px;
-  }
-  .post-editor-meta {
-    grid-template-columns: 1fr;
-  }
-  .compose-entry {
-    flex-wrap: wrap;
-  }
-  .post-title {
-    font-size: 23px;
-  }
-}
-
-/* 帖子详情：正文按阅读排版处理，而不是当作一条 feed 摘要。 */
-[data-post-body] > p {
-  font: 18px/1.95 var(--serif);
-  white-space: pre-wrap;
-  margin: 20px 0;
-}
-[data-post-id] .discussion-content {
-  font-size: 18px;
-  line-height: 1.95;
-}
-[data-post-id] .discussion-meta time {
-  font-size: 12px;
-}
-[data-post-id] .discussion-kind {
-  font-size: 12px;
+  margin-top: 26px;
+  padding: 24px 0;
 }

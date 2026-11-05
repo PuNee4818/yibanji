@@ -1,19 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Sketch from '../../components/Sketch.astro';
 ---
 <Layout title="登录与注册">
   <section class="auth-shell">
     <div class="auth-intro">
-      <p class="eyebrow">我的书房</p>
       <h1>把读到的那一页，<br />留在这里。</h1>
-      <p class="auth-lede">
-        换一台设备，草稿、收藏和阅读进度也能接得上。没有账号，也可以先读。
-      </p>
-      <ul class="auth-points">
-        <li>草稿自动保存，写一半也不会丢</li>
-        <li>收藏与阅读进度跟随账号</li>
-        <li>作品发布后，所有人都能读到</li>
-      </ul>
+      <Sketch name="cup" class="auth-sketch" />
     </div>
     <div class="auth-card">
       <form id="auth-form" class="form-stack" method="post">
@@ -30,7 +23,6 @@ import Layout from '../../layouts/Layout.astro';
         </fieldset>
         <label>邮箱<input name="email" type="email" autocomplete="email" required /></label>
         <label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required /></label>
-        <p class="auth-hint" data-auth-hint>使用邮箱和密码登录。忘记密码可以在下方重设。</p>
         <div class="auth-row">
           <button class="primary" disabled>继续</button>
           <button type="button" class="quiet-link" data-auth-forgot>忘记密码</button>

@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HomeWriting from '../components/HomeWriting.astro';
-import HeroArt from '../components/HeroArt.astro';
+import HeroStack from '../components/HeroStack.astro';
+import Sketch from '../components/Sketch.astro';
 import Icon from '../components/Icon.astro';
 import { book, articleUrl } from '../lib/book';
-import { genreOf, genreNames } from '../lib/presentation';
 const prefaces = book.articles.filter((a) => a.category === '卷首');
 const volumeInks = [
   '#9a4433',
@@ -17,82 +17,66 @@ const volumeInks = [
   '#7d5a52',
   '#6a6255',
 ];
-const descriptions: Record<string, string> = {
-  卷首: '开卷之前，先说几句。',
-  故园: '旧日校园，纸上重逢。',
-  笑谈: '日子里的笑声与荒唐。',
-  诗笺: '有些心事，只写成诗。',
-  志异: '寻常之外，另有天地。',
-  迷梦: '梦醒了，故事还在。',
-  天外: '地球以外，故事照常。',
-  剪刀: '同一个世界，各有各的讲法。',
-  卷末: '合上书之前，再留一页。',
-};
 ---
 
 <Layout>
   <section class="hero">
     <div class="hero-copy">
+      <p class="eyebrow hero-kicker">2026 · 一班文集</p>
       <h1>
-        各有笔墨，
-        <br />
-        共跃纸上。
+        读一读<br />我们写的东西
       </h1>
-      <p class="hero-description">
-        课桌边的诗，晚自习的故事。
-        <br />
-        散场以后，我们把它们订成了一本书。
-      </p>
+      <p class="hero-lede">一班同学写的散文、诗和故事。</p>
       <div class="hero-actions">
         <a class="button primary" href="/catalog/">
-          翻开文集 <Icon name="arrow" size={18} />
+          浏览目录 <Icon name="arrow" size={17} />
         </a>
-        <a class="button" href="/write/">
-          写一篇文章
-        </a>
-        <span class="muted">{book.categories.length} 卷 · {book.articles.length} 篇</span>
+        <a class="button" href="/write/">写一篇文章</a>
       </div>
     </div>
-    <HeroArt />
+    <HeroStack />
   </section>
-  <section class="reading-return" data-continue-reading hidden aria-label="继续上次阅读"></section>
-  <section class="preface-strip" aria-label="三篇序言">
+
+  <section class="reading-return glass" data-continue-reading hidden aria-label="继续上次阅读"></section>
+
+  <section class="preface-strip" aria-label="卷首三篇">
     <div class="preface-label">
-      <h2>开卷三序</h2>
-      <p>三位作者，三种开场。</p>
+      <Sketch name="quill" class="section-sketch" />
+      <h2>卷首</h2>
     </div>
     {prefaces.map((a, i) => (
       <a href={articleUrl(a)} class="preface-link">
         <span class="number">0{i + 1}</span>
-        <span>
+        <span class="preface-text">
           <strong>{a.title}</strong>
           <small>{a.author}</small>
         </span>
-        <Icon name="arrow" size={18} />
       </a>
     ))}
   </section>
+
   <section class="home-reading">
     <div class="section-heading">
-      <div>
-        <h2>先从这三篇读起</h2>
+      <div class="section-heading-main">
+        <Sketch name="book" class="section-sketch" />
+        <h2>近期文章</h2>
       </div>
-      <a href="/catalog/">全部 {book.articles.length} 篇 →</a>
+      <a href="/catalog/">全部 →</a>
     </div>
-    <p class="muted small" data-hot-caption>
-      先读这三篇，看看哪篇合你口味。
-    </p>
-    <div class="hot-works" data-hot-works>
+    <div class="hot-works glass" data-hot-works>
       {['a03', 'a10', 'tianhuaban'].map((id, i) => {
         const a = book.articles.find((x) => x.id === id)!;
+        const ink = volumeInks[book.categories.findIndex((c) => c.name === a.category)];
         return (
-          <a class="hot-work" href={articleUrl(a)}>
+          <a
+            class="hot-work"
+            href={articleUrl(a)}
+            style={`--vol: ${ink ?? 'var(--accent)'}`}
+          >
             <span class="work-index">0{i + 1}</span>
-            <span class="eyebrow">
-              {genreNames[genreOf(a)]} / {a.category}
-            </span>
+            <span class="eyebrow">{a.category}</span>
             <h3>{a.title}</h3>
-            <p>{a.author}</p>
+            <p class="work-author">{a.author}</p>
             <span class="work-excerpt">
               {(a.body[0] ?? a.chapters?.[0]?.body[0] ?? '').slice(0, 60)}…
             </span>
@@ -102,64 +86,63 @@ const descriptions: Record<string, string> = {
       })}
     </div>
   </section>
+
   <HomeWriting />
+
   <section class="volume-section">
     <div class="section-heading">
-      <div>
-        <h2>九卷，各有天地</h2>
+      <div class="section-heading-main">
+        <Sketch name="shelf" class="section-sketch section-sketch--wide" />
+        <h2>九卷</h2>
       </div>
-      <span class="muted">{book.categories.length} 卷 · {book.articles.length} 篇</span>
+      <span class="section-links">
+        <a href="/submissions/">卷外 →</a>
+        <a href="/catalog/">按卷浏览 →</a>
+      </span>
     </div>
     <div class="volume-grid">
-      {book.categories
-        .filter((c) => descriptions[c.name])
-        .map((c, i) => (
-          <a
-            class="volume-card"
-            href={'/catalog/#' + c.id}
-            style={`--vol: ${volumeInks[i % volumeInks.length]}`}
-          >
-            <span class="number">0{i + 1}</span>
-            <div>
-              <h3>{c.name}</h3>
-              <p>{descriptions[c.name]}</p>
-            </div>
-            <span class="volume-meta">{c.articles.length} 篇</span>
-          </a>
-        ))}
-      <a class="volume-card volume-card-open" href="/submissions/">
-        <span class="number" aria-hidden="true">＋</span>
-        <div>
-          <h3>卷外</h3>
-          <p>后来写的，也收在这里。</p>
-        </div>
-        <span class="volume-meta">持续更新</span>
-      </a>
+      {book.categories.map((c, i) => (
+        <a
+          class="volume-card"
+          href={'/catalog/#' + c.id}
+          style={`--vol: ${volumeInks[i % volumeInks.length]}`}
+        >
+          <span class="number">0{i + 1}</span>
+          <span class="volume-text">
+            <strong>{c.name}</strong>
+          </span>
+        </a>
+      ))}
     </div>
   </section>
+
   <section data-home-bookmarks hidden>
     <div class="section-heading">
-      <h2>留着，下次再读</h2>
+      <h2>收藏</h2>
       <a href="/me/bookmarks/">
         我的收藏 <span data-home-bookmark-count></span> →
       </a>
     </div>
     <div data-home-bookmark-list class="bookmark-strip"></div>
   </section>
-  <section class="community-invitation">
-    <div>
-      <p class="eyebrow">书友之间</p>
-      <h2>读完了，聊几句。</h2>
-      <p>哪一句让你停了停？也可以聊聊近况。</p>
+
+  <section class="community-invitation glass" data-specular>
+    <Sketch name="cup" class="community-sketch sketch--light" />
+    <div class="community-copy">
+      <h2>讨论区</h2>
     </div>
     <a class="button" href="/community/">
-      去社区聊聊 <Icon name="arrow" size={18} />
+      进入社区 <Icon name="arrow" size={17} />
     </a>
   </section>
+
   <section class="recent-section">
     <div class="section-heading">
-      <h2>最近的讨论</h2>
-      <a href="/community/?tab=latest">最近讨论 →</a>
+      <div class="section-heading-main">
+        <Sketch name="letter" class="section-sketch" />
+        <h2>最近的讨论</h2>
+      </div>
+      <a href="/community/?tab=latest">全部讨论 →</a>
     </div>
     <div data-recent-discussions class="recent-grid" aria-busy="true">
       <div class="skeleton"></div>

@@ -1,170 +1,118 @@
+.submission-sketch {
+  position: absolute;
+  right: 3%;
+  top: 0;
+  width: clamp(120px, 15vw, 176px);
+  opacity: 0.62;
+  z-index: 0;
+  pointer-events: none;
+}
 .submission-masthead {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
   gap: 64px;
-  align-items: center;
-  padding: 64px 0 60px;
-  border-bottom: 1px solid var(--line);
+  align-items: end;
+  padding: 12px 0 40px;
 }
 .submission-masthead h1 {
-  font: 400 clamp(40px, 5vw, 66px)/1.35 var(--serif);
-  letter-spacing: 0.035em;
-  margin: 22px 0;
+  margin: 16px 0 0;
+  font-size: clamp(44px, 5.6vw, 76px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
 }
-.submission-intro {
-  color: var(--muted);
-  line-height: 2;
+.submission-masthead-side {
+  padding-bottom: 6px;
 }
 .submission-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: 10px 20px;
   align-items: center;
-  margin-top: 28px;
+  margin-top: 30px;
 }
-.submission-plate {
-  width: 100%;
-  max-width: 470px;
-  min-width: 0;
-  margin: 0;
-  justify-self: end;
-  display: grid;
-  gap: 12px;
-  justify-items: center;
-}
-.plate-sheet {
-  position: relative;
-  width: min(420px, 100%);
-  aspect-ratio: 5 / 6;
-  display: flex;
-  flex-direction: column;
-  padding: 30px 34px 26px;
-  background: var(--raised);
-  border: 1px solid var(--line);
-  box-shadow:
-    10px 10px 0 -1px var(--panel),
-    10px 10px 0 0 var(--line),
-    0 26px 60px #33271612;
-  transform: rotate(-1.2deg);
-}
-.plate-sheet::after {
-  content: '';
-  position: absolute;
-  left: 34px;
-  right: 34px;
-  bottom: 106px;
-  height: 108px;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 26px,
-    color-mix(in srgb, var(--line) 70%, transparent) 26px 27px
-  );
-  pointer-events: none;
-}
-.plate-label {
-  margin: 0;
-  font-size: 10.5px;
-  letter-spacing: 0.18em;
+.submission-actions > a:not(.button) {
+  font-size: var(--fs-ui);
   color: var(--muted);
+  text-decoration: none;
 }
-.plate-mark {
-  margin: 10px 0 0;
-  font: 400 clamp(96px, 12vw, 148px)/1.1 var(--serif);
-  letter-spacing: 0.04em;
+.submission-actions > a:not(.button):hover {
   color: var(--ink);
 }
-.plate-note {
-  margin: 14px 0 0;
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--muted);
+/* 刊例：一条横贯全宽的四栏细线带，不是一块悬空的玻璃盒 */
+.submission-facts {
+  padding: 16px 0 22px;
+  border-radius: 0;
+  border-top: var(--hair) solid var(--line-strong);
+  border-bottom: var(--hair) solid var(--line-soft);
 }
-.plate-stamp {
-  position: absolute;
-  right: 38px;
-  bottom: 118px;
-  width: 62px;
-  height: 62px;
+.submission-facts dl {
   display: grid;
-  place-items: center;
-  border: 2px solid var(--accent);
-  border-radius: 3px;
-  color: var(--accent);
-  font: 15px/1.15 var(--serif);
-  letter-spacing: 0.05em;
-  text-align: center;
-  writing-mode: vertical-rl;
-  transform: rotate(5deg);
-  opacity: 0.9;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 40px;
+  margin: 0;
 }
-.plate-meta {
-  margin: auto 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--ink);
+.submission-facts dl > div {
   display: grid;
   gap: 7px;
-  font-size: 12px;
+  padding-left: 14px;
+  border-left: var(--hair) solid var(--line-soft);
 }
-.plate-meta div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+.submission-facts dl > div:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
-.plate-meta dt {
+.submission-facts dt {
+  font: 500 var(--fs-label) / 1.6 var(--mono);
+  letter-spacing: var(--track-label);
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.06em;
 }
-.plate-meta dd {
+.submission-facts dd {
   margin: 0;
+  font-size: var(--fs-ui);
+  font-weight: 500;
   color: var(--ink);
-}
-.submission-plate figcaption {
-  color: var(--muted);
-  text-align: center;
-  font: 12.5px/1.8 var(--kai);
-  letter-spacing: 0.1em;
 }
 .submission-discovery {
   padding: 44px 0;
+  margin-top: 8px;
+  border-top: var(--hair) solid var(--line-strong);
 }
+/* 检索带：一行工具，不是一张表单卡 */
 .submission-filters {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px;
-  background: var(--raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-top: var(--hair) solid var(--line-strong);
+  border-bottom: var(--hair) solid var(--line-soft);
+  border-radius: 0;
+  padding: 14px 0;
+  background: none;
 }
 .submission-search {
   display: flex;
-  gap: 12px;
+  flex: 1 1 260px;
+  min-width: 0;
 }
 .submission-search input {
-  flex: 1;
-  min-width: 0;
-  background: var(--paper);
+  width: 100%;
 }
-.submission-filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 18px;
-  align-items: end;
+.submission-filters select {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 132px;
+  font-size: var(--fs-ui);
 }
-.submission-filter-row > label {
-  display: grid;
-  gap: 5px;
-  font-size: 13px;
-  color: var(--muted);
-  flex: 1;
-  min-width: 130px;
-}
-.submission-filter-row .submission-short {
+.submission-short {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-width: 190px;
-  align-self: center;
-  flex: 1.25;
+  gap: 8px;
+  padding-inline: 6px;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  white-space: nowrap;
 }
 .submission-short input,
 .writing-indent-control input {
@@ -182,24 +130,31 @@
   color: var(--muted);
   font-size: 14px;
 }
+/* 来稿是一张目录：细线分栏，没有卡片盒 */
 .submission-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--hair) solid var(--line-strong);
 }
 .submission-card {
   min-width: 0;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--raised);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  padding: 26px 0 24px;
+  border-radius: 0;
+  background-image: none;
+  box-shadow: none;
 }
-.submission-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
-  box-shadow: 0 8px 24px #33271608;
+.submission-grid > .submission-card:nth-child(2n) {
+  padding-left: 36px;
+  border-left: var(--hair) solid var(--line-soft);
+}
+.submission-grid > .submission-card:nth-child(n + 3) {
+  border-top: var(--hair) solid var(--line-soft);
+}
+@media (hover: hover) {
+  .submission-card:hover h2 a {
+    color: var(--accent);
+  }
 }
 .submission-card-top,
 .submission-card-foot {
@@ -210,8 +165,9 @@
   justify-content: space-between;
 }
 .submission-card h2 {
-  font: 25px/1.55 var(--serif);
-  margin: 20px 0 12px;
+  font: 500 21px/1.45 var(--sans);
+  letter-spacing: -0.028em;
+  margin: 12px 0 9px;
   overflow-wrap: anywhere;
 }
 .submission-card h2 a {
@@ -219,10 +175,10 @@
 }
 .submission-excerpt {
   color: var(--muted);
-  font-family: var(--serif);
-  line-height: 1.95;
-  margin: 0 0 24px;
-  min-height: 5.85em;
+  font-size: 13.5px;
+  line-height: 1.75;
+  margin: 0 0 14px;
+  min-height: 3.5em;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -231,8 +187,8 @@
   overflow-wrap: anywhere;
 }
 .submission-card-verse .submission-excerpt {
-  padding-left: 16px;
-  border-left: 2px solid var(--line);
+  padding-left: 14px;
+  border-left: var(--hair) solid var(--line);
 }
 .submission-author {
   font-size: 14px;
@@ -255,65 +211,99 @@
   margin: 32px auto 0;
   min-width: 160px;
 }
+.submission-grid > button {
+  justify-self: start;
+  grid-column: 1 / -1;
+}
 .submission-empty {
   grid-column: 1 / -1;
-  padding: 54px 24px;
-  text-align: center;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
+  padding: 48px 0 40px;
+  text-align: left;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 .submission-empty h3 {
-  font: 24px/1.5 var(--serif);
-  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 10px;
 }
 .submission-empty p {
   color: var(--muted);
 }
+/* 投稿是一条带子，不是又一块玻璃盒：上下细线，和九卷目录同一个语言 */
 .home-writing {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  gap: 16px 40px;
   align-items: center;
-  padding: 36px 40px;
-  margin: 48px 0;
-  background: var(--panel);
-  border-top: 2px solid var(--accent);
-  border-radius: 0 0 12px 12px;
+  padding: 30px 0;
+  margin: 88px 0 0;
+  border-top: var(--hair) solid var(--line-strong);
+  border-bottom: var(--hair) solid var(--line-soft);
+}
+.home-writing-copy {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.home-writing-sketch {
+  width: 72px;
+  flex: none;
+  opacity: 0.7;
 }
 .home-writing h2 {
-  font: clamp(24px, 3vw, 34px)/1.5 var(--serif);
-  margin: 10px 0;
+  margin: 8px 0 10px;
+  font-size: clamp(24px, 2.4vw, 30px);
 }
 .home-writing p {
   color: var(--muted);
+  margin: 0;
+  font-size: var(--fs-body);
 }
 .home-writing .submission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
   justify-content: flex-end;
   margin: 0;
+}
+.home-writing .submission-actions > a:not(.button) {
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  color: var(--muted);
+}
+.home-writing .submission-actions > a:not(.button):hover {
+  color: var(--ink);
 }
 .home-writing-latest {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  font-size: 14px;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
+  gap: 8px 18px;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  padding-top: 14px;
+  border-top: var(--hair) solid var(--line-soft);
 }
 .writing-workspace {
   padding-top: 20px;
 }
 .writing-topbar {
   position: sticky;
-  top: 0;
+  top: calc(var(--dock-top) + var(--dock-h) + 10px);
   z-index: 12;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 24px;
   padding: 14px 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: var(--hair) solid var(--line-soft);
 }
 .writing-topbar > a {
   text-decoration: none;
@@ -333,14 +323,31 @@
   font-size: 13px;
   padding: 8px 14px;
 }
+/* 次要动作只留文字，悬停才浮出一层极淡的底——一屏里只有主按钮是"实体" */
+.writing-top-actions button:not(.primary) {
+  padding: 0 12px;
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: var(--fs-ui);
+}
+.writing-top-actions button:not(.primary):hover {
+  background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
 .writing-guest-note,
 .writing-alert,
 .writing-conflict {
-  padding: 14px 20px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  font-size: 14px;
+  padding: 12px 0 12px 14px;
+  border: 0;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  background: none;
+  font-size: var(--fs-ui);
+  color: var(--muted);
 }
 .writing-conflict button {
   margin-right: 16px;
@@ -352,44 +359,69 @@
   margin: 28px 0 48px;
   align-items: start;
 }
+/* 稿纸就是纸：不透明的暖白、极小的圆角、一层很宽的落影 */
 .writing-paper {
-  border: 1px solid var(--line);
-  background: var(--raised);
-  border-radius: 4px;
-  padding: 32px 40px 24px;
-  margin: 0;
+  position: relative;
   min-width: 0;
-  box-shadow: 0 6px 30px #33271605;
+  margin: 0;
+  padding: 44px 54px 24px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--raised);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-rgb) / 0.05),
+    0 30px 70px -34px rgb(var(--shadow-rgb) / 0.42);
 }
 .writing-paper > .eyebrow {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
 }
 .writing-title {
   display: block;
   width: 100%;
+  min-height: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  font: 30px/1.55 var(--serif);
-  padding: 0 0 20px;
+  box-shadow: none;
+  font: 500 clamp(28px, 3.2vw, 38px) / 1.35 var(--sans);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  padding: 0 0 18px;
+}
+.writing-title:hover,
+.writing-title:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+.writing-title::placeholder {
+  color: color-mix(in srgb, var(--ink) 42%, transparent);
 }
 .writing-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
-  padding: 10px 0;
-  border-block: 1px solid var(--line);
+  padding: 8px 0;
+  border-block: var(--hair) solid var(--line-soft);
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 .writing-toolbar button {
   background: transparent;
-  font-size: 12px;
-  padding: 6px 8px;
+  box-shadow: none;
+  font-size: 12.5px;
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.writing-toolbar button:hover {
+  background-color: var(--well);
+  color: var(--ink);
+  box-shadow: none;
 }
 .writing-toolbar span {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--faint);
   margin-left: 8px;
 }
 .writing-body {
@@ -400,11 +432,21 @@
   border-radius: 0;
   padding: 0;
   background: transparent;
-  font: 18px/2 var(--serif);
+  box-shadow: none;
+  font: 19px/2 var(--serif);
+  color: var(--ink);
   resize: none;
   overflow: hidden;
   overflow-wrap: anywhere;
   tab-size: 2;
+}
+.writing-body:hover,
+.writing-body:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+.writing-body::placeholder {
+  color: color-mix(in srgb, var(--ink) 44%, transparent);
 }
 .writing-paper-foot {
   display: flex;
@@ -413,25 +455,48 @@
   gap: 8px;
   color: var(--muted);
   font-size: 12px;
-  border-top: 1px solid var(--line);
+  border-top: var(--hair) solid var(--line-soft);
   margin-top: 24px;
   padding-top: 14px;
 }
+/* 右栏是一条细线清单，不是第二块玻璃 */
 .writing-sidebar {
   position: sticky;
-  top: 100px;
+  top: calc(var(--dock-top) + var(--dock-h) + 20px);
   min-width: 0;
+  padding: 16px 0 0;
+  border-radius: 0;
+  border-top: var(--hair) solid var(--line-strong);
+  background: none;
+  box-shadow: none;
 }
 .writing-sidebar summary {
-  font: 18px/1.7 var(--serif);
+  font: 500 var(--fs-label) / 1.6 var(--mono);
+  letter-spacing: var(--track-label);
+  color: var(--muted);
+  text-transform: uppercase;
   cursor: pointer;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
+  border-bottom: 0;
+  list-style: none;
+}
+.writing-sidebar summary::-webkit-details-marker {
+  display: none;
+}
+.writing-sidebar summary::after {
+  content: '＋';
+  float: right;
+  color: var(--faint);
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+.writing-sidebar details[open] summary::after {
+  content: '−';
 }
 .writing-metadata {
   display: grid;
   gap: 22px;
-  padding-top: 22px;
+  padding-top: 18px;
   font-size: 14px;
 }
 .writing-metadata > label {
@@ -445,21 +510,39 @@
 .writing-tag-suggestions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 2px 14px;
 }
 .writing-tag-suggestions button {
-  padding: 6px 9px;
-  min-height: 36px;
-  font-size: 12px;
-  border: 1px solid var(--line);
-  background: transparent;
+  padding: 0;
+  min-height: 24px;
+  font-size: var(--fs-meta);
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+  background: none;
+  box-shadow: none;
+  border-bottom: var(--hair) solid transparent;
+}
+.writing-tag-suggestions button:hover {
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--line-strong);
+  transform: none;
+  box-shadow: none;
+}
+.writing-tag-suggestions button[aria-pressed='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 .writing-preview {
   max-width: var(--reading-width);
   margin: 50px auto 80px;
 }
 .writing-preview > h1 {
-  font: clamp(30px, 4vw, 44px)/1.5 var(--serif);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 .writing-prose > p {
@@ -533,7 +616,7 @@
   text-align: right;
 }
 .writing-publish-dialog h2 {
-  font: 26px/1.5 var(--serif);
+  font-size: 22px;
 }
 .writing-focus .site-header,
 .writing-focus .site-footer,
@@ -563,7 +646,8 @@
   align-items: center;
 }
 .writing-draft-card h2 {
-  font: 23px/1.5 var(--serif);
+  font: 500 19px/1.4 var(--sans);
+  letter-spacing: -0.025em;
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
@@ -591,7 +675,7 @@
   margin-top: 44px;
 }
 .submission-related h2 {
-  font-family: var(--serif);
+  font-family: var(--sans);
 }
 .submission-library {
   margin: 36px 0 60px;
@@ -624,44 +708,41 @@
   .submission-masthead h1 {
     margin-block: 16px;
   }
-  .submission-art {
-    max-width: 340px;
-    justify-self: center;
+  .submission-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
   }
-  .submission-art figcaption {
-    margin-top: 0;
-    font-size: 12px;
-    letter-spacing: 0.06em;
+  .submission-facts dl > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
   }
   .submission-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 0;
+  }
+  .submission-grid > .submission-card:nth-child(2n) {
+    padding-left: 0;
+    border-left: 0;
   }
   .submission-card {
-    padding: 22px;
+    padding: 22px 0 20px;
   }
   .submission-filters {
-    padding: 14px;
+    gap: 8px;
+    padding: 12px 0;
   }
   .submission-search {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .submission-search input {
-    width: 100%;
     flex-basis: 100%;
   }
-  .submission-search button {
-    width: 100%;
+  .submission-filters select {
+    flex: 1 1 40%;
+    min-width: 0;
   }
-  .submission-filter-row {
-    gap: 12px;
+  .submission-filters button[type='submit'] {
+    flex: 1 1 100%;
   }
-  .submission-filter-row > label {
-    min-width: 110px;
-  }
-  .submission-filter-row .submission-short {
-    min-width: 100%;
+  .submission-short {
+    padding-inline: 0;
   }
   .submission-discovery .section-heading {
     align-items: flex-start;
@@ -677,6 +758,8 @@
   }
   .writing-topbar {
     padding-block: 10px;
+    margin-inline: calc(var(--page-pad) * -1);
+    padding-inline: var(--page-pad);
   }
   .writing-save-state {
     text-align: right;
@@ -735,8 +818,7 @@
 }
 
 .submission-spotlight {
-  padding: 40px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 44px 0 8px;
 }
 .submission-spotlight-layout {
   display: grid;
@@ -744,32 +826,39 @@
   gap: 40px;
   margin-top: 24px;
 }
+.submission-hot-list {
+  display: block;
+  border-top: var(--hair) solid var(--line-strong);
+}
 .submission-hot-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 22px 0 20px;
+  border-radius: 0;
+  border-bottom: var(--hair) solid var(--line-soft);
+  background: none;
+  box-shadow: none;
 }
-.submission-hot-item:first-child {
-  padding-top: 0;
-}
-.submission-hot-item:last-child {
-  border-bottom: 0;
+@media (hover: hover) {
+  .submission-hot-item:hover h3 a {
+    color: var(--accent);
+  }
 }
 .submission-hot-item > div {
   min-width: 0;
 }
 .submission-hot-rank {
-  padding-top: 5px;
-  font: 11px/1.4 var(--ui);
+  padding-top: 2px;
+  font: 500 var(--fs-label) / 1 var(--mono);
   letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: var(--accent);
 }
 .submission-hot-item h3 {
-  font: 24px/1.5 var(--serif);
-  margin: 8px 0;
+  font: 500 20px/1.4 var(--sans);
+  letter-spacing: -0.026em;
+  margin: 6px 0 8px;
   overflow-wrap: anywhere;
 }
 .submission-hot-item h3 a {
@@ -784,7 +873,8 @@
 }
 .submission-hot-excerpt {
   color: var(--muted);
-  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.75;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -792,38 +882,55 @@
   overflow-wrap: anywhere;
   margin: 8px 0 14px;
 }
+/* 奖励栏是一张刊例，不是玻璃侧卡 */
 .submission-writing-note {
-  border-left: 1px solid var(--line);
-  padding: 0 0 0 28px;
   align-self: start;
+  padding: 0;
+  border-radius: 0;
+  border-top: var(--hair) solid var(--line-strong);
+  background-image: none;
+  box-shadow: none;
+}
+.submission-writing-note .eyebrow {
+  display: block;
+  margin: 0;
+  padding-top: 14px;
 }
 .submission-writing-note h3 {
-  font: 20px/1.7 var(--serif);
-  margin: 10px 0 20px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 6px 0 18px;
 }
 .submission-writing-awards {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
+  border-top: var(--hair) solid var(--line-soft);
 }
 .submission-writing-awards > div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-block: 8px;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: var(--hair) solid var(--line-soft);
 }
 .submission-writing-awards dt {
-  font-size: 13px;
+  font-size: var(--fs-ui);
   color: var(--muted);
 }
 .submission-writing-awards dd {
   margin: 0;
-  font: 23px/1.4 var(--serif);
+  font: 500 19px/1.3 var(--num);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
   white-space: nowrap;
 }
 .submission-writing-awards dd span {
   font-family: inherit;
   font-size: 11px;
+  font-weight: 400;
   color: var(--muted);
 }
 .submission-writing-note a {
@@ -838,10 +945,20 @@
 }
 .submission-topics a {
   text-decoration: none;
-  font-size: 12px;
-  padding: 5px 12px;
-  background: var(--panel);
-  border-radius: 20px;
+  font-size: var(--fs-meta);
+  padding: 0 0 2px;
+  background: none;
+  border-radius: 0;
+  border-bottom: var(--hair) solid var(--line);
+  box-shadow: none;
+  color: var(--muted);
+  transition:
+    color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+.submission-topics a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 .submission-feed-tabs {
   margin-bottom: 22px;
@@ -853,7 +970,7 @@
   border-radius: 12px;
 }
 .writing-reward-guide h2 {
-  font: 26px/1.5 var(--serif);
+  font-size: 22px;
 }
 .writing-reward-grid {
   display: grid;
@@ -862,7 +979,8 @@
   margin-block: 24px;
 }
 .writing-reward-grid strong {
-  font: 30px/1.4 var(--serif);
+  font: 600 26px/1.4 var(--num);
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 .writing-reward-grid h3 {

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ArticleList from '../components/ArticleList.astro';
+import Sketch from '../components/Sketch.astro';
 import { book } from '../lib/book';
 const volumeInks = [
   '#9a4433',
@@ -17,12 +18,12 @@ const volumeInks = [
 
 <Layout title="目录">
   <header class="page-head">
-    <p class="eyebrow">{book.categories.length} 卷 · {book.articles.length} 篇</p>
-    <h1>一班集目录</h1>
-    <p>从故园出发，向天外行去。</p>
+    <Sketch name="shelf" class="page-figure" />
+    <h1>目录</h1>
   </header>
   <div class="catalog-controls">
-    <div class="catalog-filter" aria-label="按文体筛选">
+    <div class="catalog-genres" role="group" aria-label="按文体筛选">
+      <span class="catalog-control-label">文体</span>
       <button data-genre-filter="" aria-pressed="true">
         全部
       </button>
@@ -39,30 +40,32 @@ const volumeInks = [
         长篇小说
       </button>
     </div>
-    <p data-catalog-count class="catalog-count" role="status">
-      共 {book.articles.length} 篇作品
-    </p>
+    <p data-catalog-count class="sr-only" role="status" aria-live="polite"></p>
   </div>
-  <nav class="tabs catalog-volumes" aria-label="卷目">
-    {book.categories.map((c) => (
-      <a href={`#${c.id}`}>{c.name}</a>
-    ))}
-  </nav>
-  <div class="catalog-grid">
-    {book.categories.map((c, i) => (
-      <section
-        id={c.id}
-        data-volume={c.name}
-        style={`--vol: ${volumeInks[i % volumeInks.length]}`}
-      >
-        <h2>
-          <span class="volume-no">{String(i + 1).padStart(2, '0')}</span>
-          {c.name}
-          <span class="volume-count">{c.articles.length} 篇</span>
-        </h2>
-        <ArticleList articles={book.articles.filter((a) => a.category === c.name)} />
-      </section>
-    ))}
+  <div class="catalog-layout">
+    <nav class="catalog-volumes" aria-label="卷目">
+      {book.categories.map((c, i) => (
+        <a href={`#${c.id}`} style={`--vol: ${volumeInks[i % volumeInks.length]}`}>
+          <span class="catalog-index-no">{String(i + 1).padStart(2, '0')}</span>
+          <span class="catalog-index-name">{c.name}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="catalog-grid">
+      {book.categories.map((c, i) => (
+        <section
+          id={c.id}
+          data-volume={c.name}
+          style={`--vol: ${volumeInks[i % volumeInks.length]}`}
+        >
+          <h2>
+            <span class="volume-no">{String(i + 1).padStart(2, '0')}</span>
+            {c.name}
+          </h2>
+          <ArticleList articles={book.articles.filter((a) => a.category === c.name)} />
+        </section>
+      ))}
+    </div>
   </div>
   <script>
     import '../scripts/catalog';

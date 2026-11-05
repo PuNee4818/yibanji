@@ -130,38 +130,29 @@ if (response?.ok) {
         await showResume({ id: row.article_id, chapter: row.chapter });
     })
     .catch(() => {});
-  const caption = document.querySelector('[data-hot-caption]')!;
-  void rpc<{ hot: { id: string; discussions: number }[] }>('community_highlights')
+  void rpc<{ hot: { id: string }[] }>('community_highlights')
     .then((data) => {
       const works = data.hot
-        .map((row) => ({ entry: find(row.id), discussions: row.discussions }))
+        .map((row) => ({ entry: find(row.id) }))
         .filter((x) => x.entry)
         .slice(0, 3);
       if (!works.length) {
-        caption.textContent = '这周还没有热文，先从这三篇读起。';
         return;
       }
-      caption.textContent = '按近七日的阅读与讨论排序。';
       const list = document.querySelector('[data-hot-works]')!;
       list.replaceChildren();
-      const genres: Record<string, string> = {
-        poetry: '诗歌',
-        essay: '散文',
-        story: '短篇小说',
-        novel: '长篇小说',
-      };
-      works.forEach(({ entry: a, discussions }, i) => {
+      works.forEach(({ entry: a }, i) => {
         if (!a) return;
         const link = document.createElement('a');
         link.className = 'hot-work';
         link.href = readingUrl(a.id);
         for (const [tag, cls, text] of [
           ['span', 'work-index', '0' + (i + 1)],
-          ['span', 'eyebrow', genres[a.genre] + ' / ' + a.category],
+          ['span', 'eyebrow', a.category],
           ['h3', '', a.title],
           ['p', '', a.author],
           ['span', 'work-excerpt', a.excerpt.slice(0, 60) + '…'],
-          ['span', 'text-link', (discussions ? discussions + ' 条讨论 · ' : '') + '开始阅读 →'],
+          ['span', 'text-link', '开始阅读 →'],
         ] as [string, string, string][]) {
           const el = document.createElement(tag);
           el.className = cls;
@@ -172,6 +163,6 @@ if (response?.ok) {
       });
     })
     .catch(() => {
-      caption.textContent = '热文暂未更新，先读这三篇。';
+      /* 取不到热文，就留着服务端那三篇 */
     });
 }

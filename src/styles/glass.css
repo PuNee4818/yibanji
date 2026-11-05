@@ -1,0 +1,263 @@
+/*
+ * 液态玻璃
+ *
+ * 一块面的构成，从后到前：
+ *   1. 背景被模糊、提饱和、微提亮 —— 颜色从后面渗进来，这是"透"
+ *   2. 一层很薄的乳白，只在顶部略厚 —— 这是"质"，不是"漆"
+ *   3. 上缘一道亮线、下缘一道弱光、外侧一道极细的暗线 —— 这是"厚度"
+ *   4. 上亮下暗的内侧体量 —— 这是"曲面"
+ *   5. 三层落影 —— 这是"浮起"
+ *
+ * 指针高光只改 ::before 的渐变中心，不触发重排。
+ */
+.glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-lg);
+  background-image: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.32) 0%,
+    rgb(255 255 255 / 0.11) 40%,
+    rgb(255 255 255 / 0.06) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat))
+    brightness(var(--glass-boost));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat))
+    brightness(var(--glass-boost));
+  box-shadow:
+    /* 外侧接触线：把玻璃从底上"切"下来 */
+    0 0 0 var(--hair) rgb(var(--shadow-rgb) / 0.16),
+    /* 上缘亮线、左右侧壁、下缘弱光 —— 玻璃的"边"必须能看见 */
+    inset 0 1px 0 0 rgb(255 255 255 / 0.95),
+    inset 1px 0 0 0 rgb(255 255 255 / 0.34),
+    inset -1px 0 0 0 rgb(255 255 255 / 0.34),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.26),
+    /* 内侧体量：顶部一段亮，底部一段暗，读起来才是弯的 */
+    inset 0 16px 26px -20px rgb(255 255 255 / 0.75),
+    inset 0 -20px 28px -26px rgb(var(--shadow-rgb) / 0.34),
+    /* 落影：贴地的一层 + 抬起来的两层 */
+    0 2px 4px rgb(var(--shadow-rgb) / 0.05),
+    0 14px 28px -16px rgb(var(--shadow-rgb) / 0.2),
+    0 44px 76px -38px rgb(var(--shadow-rgb) / 0.3);
+  transition:
+    box-shadow var(--dur-3) var(--ease-out),
+    background-color var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-spring);
+}
+
+/*
+ * 镜面：一道窄而强的顶光，加底缘的一点回光。
+ * 关键是"窄"——铺满整块就变成一层白漆。
+ */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    /* 贴着上缘的一条湿光：玻璃"润"的关键，窄且亮 */
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.6) 0,
+      rgb(255 255 255 / 0.16) 14px,
+      transparent 44px
+    ),
+    radial-gradient(
+      58% 38% at var(--mx, 26%) -12%,
+      rgb(255 255 255 / 0.62),
+      transparent 66%
+    ),
+    radial-gradient(72% 52% at 104% 116%, rgb(255 255 255 / 0.14), transparent 62%);
+  opacity: 0.95;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass[data-specular]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* 描边画成一条有方向的光：左上最亮、右下几乎消失、底边一道回光 */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: var(--hair);
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgb(255 255 255 / 0.96) 0%,
+    rgb(255 255 255 / 0.34) 14%,
+    rgb(255 255 255 / 0.05) 44%,
+    rgb(255 255 255 / 0.14) 68%,
+    rgb(255 255 255 / 0.52) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.glass--strong {
+  background-image: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.62) 0%,
+    rgb(255 255 255 / 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(30px) saturate(1.9) brightness(1.05);
+  backdrop-filter: blur(30px) saturate(1.9) brightness(1.05);
+}
+.glass--soft {
+  background-image: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.2) 0%,
+    rgb(255 255 255 / 0.04) 100%
+  );
+  box-shadow:
+    0 0 0 var(--hair) rgb(var(--shadow-rgb) / 0.1),
+    inset 0 var(--hair) 0 0 rgb(255 255 255 / 0.7),
+    0 6px 16px -12px rgb(var(--shadow-rgb) / 0.14);
+}
+.glass--flat,
+.glass--flat::before,
+.glass--flat::after {
+  content: none;
+}
+.glass--flat {
+  background-image: none;
+  background-color: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 var(--hair) rgb(var(--shadow-rgb) / 0.1);
+}
+
+/* 暗色：乳白要收成一层雾，只留边缘的光 */
+:root[data-theme='dark'] .glass {
+  background-image: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.09) 0%,
+    rgb(255 255 255 / 0.03) 46%,
+    rgb(255 255 255 / 0.015) 100%
+  );
+  box-shadow:
+    0 0 0 var(--hair) rgb(0 0 0 / 0.42),
+    inset 0 var(--hair) 0 0 rgb(255 255 255 / 0.3),
+    inset 0 calc(var(--hair) * -1) 0 0 rgb(255 255 255 / 0.06),
+    inset 0 16px 28px -22px rgb(255 255 255 / 0.16),
+    inset 0 -20px 28px -26px rgb(0 0 0 / 0.4),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 12px 26px -16px rgb(0 0 0 / 0.5),
+    0 40px 70px -36px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='dark'] .glass::before {
+  opacity: 0.55;
+  background:
+    radial-gradient(
+      58% 38% at var(--mx, 26%) -12%,
+      rgb(255 255 255 / 0.3),
+      transparent 64%
+    ),
+    radial-gradient(72% 52% at 104% 116%, rgb(255 255 255 / 0.06), transparent 62%);
+}
+:root[data-theme='dark'] .glass::after {
+  background: linear-gradient(
+    150deg,
+    rgb(255 255 255 / 0.5) 0%,
+    rgb(255 255 255 / 0.14) 16%,
+    rgb(255 255 255 / 0.02) 46%,
+    rgb(255 255 255 / 0.06) 70%,
+    rgb(255 255 255 / 0.22) 100%
+  );
+}
+
+/* 可选：缓慢流动的高光。只给首页那块主玻璃用，多了就吵 */
+@keyframes glass-drift {
+  0%,
+  100% {
+    background-position:
+      0% 0%,
+      0% 0%;
+  }
+  50% {
+    background-position:
+      18% 6%,
+      10% 0%;
+  }
+}
+.glass--live::before {
+  background-size:
+    160% 160%,
+    100% 100%;
+  animation: glass-drift 14s var(--ease-in-out) infinite;
+}
+
+/* 凹槽：输入框、分段控件的底槽 —— 玻璃的反面 */
+.glass-well,
+.glass-well:hover {
+  background-color: rgb(var(--shadow-rgb) / 0.06);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow:
+    inset 0 0 0 var(--hair) rgb(var(--shadow-rgb) / 0.1),
+    inset 0 1px 3px rgb(var(--shadow-rgb) / 0.09);
+}
+.glass-well::before,
+.glass-well::after {
+  content: none;
+}
+
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-meta);
+  color: var(--ink-soft);
+  background-color: var(--btn-fill);
+  -webkit-backdrop-filter: blur(14px) saturate(2);
+  backdrop-filter: blur(14px) saturate(2);
+  box-shadow:
+    0 0 0 var(--hair) var(--btn-edge),
+    inset 0 1px 0 var(--btn-rim),
+    0 4px 10px -6px rgb(var(--shadow-rgb) / 0.16);
+}
+
+/*
+ * 折射：位移贴图让边缘的倒影轻微变形，玻璃才不是一块磨砂板。
+ * 只在能吃下 url() 的引擎里开，其他引擎保留纯磨砂。
+ */
+@supports (backdrop-filter: blur(1px) url(#yb-refract)) {
+  :root[data-refract] .glass {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat))
+      brightness(var(--glass-boost)) url(#yb-refract);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat))
+      brightness(var(--glass-boost)) url(#yb-refract);
+  }
+}
+
+/* 支持磨砂才谈玻璃；不支持就退回实色，正文永远压在能读的底上 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass--strong {
+    background-color: var(--raised);
+    background-image: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass--soft,
+  .glass-chip {
+    background-color: var(--raised);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

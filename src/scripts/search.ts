@@ -241,7 +241,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     genre.disabled = !['works', 'all', 'submissions'].includes(source.value);
     if (starters) starters.hidden = !!query;
     if (!query) {
-      state.textContent = '输入几个字，从这里找起。';
+      state.textContent = '';
       if (full) historyReplace();
       return;
     }

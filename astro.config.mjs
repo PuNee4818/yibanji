@@ -9,6 +9,8 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   adapter: process.env.VERCEL === '1' ? vercel() : node({ mode: 'standalone' }),
   trailingSlash: 'always',
+  // 开发工具条会挡住页面底部的播放/操作区，本地预览时关掉
+  devToolbar: { enabled: false },
   vite: { build: { sourcemap: false } },
   integrations: [
     {

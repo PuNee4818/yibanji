@@ -1,48 +1,56 @@
 .search-panel {
   min-width: 0;
 }
+/* 检索台：一行大字输入，标签收进无障碍文本 */
+.search-panel form > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .search-row {
   display: flex;
-  gap: 12px;
-  margin: 12px 0 18px;
+  gap: 10px;
+  margin: 0 0 14px;
 }
 .search-row input {
   flex: 1;
   min-width: 0;
-  font-size: 16px;
-  padding: 15px 18px;
-  background: var(--panel);
-  border-color: transparent;
-}
-.search-row input:focus {
-  background: var(--raised);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: var(--r-md);
 }
 .search-row button {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding-inline: 24px;
+  padding-inline: 26px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-ui);
 }
 .search-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 18px;
-  margin-bottom: 20px;
+  gap: 10px 18px;
+  margin-bottom: 18px;
+  padding-top: 2px;
 }
 .search-filters label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 8px;
+  font: 500 var(--fs-label) / 1.6 var(--mono);
+  letter-spacing: var(--track-label);
   color: var(--muted);
 }
 .search-filters select {
-  background-color: var(--raised);
-  border-color: var(--line);
-  min-height: 36px;
-  padding: 5px 34px 5px 12px;
-  font-size: 12.5px;
-  border-radius: 999px;
+  min-height: 34px;
+  padding: 5px 32px 5px 12px;
+  font: 400 var(--fs-ui) / 1.4 var(--sans);
+  letter-spacing: -0.005em;
+  border-radius: var(--r-sm);
 }
 .search-workspace {
   display: grid;
@@ -54,23 +62,32 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
 }
 .search-results {
+  display: grid;
+  gap: 0;
   list-style: none;
   padding: 0;
   margin: 0;
 }
+.search-results:has(li) {
+  border-top: var(--hair) solid var(--line-strong);
+}
 .search-result {
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
+  padding: 18px 0 16px;
+  border-radius: 0;
+  border-bottom: var(--hair) solid var(--line-soft);
+  transition: background-color var(--dur-1) var(--ease-out);
 }
 .search-result > a {
   display: block;
-  font: 23px var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-decoration: none;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .search-result > p {
-  font: 14px/1.9 var(--serif);
-  margin: 12px 0;
+  font: 13px/1.8 var(--sans);
+  margin: 8px 0;
   color: var(--muted);
 }
 .search-result small {
@@ -83,21 +100,25 @@
   color: var(--accent);
 }
 .search-result:focus-within {
-  background: color-mix(in srgb, var(--panel) 60%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 mark {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   border-radius: 2px;
+  padding: 0 1px;
 }
+/* 预览是一页附言，不是又一块玻璃 */
 .search-preview {
   position: sticky;
-  top: 24px;
-  background: var(--panel);
-  border-radius: 14px;
-  padding: 22px;
+  top: calc(var(--dock-top) + var(--dock-h) + 16px);
+  padding: 4px 0 0 24px;
   max-height: 70dvh;
   overflow: auto;
+  border-radius: 0;
+  border-left: var(--hair) solid var(--line-soft);
+  background: none;
+  box-shadow: none;
 }
 .search-preview > button {
   float: right;
@@ -113,7 +134,6 @@ mark {
   overflow-wrap: anywhere;
 }
 .search-preview .button {
-  background: var(--raised);
   margin-top: 16px;
 }
 .search-history {
@@ -131,18 +151,19 @@ mark {
   color: var(--muted);
 }
 .search-history button {
-  min-height: 32px;
-  padding: 4px 12px;
-  font-size: 12.5px;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  min-height: 26px;
+  padding: 0 0 2px;
+  font-size: var(--fs-meta);
+  background: none;
+  border-radius: 0;
+  border-bottom: var(--hair) solid var(--line);
   color: var(--muted);
+  box-shadow: none;
 }
 .search-history button:hover {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
-  background: transparent;
+  color: var(--ink);
+  background: none;
+  border-bottom-color: var(--ink);
 }
 .search-history .quiet-button {
   border: 0;
@@ -174,8 +195,13 @@ mark {
   display: block;
   text-align: right;
   margin-top: 24px;
-  font-size: 12px;
+  font-size: var(--fs-meta);
   color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.all-search-link:hover {
+  color: var(--accent-deep);
 }
 @media (max-width: 680px) {
   .search-workspace:has(.search-preview:not([hidden])) {
@@ -212,8 +238,9 @@ mark {
   margin: 2px 0 28px;
 }
 .search-starters-label {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 8px;
+  font: 500 var(--fs-label) / 1.6 var(--mono);
+  letter-spacing: var(--track-label);
   color: var(--muted);
 }
 .search-chips {
@@ -223,19 +250,73 @@ mark {
   gap: 8px;
 }
 .search-chips button {
-  min-height: 34px;
-  padding: 5px 14px;
-  font-size: 12.5px;
-  background: var(--panel);
-  border: 1px solid transparent;
-  border-radius: 999px;
+  min-height: 26px;
+  padding: 0 0 2px;
+  font-size: var(--fs-meta);
+  background: none;
+  border-radius: 0;
+  border-bottom: var(--hair) solid var(--line);
+  color: var(--muted);
+  box-shadow: none;
 }
 .search-chips button:hover {
-  background: var(--raised);
-  border-color: var(--line);
-  color: var(--accent);
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 .search-chips > span {
   font-size: 12px;
   color: var(--muted);
+}
+/* 空态不是空白：把九卷摊在下面，找不到就先翻 */
+.search-browse {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: var(--hair) solid var(--line-strong);
+}
+.search-volumes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 48px;
+}
+.search-volumes a {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: var(--hair) solid var(--line-soft);
+  border-left: 2px solid transparent;
+  padding-left: 0;
+  text-decoration: none;
+  font-size: var(--fs-ui);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    padding-left var(--dur-2) var(--ease-out);
+}
+@media (hover: hover) {
+  .search-volumes a:hover {
+    border-left-color: var(--vol);
+    padding-left: 8px;
+  }
+}
+.search-volume-no {
+  font: 500 var(--fs-label) / 1.6 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+.search-volume-name {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+  .search-volumes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+}
+@media (max-width: 560px) {
+  .search-volumes {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,0 +1,207 @@
+---
+/*
+ * 手绘线稿。
+ *
+ * 画法刻意不工整：所有轮廓走一遍低频噪声位移（yb-sketch），
+ * 让直线有手腕的微微起伏；淡彩另走一遍更大尺度的位移（yb-wash），
+ * 像水彩涂出了线外。线条分两级墨色，靠"少"而不是"满"来留白。
+ *
+ * 颜色全部取自主题令牌，明暗两套自动换墨、换彩。
+ */
+interface Props {
+  name: 'desk' | 'book' | 'quill' | 'shelf' | 'cup' | 'window' | 'letter';
+  class?: string;
+}
+const { name, class: cls = '' } = Astro.props;
+
+const views: Record<Props['name'], string> = {
+  desk: '0 0 520 430',
+  book: '0 0 240 170',
+  quill: '0 0 180 190',
+  shelf: '0 0 260 180',
+  cup: '0 0 200 180',
+  window: '0 0 200 210',
+  letter: '0 0 200 170',
+};
+---
+
+<svg
+  class:list={['sketch', `sketch--${name}`, cls]}
+  viewBox={views[name]}
+  fill="none"
+  role="presentation"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    name === 'desk' && (
+      <>
+        {/* 窗外的天光、书页下的影：色先铺，线后落 */}
+        <path data-wash="clay" d="M74 248V112a76 76 0 0 1 152 0v136Z" filter="url(#yb-wash)" />
+        <path data-wash="sage" d="M196 292c42-14 78-14 114 0v36c-42-14-78-14-114 0Z" filter="url(#yb-wash)" />
+        <path data-wash="red" d="M444 262h48v24a24 24 0 0 1-48 0Z" filter="url(#yb-wash)" />
+        <ellipse data-shadow cx="310" cy="342" rx="132" ry="15" />
+        <ellipse data-shadow cx="466" cy="314" rx="42" ry="6" />
+
+        <g data-ink filter="url(#yb-sketch)">
+          {/* 拱窗：内外两道框，中间一竖一横 */}
+          <path d="M70 250V112a80 80 0 0 1 160 0v138M70 250h160" />
+          <path d="M62 258V106a88 88 0 0 1 176 0v152M56 258h248M56 266h244" />
+          <path d="M150 32v218M70 168h160" />
+          {/* 窗外伸进来的一枝 */}
+          <path d="M84 212c12-32 28-52 56-62" />
+          <path d="M92 188c-8-14-8-26-2-36 10 6 14 18 10 30M110 168c-4-16 2-28 12-32 6 12 4 24-4 34M128 154c2-14 12-20 22-20 0 12-8 20-18 24" />
+          {/* 桌面与桌沿 */}
+          <path d="M8 300c142-4 352 4 504-2M8 314c142-4 352 8 504 2" />
+          {/* 摊开的书 */}
+          <path d="M196 292c42-14 78-14 114-4 36-10 72-10 114 4v36c-42-14-78-14-114-4-36-10-72-10-114 4Z" />
+          <path d="M310 288v36M196 328c42-12 78-12 114-2 36-10 72-10 114 2v6c-42-12-78-12-114-2-36-10-72-10-114 2Z" />
+          {/* 茶杯与碟 */}
+          <path d="M444 262h48v24a24 24 0 0 1-48 0ZM442 262h52" />
+          <path d="M492 268c14-2 14 22 0 20M436 312h64" />
+          {/* 小瓶与枝叶 */}
+          <path d="M46 300h46l-6-38H52ZM60 262v-10h18v10" />
+          <path d="M70 252c0-26 14-42 34-48M70 240c-12-12-22-14-32-12" />
+          <path d="M84 218c6-12 18-16 26-12-4 10-14 14-24 16M52 232c-10-4-18-2-22 4 8 6 16 6 22 0" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M212 300c34-10 62-10 86-4M212 308c34-10 62-10 86-4M212 316c34-10 62-10 86-4" />
+          <path d="M322 296c24-6 52-6 86 4M322 304c24-6 52-6 86 4M322 312c24-6 52-6 86 4" />
+          <path d="M456 250c-6-8 6-12 0-20M474 250c-6-8 6-12 0-20" />
+          <path d="M108 344l64-48 6-6-64 48ZM120 334l8 6M108 344l-8 6 12-10" />
+          {/* 光点 */}
+          <path d="M262 58v12m-6-6h12M356 92v9m-4.5-4.5h9M188 42v8m-4-4h8" />
+          <circle cx="292" cy="82" r="1.6" />
+          <circle cx="384" cy="48" r="1.6" />
+          <circle cx="118" cy="96" r="1.6" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'book' && (
+      <>
+        <path data-wash="clay" d="M20 62c42-18 76-18 100-6v66c-24-12-58-12-100 6Z" filter="url(#yb-wash)" />
+        <path data-wash="sage" d="M120 56c24-12 58-12 100 6v66c-42-18-76-18-100-6Z" filter="url(#yb-wash)" />
+        <path data-wash="red" d="M164 56V16l12 8 12-8v42Z" filter="url(#yb-wash)" />
+        <ellipse data-shadow cx="120" cy="140" rx="104" ry="9" />
+        <g data-ink filter="url(#yb-sketch)">
+          <path d="M20 62c42-18 76-18 100-6 24-12 58-12 100 6v66c-42-18-76-18-100-6-24-12-58-12-100 6Z" />
+          <path d="M120 56v66M20 128c42-16 76-16 100-6 24-10 58-10 100 6" />
+          <path d="M164 56V16l12 8 12-8v40" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M34 72c34-13 62-13 82-5M34 84c34-13 62-13 82-5M34 96c34-13 62-13 82-5M34 108c34-13 62-13 82-5" />
+          <path d="M124 67c20-8 48-8 82 5M124 79c20-8 48-8 82 5M124 91c20-8 48-8 82 5M124 103c20-8 48-8 82 5" />
+          <path d="M12 148h216" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'quill' && (
+      <>
+        <path data-wash="clay" d="M126 20c16 24 12 58-14 80-16-18-14-54 14-80Z" filter="url(#yb-wash)" />
+        <path data-wash="blue" d="M84 148h48v28a8 8 0 0 1-48 0Z" filter="url(#yb-wash)" />
+        <g data-ink filter="url(#yb-sketch)">
+          <path d="M126 20c16 24 12 58-14 80-16-18-14-54 14-80Z" />
+          <path d="M126 20C104 62 76 108 44 158M44 158l-10 16 18-8" />
+          <path d="M84 148h48v26a8 8 0 0 1-48 0ZM90 148v-10h36v10" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M120 36c8 12 8 28-2 42M112 58c-8 4-14 12-16 20M104 74c-10 6-18 16-22 26M96 92c-12 8-20 18-26 30M118 30c-4 14-12 24-22 30" />
+          <path d="M94 160h28M94 168h20M18 182h146" />
+          <circle cx="158" cy="34" r="2" />
+          <circle cx="42" cy="56" r="1.6" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'shelf' && (
+      <>
+        <path data-wash="red" d="M40 150V64h20v86Z" filter="url(#yb-wash)" />
+        <path data-wash="sage" d="M86 150V58h18v92Z" filter="url(#yb-wash)" />
+        <path data-wash="blue" d="M160 150V66h18v84Z" filter="url(#yb-wash)" />
+        <path data-wash="clay" d="M202 150V72h20v78Z" filter="url(#yb-wash)" />
+        <g data-ink filter="url(#yb-sketch)">
+          <path d="M18 150V76h20v74M40 150V64h20v86M62 150V84h22v66M86 150V58h18v92M108 150l6-80 20 2-6 78M136 150V80h22v70M160 150V66h18v84M180 150V88h20v62M202 150V72h20v78" />
+          <path d="M4 150h252M4 156h252" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M24 88h8M24 132h8M46 76h8M46 136h8M68 96h10M68 136h10M90 70h8M90 136h8M114 84h12M114 136h12M142 92h12M142 136h10M166 78h8M166 136h8M186 100h8M186 136h8M208 84h8M208 136h8" />
+          <path d="M132 68l-4 6M230 148l4 -4" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'cup' && (
+      <>
+        <path data-wash="clay" d="M28 92h52v34a26 26 0 0 1-52 0Z" filter="url(#yb-wash)" />
+        <path data-wash="sage" d="M112 100h52v34a26 26 0 0 1-52 0Z" filter="url(#yb-wash)" />
+        <ellipse data-shadow cx="54" cy="156" rx="42" ry="5" />
+        <ellipse data-shadow cx="138" cy="164" rx="42" ry="5" />
+        <g data-ink filter="url(#yb-sketch)">
+          <path d="M28 92h52v30a26 26 0 0 1-52 0ZM26 92h56" />
+          <path d="M80 98c16-2 16 26 0 24M112 100h52v30a26 26 0 0 1-52 0ZM110 100h56" />
+          <path d="M164 106c16-2 16 26 0 24M20 152h70M104 160h70" />
+          <path d="M8 170h184" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M42 80c-6-8 6-12 0-22M64 80c-6-8 6-12 0-22M126 88c-6-8 6-12 0-22M148 88c-6-8 6-12 0-22" />
+          <path d="M92 40c8-10 18-14 30-12M92 40c-2 8 0 14 6 18" />
+          <circle cx="160" cy="46" r="2" />
+          <circle cx="26" cy="48" r="1.6" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'window' && (
+      <>
+        <path data-wash="clay" d="M40 178V80a60 60 0 0 1 120 0v98Z" filter="url(#yb-wash)" />
+        <path data-wash="red" d="M58 190l42 20 42-20-42 8Z" filter="url(#yb-wash)" />
+        <g data-ink filter="url(#yb-sketch)">
+          <path d="M36 180V80a64 64 0 0 1 128 0v100M36 180h128" />
+          <path d="M28 180V78a72 72 0 0 1 144 0v102M22 180h156M22 188h156" />
+          <path d="M100 16v164M36 106h128" />
+          <path d="M44 162c4-28 18-44 40-52" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M52 146c-8-10-8-20-4-28 8 6 12 16 10 26M68 128c-2-12 4-22 12-24 4 10 2 20-4 28" />
+          <path d="M64 192l28 14M100 192l28 14M136 192l20 10" />
+          <circle cx="146" cy="52" r="1.8" />
+          <circle cx="58" cy="60" r="1.6" />
+        </g>
+      </>
+    )
+  }
+
+  {
+    name === 'letter' && (
+      <>
+        <path data-wash="clay" d="M40 20h120v130H40Z" filter="url(#yb-wash)" />
+        <ellipse data-shadow cx="102" cy="154" rx="66" ry="6" />
+        <g data-ink filter="url(#yb-sketch)">
+          <path d="M40 20h120v130H40ZM160 20l-30 30h30" />
+          <path d="M56 66h88M56 84h88M56 102h64" />
+          <path d="M112 132l54-70 10-6-54 70Z" />
+          <path d="M112 132l-6 10 10-4" />
+        </g>
+        <g data-fine filter="url(#yb-sketch)">
+          <path d="M130 50h30M56 120h36" />
+          <circle cx="100" cy="136" r="9" />
+          <path d="M96 136l3 3 5-6" />
+          <path d="M20 160h160" />
+          <circle cx="176" cy="34" r="1.8" />
+        </g>
+      </>
+    )
+  }
+</svg>

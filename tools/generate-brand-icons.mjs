@@ -1,41 +1,66 @@
-import { chromium } from '@playwright/test';
+/*
+ * 从 public/favicon.svg 生成全部位图图标。
+ *
+ * 标签页用的 ICO 保留透明底，只看得见一枚朱印；
+ * 桌面 / PWA 图标另补一张暖纸底，免得系统自己塞一块纯白或纯黑进来。
+ * 用 sharp 直接矢量栅格化，不依赖本机装没装 Chromium。
+ */
+import sharp from 'sharp';
 import { readFileSync, writeFileSync } from 'node:fs';
-const svg = readFileSync('public/favicon.svg', 'utf8');
-const browser = await chromium.launch();
-try {
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
-  const images = new Map();
-  for (const size of [16, 32, 48, 180, 192, 512]) {
-    await page.setViewportSize({ width: size, height: size });
-    await page.setContent(
-      '<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>' + svg,
-    );
-    const png = await page.screenshot({ omitBackground: true });
-    images.set(size, png);
-    if (size === 180) writeFileSync('public/apple-touch-icon.png', png);
-    if (size === 192 || size === 512) writeFileSync('public/icon-' + size + '.png', png);
-  }
-  const sizes = [16, 32, 48],
-    header = Buffer.alloc(6 + 16 * sizes.length);
-  header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(sizes.length, 4);
-  let offset = header.length;
-  sizes.forEach((size, index) => {
-    const start = 6 + 16 * index,
-      image = images.get(size);
-    header[start] = size;
-    header[start + 1] = size;
-    header.writeUInt16LE(1, start + 4);
-    header.writeUInt16LE(32, start + 6);
-    header.writeUInt32LE(image.length, start + 8);
-    header.writeUInt32LE(offset, start + 12);
-    offset += image.length;
-  });
-  writeFileSync(
-    'public/favicon.ico',
-    Buffer.concat([header, ...sizes.map((size) => images.get(size))]),
+
+const mark = readFileSync('public/favicon.svg', 'utf8');
+
+// 把 viewBox 往外扩一圈：印记自动留出边距，纸面上有向左上斜进来的光
+const paper = mark
+  .replace('viewBox="0 0 64 64"', 'viewBox="-8 -8 80 80"')
+  .replace(
+    '</defs>',
+    `<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf7" />
+      <stop offset="1" stop-color="#e8ddc9" />
+    </linearGradient>
+    <radialGradient id="sun" cx="26%" cy="12%" r="86%">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#fffaf0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="-8" y="-8" width="80" height="80" fill="url(#paper)" />
+  <rect x="-8" y="-8" width="80" height="80" fill="url(#sun)" />`,
   );
-  console.log('Exported favicon ICO, Apple icon, and 192/512 PNGs from the original SVG.');
-} finally {
-  await browser.close();
+
+const render = (svg, size) =>
+  sharp(Buffer.from(svg.replace('<svg ', `<svg width="${size}" height="${size}" `)))
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+
+for (const [file, size] of [
+  ['apple-touch-icon.png', 180],
+  ['icon-192.png', 192],
+  ['icon-512.png', 512],
+]) {
+  writeFileSync(`public/${file}`, await render(paper, size));
 }
+
+const sizes = [16, 32, 48];
+const images = await Promise.all(
+  sizes.map(async (size) => ({ size, data: await render(mark, size) })),
+);
+const header = Buffer.alloc(6 + 16 * sizes.length);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(sizes.length, 4);
+let offset = header.length;
+images.forEach(({ size, data }, index) => {
+  const start = 6 + 16 * index;
+  header[start] = size;
+  header[start + 1] = size;
+  header.writeUInt16LE(1, start + 4);
+  header.writeUInt16LE(32, start + 6);
+  header.writeUInt32LE(data.length, start + 8);
+  header.writeUInt32LE(offset, start + 12);
+  offset += data.length;
+});
+writeFileSync(
+  'public/favicon.ico',
+  Buffer.concat([header, ...images.map(({ data }) => data)]),
+);
+console.log('Exported favicon ICO, Apple icon, and 192/512 PNGs from favicon.svg.');

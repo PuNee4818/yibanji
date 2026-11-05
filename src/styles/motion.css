@@ -1,21 +1,29 @@
 @keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    translate: 0 10px;
+    filter: blur(2px);
   }
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
+    filter: none;
+  }
+}
+/* 入场只动 opacity 与 translate，把 transform 留给悬停，两者不打架 */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 @keyframes tap-bloom {
   45% {
-    transform: scale(1.16);
-  }
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
+    transform: scale(1.14);
   }
 }
 @keyframes turn-next {
@@ -38,93 +46,92 @@
     transform: none;
   }
 }
-a,
-button,
-input,
-select,
-textarea,
-summary {
-  transition:
-    color 0.18s,
-    background-color 0.2s,
-    border-color 0.2s,
-    transform 0.24s var(--ease),
-    opacity 0.2s;
-}
-button:active,
-.button:active {
-  transform: translateY(1px) scale(0.98);
-}
-.site-header > nav a::after {
-  transition: transform 0.3s var(--ease);
-}
-.site-header > nav a:hover::after {
-  transform: scaleX(1);
-}
-/* 装饰性入场动画已移除：阅读站点不需要每次打开都演一遍“墨迹生长”。 */
-.preface-link:hover svg,
-.community-invitation .button:hover svg {
-  transform: translateX(4px);
-}
-.preface-link svg,
+
 .button svg {
-  transition: transform 0.3s var(--ease);
+  transition: transform var(--dur-3) var(--ease-spring);
 }
-/* Editorial links move their typography, never a rectangular wash. */
-.hot-work h3,
-.volume-card h3,
-.hot-work .text-link,
-.volume-meta,
-.article-actions svg {
-  transition:
-    transform 0.38s var(--ease),
-    color 0.24s;
+.button:hover svg {
+  transform: translateX(3px);
 }
-@media (hover: hover) {
-  .hot-work:hover h3,
-  .volume-card:hover h3 {
-    transform: translateX(4px);
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 0.7s var(--ease-out) both;
   }
-  .hot-work:hover .text-link,
-  .volume-card:hover .volume-meta {
-    transform: translateX(6px);
+  .hero-copy > :nth-child(2) {
+    animation-delay: 40ms;
   }
-  .article-actions > :is(button, a):hover svg {
-    transform: translateY(-2px);
+  .hero-copy > :nth-child(3) {
+    animation-delay: 90ms;
   }
-}
-.hot-work:focus-visible h3,
-.volume-card:focus-visible h3 {
-  color: var(--accent);
-}
-dialog[open],
-.user-menu[open] nav {
-  animation: settle 0.24s var(--ease);
+  .hero-copy > :nth-child(4) {
+    animation-delay: 140ms;
+  }
+  .hero-feature {
+    animation: rise 0.9s var(--ease-out) 80ms both;
+  }
+  .preface-strip {
+    animation: rise 0.8s var(--ease-out) 180ms both;
+  }
+  .user-menu[open] nav,
+  dialog[open] {
+    animation: settle var(--dur-3) var(--ease-out);
+  }
+  .focus-controls {
+    transition:
+      opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-spring);
+  }
 }
 .article-actions button[aria-pressed='true'] svg {
-  animation: tap-bloom 0.35s var(--ease);
+  animation: tap-bloom var(--dur-3) var(--ease-spring);
 }
-.discussion-card,
-.search-result {
-  animation: settle 0.3s var(--ease);
+/* 列表条目依次落位：同组最多错 40ms，再多就慢了 */
+.reveal-in > *,
+[data-feed] > .discussion-card,
+.search-results > .search-result {
+  animation: settle var(--dur-3) var(--ease-out) both;
 }
-.reveal-in {
-  animation: settle 0.22s var(--ease) both;
+.reveal-in > :nth-child(2) {
+  animation-delay: 30ms;
+}
+.reveal-in > :nth-child(3) {
+  animation-delay: 60ms;
+}
+.reveal-in > :nth-child(4) {
+  animation-delay: 90ms;
+}
+.reveal-in > :nth-child(5) {
+  animation-delay: 120ms;
+}
+.reveal-in > :nth-child(n + 6) {
+  animation-delay: 150ms;
 }
 .skeleton {
   min-height: 90px;
-  background: var(--panel);
-  border-radius: 12px;
-  animation: pulse 1.5s ease-in-out infinite;
+  border-radius: var(--r-md);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--ink) 4%, transparent) 30%,
+    color-mix(in srgb, var(--ink) 7%, transparent) 50%,
+    color-mix(in srgb, var(--ink) 4%, transparent) 70%
+  );
+  background-size: 220% 100%;
+  animation: sheen 1.6s var(--ease-in-out) infinite;
+}
+@keyframes sheen {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
 }
 html[data-turn='next'] .reader {
-  animation: turn-next 0.3s var(--ease);
+  animation: turn-next var(--dur-3) var(--ease-out);
 }
 html[data-turn='prev'] .reader {
-  animation: turn-prev 0.3s var(--ease);
-}
-.focus-controls {
-  transition: opacity 0.35s;
+  animation: turn-prev var(--dur-3) var(--ease-out);
 }
 @keyframes page-in {
   from {
@@ -150,14 +157,14 @@ html[data-turn='prev'] .reader {
     view-transition-name: page-content;
   }
   ::view-transition-group(*) {
-    animation-duration: 0.12s;
-    animation-timing-function: var(--ease);
+    animation-duration: 0.18s;
+    animation-timing-function: var(--ease-out);
   }
   ::view-transition-old(page-content) {
-    animation: page-out 0.12s ease both;
+    animation: page-out 0.14s ease both;
   }
   ::view-transition-new(page-content) {
-    animation: page-in 0.12s ease both;
+    animation: page-in 0.22s var(--ease-out) both;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {

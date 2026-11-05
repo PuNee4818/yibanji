@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SubmissionDiscovery from '../../components/SubmissionDiscovery.astro';
-import SubmissionPlate from '../../components/SubmissionPlate.astro';
+import Sketch from '../../components/Sketch.astro';
 import { submissionGenres, submissionTags } from '../../lib/submissions';
 ---
 
@@ -10,27 +10,29 @@ import { submissionGenres, submissionTags } from '../../lib/submissions';
   description="在一班集发表散文、诗歌、小说，阅读新作、关注作者。草稿随时保存，作品发布后即可阅读。"
 >
   <section class="submission-masthead">
+    <Sketch name="letter" class="submission-sketch" />
     <div>
-      <p class="eyebrow">自由投稿</p>
+      <p class="eyebrow">投稿</p>
       <h1>
-        还有些话，
-        <br />
-        想写下来。
+        写一篇，<br />
+        发在这里。
       </h1>
-      <p class="submission-intro">
-        一件小事，也可以写得很长。
-        <br />
-        散文、诗歌、小说，都欢迎。没写完的，先存为草稿。
-      </p>
+    </div>
+    <div class="submission-masthead-side">
       <div class="submission-actions">
-        <a class="button primary" href="/write/">
-          写一篇文章 →
-        </a>
-        <a href="/me/writing/">我的创作 →</a>
+        <a class="button primary" href="/write/">开始写 →</a>
+        <a href="/me/writing/">我的草稿 →</a>
       </div>
     </div>
-    <SubmissionPlate />
   </section>
+  <aside class="submission-facts" aria-label="投稿说明">
+    <dl>
+      <div><dt>文体</dt><dd>散文、诗、小说</dd></div>
+      <div><dt>篇幅</dt><dd>不限</dd></div>
+      <div><dt>草稿</dt><dd>自动保存</dd></div>
+      <div><dt>发布</dt><dd>需登录</dd></div>
+    </dl>
+  </aside>
   <SubmissionDiscovery />
   <section class="submission-discovery" aria-labelledby="submission-feed-title">
     <div class="section-heading">
@@ -64,31 +66,25 @@ import { submissionGenres, submissionTags } from '../../lib/submissions';
           maxlength="100"
           placeholder="篇名、作者，或记得的一句话"
         />
-        <button type="submit">搜索 →</button>
       </div>
-      <div class="submission-filter-row">
-        <label>
-          文体
-          <select name="genre">
-            <option value="">全部文体</option>
-            {Object.entries(submissionGenres).map(([key, label]) => (
-              <option value={key}>{label}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          主题
-          <select name="tag">
-            <option value="">全部主题</option>
-            {submissionTags.map((tag) => (
-              <option>{tag}</option>
-            ))}
-          </select>
-        </label>
-        <label class="submission-short">
-          <input type="checkbox" name="short" /> 读一篇短文 <small>千字以内</small>
-        </label>
-      </div>
+      <label class="sr-only" for="submission-genre">文体</label>
+      <select id="submission-genre" name="genre">
+        <option value="">全部文体</option>
+        {Object.entries(submissionGenres).map(([key, label]) => (
+          <option value={key}>{label}</option>
+        ))}
+      </select>
+      <label class="sr-only" for="submission-tag">主题</label>
+      <select id="submission-tag" name="tag">
+        <option value="">全部主题</option>
+        {submissionTags.map((tag) => (
+          <option>{tag}</option>
+        ))}
+      </select>
+      <label class="submission-short">
+        <input type="checkbox" name="short" /> 短文
+      </label>
+      <button type="submit">搜索 →</button>
     </form>
     <div class="submission-feed-status">
       <p role="status" data-submission-status>

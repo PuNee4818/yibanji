@@ -15,7 +15,7 @@ function filter(value: string) {
         )),
     );
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.genreFilter === value)));
-  document.querySelector('[data-catalog-count]')!.textContent = '共 ' + count + ' 篇作品';
+  document.querySelector('[data-catalog-count]')!.textContent = '显示 ' + count + ' 篇';
 }
 buttons.forEach((b) =>
   b.addEventListener('click', () => {

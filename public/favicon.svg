@@ -1,8 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#9a4433"/>
-  <g fill="none" stroke="#fff8e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 18h28"/>
-    <path d="M16 28c6-1 11 1 16 5 5-4 10-6 16-5v19c-6-1-11 1-16 5-5-4-10-6-16-5Z"/>
-    <path d="M32 33v19"/>
+  <!-- 一枚引首章：透明底给标签页，PWA 位图由 tools/generate-brand-icons.mjs 补纸底 -->
+  <defs>
+    <radialGradient id="ink" cx="34%" cy="22%" r="96%">
+      <stop offset="0" stop-color="#bb573f" />
+      <stop offset="0.62" stop-color="#a44631" />
+      <stop offset="1" stop-color="#8a3524" />
+    </radialGradient>
+  </defs>
+  <!-- 站内印记是 48 网格；等比放大到 64，路径与 BrandMark.astro 完全一致 -->
+  <g transform="translate(32 32) scale(1.44) translate(-24 -24)">
+    <path
+      d="M15.4 5.8C22 5.4 28 5.4 34.6 5.8C37 5.8 38.8 7.6 38.8 10.2C39.1 19 39 28.4 38.8 37.8C38.8 40.2 37 42.2 34.6 42.2C28 42.6 22 42.6 15.4 42.2C13 42.2 11.2 40.2 11.2 37.8C11 28.4 10.9 19 11.2 10.2C11.2 7.6 13 5.8 15.4 5.8Z"
+      fill="url(#ink)"
+      stroke="#361009"
+      stroke-opacity="0.2"
+      stroke-width="0.7"
+    />
+    <path
+      d="M17.4 9.6C22 9.2 28 9.2 32.6 9.6C34 9.6 34.8 10.6 34.8 12C35 20 35 28.6 34.8 36C34.8 37.4 34 38.4 32.6 38.4C28 38.8 22 38.8 17.4 38.4C16 38.4 15.2 37.4 15.2 36C15 28.6 15 20 15.2 12C15.2 10.6 16 9.6 17.4 9.6Z"
+      fill="none"
+      stroke="#ffe2ce"
+      stroke-opacity="0.2"
+      stroke-width="0.85"
+    />
+    <path
+      d="M18.4 10.8C22.8 10.2 28.2 10.2 32.6 10.8"
+      fill="none"
+      stroke="#ffeede"
+      stroke-opacity="0.42"
+      stroke-width="1.15"
+      stroke-linecap="round"
+    />
+    <path
+      d="M18.4 39C23 39.6 28 39.6 32.6 39"
+      fill="none"
+      stroke="#ffe2ce"
+      stroke-opacity="0.12"
+      stroke-width="0.9"
+      stroke-linecap="round"
+    />
+    <!-- 白文「文」：一点、一横、一撇一捺 -->
+    <circle cx="24.6" cy="13.4" r="1.05" fill="#fff6e9" />
+    <g fill="none" stroke="#fff6e9" stroke-width="1.9" stroke-linecap="round">
+      <path d="M19.8 17.2c3.5-.5 7-.5 10.5 0" />
+      <path d="M29.8 21C27.4 25.8 24 30.4 19.2 34.2" />
+      <path d="M21 21.8c3.2 4.4 6.8 8.6 10.2 11.4 1 .8 2.2.6 2.8-.4" />
+    </g>
   </g>
 </svg>

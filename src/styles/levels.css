@@ -78,7 +78,8 @@
   margin-bottom: 16px;
 }
 .level-example > p:not(.small) {
-  font: 18px/1.9 var(--serif);
+  font-size: 15px;
+  line-height: 1.8;
 }
 @media (max-width: 680px) {
   .level-choices {

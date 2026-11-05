@@ -10,14 +10,17 @@
   padding: 28px 0 36px;
 }
 .profile-avatar {
-  width: 88px;
-  height: 88px;
+  width: 84px;
+  height: 84px;
   display: grid;
   place-items: center;
-  background: var(--panel);
-  color: var(--accent);
   border-radius: 50%;
-  font: 38px var(--serif);
+  font: 500 30px var(--sans);
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow:
+    inset 0 0 0 var(--hair) color-mix(in srgb, var(--accent) 20%, transparent),
+    inset 0 1px 0 var(--glass-hi);
 }
 .profile-identity {
   min-width: 0;
@@ -52,7 +55,9 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-width: 560px;
-  font: 17px/1.9 var(--serif);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
 }
 .profile-joined {
   margin: 18px 0 0;
@@ -72,9 +77,13 @@
 .profile-social {
   display: flex;
   align-items: center;
-  gap: 32px;
-  padding: 20px 0;
-  border-block: 1px solid var(--line);
+  gap: 28px;
+  padding: 14px 20px;
+  border-radius: var(--r-lg);
+  background-color: color-mix(in srgb, var(--white) 24%, transparent);
+  box-shadow:
+    inset 0 0 0 var(--hair) var(--glass-rim),
+    inset 0 1px 0 var(--glass-hi);
 }
 .profile-social > button {
   display: flex;
@@ -85,7 +94,8 @@
   border-color: transparent;
 }
 .profile-social strong {
-  font: 30px var(--serif);
+  font: 600 24px var(--num);
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .profile-social > button:hover {
@@ -98,7 +108,7 @@
 .profile-social-note {
   margin-left: auto;
   color: var(--muted);
-  font: 14px var(--serif);
+  font-size: var(--fs-meta);
 }
 .profile-publication {
   margin-top: 42px;
@@ -107,7 +117,6 @@
   font-size: 25px;
 }
 .profile-private {
-  border-bottom: 1px solid var(--line);
   padding-block: 8px;
 }
 .profile-growth-panel > summary {
@@ -117,7 +126,7 @@
   padding: 12px 0;
   min-height: 48px;
   cursor: pointer;
-  font: 18px var(--serif);
+  font: 500 15px var(--sans);
   list-style: none;
 }
 .profile-growth-panel > summary > span {
