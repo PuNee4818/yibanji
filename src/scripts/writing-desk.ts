@@ -20,7 +20,7 @@ async function load() {
       : '当前展示这台设备的草稿，登录后可继续写作并同步云端。';
   } catch {
     state.textContent = '云端暂时不可用，下面保留了本机草稿。';
-    const retry = el('button', '重试');
+    const retry = el('button', '重试', 'btn btn--line btn--sm');
     retry.addEventListener('click', () => void load());
     state.append(retry);
   }
@@ -72,22 +72,22 @@ function render() {
                 : tab === 'published'
                   ? '已公开'
                   : '已撤回'),
-        'eyebrow',
+        'label',
       ),
     );
-    const h = el('h2');
+    const h = el('h2', '', 'writing-draft-card__title');
     h.append(link(row.title || '未命名草稿', '/write/?draft=' + row.id));
     copy.append(
       h,
-      el('p', row.excerpt || row.summary || '还没有正文'),
+      el('p', row.excerpt || row.summary || '还没有正文', 'writing-draft-card__excerpt'),
       el('small', '上次编辑 · ' + new Date(row.updated_at!).toLocaleString('zh-CN'), 'muted'),
     );
     actions.append(
-      link(tab === 'draft' ? '继续写作 →' : '编辑', '/write/?draft=' + row.id, 'button'),
+      link(tab === 'draft' ? '继续写作 →' : '编辑', '/write/?draft=' + row.id, 'btn btn--line btn--sm'),
     );
     if (row.status === 'published') {
-      actions.append(link('阅读', submissionUrl(row.id)));
-      const withdraw = el('button', '撤回', 'quiet-button');
+      actions.append(link('阅读', submissionUrl(row.id), 'btn btn--quiet btn--sm'));
+      const withdraw = el('button', '撤回', 'btn btn--quiet btn--sm');
       withdraw.addEventListener('click', async () => {
         if (
           !window.confirm(
@@ -107,7 +107,7 @@ function render() {
       });
       actions.append(withdraw);
     }
-    const remove = el('button', '删除', 'quiet-button');
+    const remove = el('button', '删除', 'btn btn--quiet btn--sm');
     remove.addEventListener('click', async () => {
       if (
         !window.confirm(
@@ -140,7 +140,7 @@ function render() {
           : '这里还没有撤回的作品。',
       '想好了可以发表，没写完就先存着。',
     );
-    empty.append(link('开始写作 →', '/write/', 'button'));
+    empty.append(link('开始写作 →', '/write/', 'btn btn--line btn--sm'));
     list.append(empty);
   }
 }

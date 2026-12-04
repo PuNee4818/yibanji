@@ -4,6 +4,7 @@ import {
   submissionGenres,
   submissionUrl,
   isVerse,
+  formatDate,
   formattedWriting,
   writingStyle,
   inlineWriting,
@@ -21,45 +22,41 @@ export function link(text: string, href: string, className = '') {
   return node;
 }
 export function submissionCard(item: Submission) {
-  const card = el(
-    'article',
-    '',
-    'submission-card' + (isVerse(item.genre) ? ' submission-card-verse' : ''),
-  );
+  const card = el('article', '', 'work-row submission-card');
+  if (isVerse(item.genre)) card.classList.add('work-row--verse');
   card.dataset.submissionId = item.id;
-  const top = el('div', '', 'submission-card-top');
-  top.append(
-    el('span', submissionGenres[item.genre] || '作品', 'eyebrow'),
+  const main = el('div', '', 'work-row__main');
+  const meta = el('p', '', 'work-row__meta');
+  meta.append(
+    el('span', submissionGenres[item.genre] || '作品', 'label'),
     el(
       'span',
       `${item.word_count.toLocaleString()} 字 · 约 ${Math.max(1, Math.ceil(item.word_count / 450))} 分钟`,
-      'muted small',
+      'label',
     ),
   );
+  const heading = el('h2', '', 'work-row__title');
+  heading.append(link(item.title, submissionUrl(item.id)));
+  main.append(meta, heading);
+  if (item.summary) main.append(el('p', item.summary, 'work-row__excerpt'));
+  if (item.tags.length) {
+    const tags = el('div', '', 'work-row__tags');
+    for (const tag of item.tags)
+      tags.append(link('#' + tag, '/submissions/?tag=' + encodeURIComponent(tag)));
+    main.append(tags);
+  }
+  const side = el('div', '', 'work-row__side');
   const identity = el('div', '', 'author-identity');
   identity.append(
-    link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/', 'submission-author'),
+    link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/', 'work-row__author'),
   );
   if (item.level) identity.append(levelBadge(item.level));
   if (item.author_verified) identity.append(authorBadge());
-  const heading = el('h2');
-  heading.append(link(item.title, submissionUrl(item.id)));
-  const foot = el('div', '', 'submission-card-foot');
-  foot.append(
+  side.append(
     identity,
-    el(
-      'span',
-      new Date(item.published_at).toLocaleDateString('zh-CN') + ' · ' + item.like_count + ' 喜欢',
-      'muted small',
-    ),
+    el('span', formatDate(item.published_at) + ' · ' + item.like_count + ' 喜欢', 'work-row__stats'),
   );
-  card.append(top, heading, el('p', item.summary, 'submission-excerpt'), foot);
-  if (item.tags.length) {
-    const tags = el('div', '', 'submission-tags');
-    for (const tag of item.tags)
-      tags.append(link('#' + tag, '/submissions/?tag=' + encodeURIComponent(tag)));
-    card.append(tags);
-  }
+  card.append(main, side);
   return card;
 }
 export function renderWriting(target: HTMLElement, body: string, genre: string, indent: boolean) {

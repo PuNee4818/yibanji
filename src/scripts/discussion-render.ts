@@ -67,7 +67,7 @@ export function discussionCard(
   if (item.content.length > 320 && !detailed) {
     body.classList.add('is-collapsed');
     const expand = document.createElement('button');
-    expand.className = 'quiet-button';
+    expand.className = 'btn btn--quiet';
     expand.textContent = '展开全文';
     expand.setAttribute('aria-expanded', 'false');
     expand.addEventListener('click', () => {
@@ -102,6 +102,7 @@ export function discussionCard(
   actions.className = 'discussion-actions';
   const menu = document.createElement('details');
   menu.className = 'discussion-overflow';
+  menu.dataset.dismissable = '';
   const summary = document.createElement('summary');
   summary.textContent = '⋯';
   summary.setAttribute('aria-label', '更多讨论操作');

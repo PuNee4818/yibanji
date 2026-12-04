@@ -1,0 +1,72 @@
+/* 收藏与阅读记录：两类条目，一条细线。 */
+
+.library-block {
+  margin-top: 30px;
+}
+
+.library-block .work-list {
+  border-top: 1px solid var(--rule);
+}
+
+.history-list {
+  border-top: 1px solid var(--rule);
+}
+
+.history-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.history-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px 0;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.history-list a:hover {
+  color: var(--accent-ink);
+}
+
+.history-list__title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.history-list__meta {
+  flex: none;
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.submission-library {
+  margin-top: 44px;
+}
+
+.submission-library__state {
+  margin-top: 14px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.submission-library__state a {
+  color: var(--accent-ink);
+  border-bottom: 1px solid currentColor;
+}
+
+.submission-library .submission-list {
+  margin-top: 4px;
+}
+
+@media (max-width: 620px) {
+  .history-list a {
+    display: grid;
+    gap: 4px;
+  }
+  .history-list__meta {
+    justify-self: start;
+  }
+}

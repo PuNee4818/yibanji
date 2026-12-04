@@ -1,48 +1,48 @@
-@layer tokens, base, layout, components, pages, motion, accessibility;
-@import './tokens.css' layer(tokens);
-@import './base.css' layer(base);
-@import './glass.css' layer(components);
-@import './sketch.css' layer(components);
-@import './layout.css' layer(layout);
-@import './publication.css' layer(components);
-@import './levels.css' layer(components);
-@import './home.css' layer(pages);
-@import './reader.css' layer(pages);
-@import './community.css' layer(pages);
-@import './profile.css' layer(pages);
-@import './search.css' layer(pages);
-@import './pdf.css' layer(pages);
-@import './submissions.css' layer(pages);
-@import './auth.css' layer(pages);
-@import './motion.css' layer(motion);
-@layer accessibility {
-  html:not([data-auth-state='guest']) [data-guest-only],
-  html:not([data-auth-state='authenticated']) [data-auth-only],
-  html:not([data-auth-state='pending']) [data-auth-pending] {
-    display: none !important;
+@layer tokens, reset, base, components, layout, pages, motion;
+
+@import './core/tokens.css' layer(tokens);
+@import './core/reset.css' layer(reset);
+@import './core/type.css' layer(base);
+@import './core/layout.css' layer(base);
+@import './core/motion.css' layer(motion);
+
+@import './ui/button.css' layer(components);
+@import './ui/field.css' layer(components);
+@import './ui/tabs.css' layer(components);
+@import './ui/dialog.css' layer(components);
+@import './ui/disclosure.css' layer(components);
+@import './ui/feedback.css' layer(components);
+@import './ui/plate.css' layer(components);
+
+@import './site/header.css' layer(layout);
+@import './site/chrome.css' layer(layout);
+@import './site/search.css' layer(components);
+
+@import './pages/home.css' layer(pages);
+@import './pages/catalog.css' layer(pages);
+@import './pages/reader.css' layer(pages);
+@import './pages/community.css' layer(pages);
+@import './pages/submissions.css' layer(pages);
+@import './pages/write.css' layer(pages);
+@import './pages/account.css' layer(pages);
+@import './pages/rewards.css' layer(pages);
+@import './pages/library.css' layer(pages);
+@import './pages/search.css' layer(pages);
+@import './pages/misc.css' layer(pages);
+@import './pages/pdf.css' layer(pages);
+
+@layer base {
+  /* 无脚本时也保证内容可见；脚本会加上 .js 再启用入场动画 */
+  .prose :target {
+    scroll-margin-top: calc(var(--header-h) + 24px);
   }
-  [hidden] {
-    display: none !important;
-  }
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      animation: none !important;
-      transition: none !important;
-    }
-  }
+}
+
+/* 未打开的对话框与 hidden 元素一律不占位。组件里常写 display:flex，必须放在所有层之外才压得住。 */
+dialog:not([open]) {
+  display: none;
+}
+
+[hidden] {
+  display: none !important;
 }

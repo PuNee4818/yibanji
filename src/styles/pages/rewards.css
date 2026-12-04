@@ -1,0 +1,324 @@
+/* 奖励与等级：数字用宋体撑住，其余都是细线。 */
+
+.reward-section {
+  margin-top: 40px;
+}
+
+.reward-section h2 {
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.reward-note {
+  max-width: 58ch;
+  margin-top: 10px;
+  font-size: var(--fs-xs);
+  line-height: 1.85;
+  color: var(--ink-3);
+}
+
+.reward-summary {
+  margin-top: 34px;
+}
+
+.reward-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/* —— 墨迹总览 —— */
+.growth-card {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.growth-card h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.growth-card label {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.growth-card progress,
+.task-card progress {
+  width: 100%;
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--surface-2);
+  appearance: none;
+}
+
+.growth-card progress::-webkit-progress-bar,
+.task-card progress::-webkit-progress-bar {
+  background: var(--surface-2);
+}
+
+.growth-card progress::-webkit-progress-value,
+.task-card progress::-webkit-progress-value {
+  background: var(--ink);
+}
+
+.growth-card progress::-moz-progress-bar,
+.task-card progress::-moz-progress-bar {
+  background: var(--ink);
+}
+
+.wallet-summary {
+  margin-top: 12px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+/* —— 任务卡 —— */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0 28px;
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.task-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.task-card h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.task-card p {
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.task-card small {
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.task-card button {
+  justify-self: start;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  color: var(--accent-ink);
+}
+
+.task-card button[aria-pressed='true'] {
+  color: var(--ink-3);
+}
+
+.task-card button:hover {
+  text-decoration: underline;
+}
+
+/* —— 等级一览 —— */
+.level-gallery {
+  margin-top: 34px;
+}
+
+.level-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  gap: 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.level-choice {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 16px 14px 16px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.level-choice .level-badge {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 10px;
+}
+
+.level-choice small {
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.level-choice[aria-pressed='true'] .level-badge {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.level-example {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.level-example__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.level-example p {
+  max-width: 54ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+/* —— 创作奖励 —— */
+.writing-reward-guide {
+  margin-top: 40px;
+}
+
+.writing-reward-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 30px;
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.writing-reward-grid article {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.writing-reward-grid strong {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent-ink);
+  font-feature-settings: 'tnum' 1;
+}
+
+.writing-reward-grid h3 {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 560;
+  color: var(--ink-2);
+}
+
+.writing-reward-grid p {
+  font-size: var(--fs-xs);
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+
+.writing-reward-guide .disclosure {
+  margin-top: 22px;
+}
+
+.writing-reward-guide .disclosure p {
+  max-width: 62ch;
+  font-size: var(--fs-xs);
+  line-height: 1.9;
+  color: var(--ink-3);
+}
+
+.writing-reward-guide .disclosure p + p {
+  margin-top: 10px;
+}
+
+/* —— 收支记录 —— */
+.ledger-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.ledger-list li strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 500;
+  font-feature-settings: 'tnum' 1;
+  color: var(--ink);
+}
+
+.ledger-list li small {
+  grid-column: 1 / -1;
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+/* —— 签到 —— */
+.reward-tiers {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.reward-tiers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+#checkin-dialog .panel__body {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+#checkin-dialog #checkin-submit {
+  margin-top: 4px;
+}
+
+@media (max-width: 620px) {
+  .level-choice {
+    padding-right: 8px;
+  }
+  .task-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

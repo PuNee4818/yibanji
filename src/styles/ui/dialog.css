@@ -1,0 +1,120 @@
+/* 浮层：纸从桌面抬起一点点，仅此而已。 */
+
+dialog.panel:not([open]) {
+  display: none;
+}
+
+.panel {
+  width: min(660px, calc(100vw - 28px));
+  max-height: min(86dvh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-2);
+}
+
+.panel--wide {
+  width: min(1040px, calc(100vw - 28px));
+}
+
+dialog[open].panel {
+  animation: panel-in var(--dur-3) var(--ease-out);
+}
+
+dialog[open]::backdrop {
+  animation: scrim-in var(--dur-3) var(--ease-out);
+}
+
+dialog[data-closing].panel {
+  animation: panel-out 160ms var(--ease-in-out) forwards;
+}
+
+dialog[data-closing]::backdrop {
+  animation: scrim-out 160ms var(--ease-in-out) forwards;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel__title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.panel__body {
+  padding: 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--rule);
+}
+
+.panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -8px;
+  border-radius: var(--r-1);
+  color: var(--ink-3);
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+
+.panel__close:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+@keyframes panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
+
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scrim-out {
+  to {
+    opacity: 0;
+  }
+}

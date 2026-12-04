@@ -1,0 +1,48 @@
+/* 折叠：高度是算出来的，不是跳出来的。 */
+
+.disclosure {
+  border-top: 1px solid var(--rule);
+}
+
+.disclosure:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.disclosure__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 0;
+  font-size: var(--fs-sm);
+  font-weight: 520;
+  color: var(--ink-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.disclosure__summary:hover {
+  color: var(--ink);
+}
+
+.disclosure__chev {
+  flex: none;
+  color: var(--ink-3);
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+.disclosure[open] .disclosure__chev {
+  transform: rotate(180deg);
+  color: var(--ink-2);
+}
+
+.disclosure__body {
+  overflow: hidden;
+  transition: height var(--dur-3) var(--ease-out);
+}
+
+.disclosure__inner {
+  padding-bottom: 22px;
+}

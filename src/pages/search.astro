@@ -1,39 +1,41 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SearchPanel from '../components/SearchPanel.astro';
-import Sketch from '../components/Sketch.astro';
 import { book } from '../lib/book';
-const volumeInks = [
-  '#9a4433',
-  '#7c6a4a',
-  '#5f7359',
-  '#6d5a72',
-  '#4f6875',
-  '#8a5a3c',
-  '#59634f',
-  '#7d5a52',
-  '#6a6255',
-];
 ---
 
 <Layout title="搜索">
-  <header class="page-head">
-    <Sketch name="window" class="page-figure page-figure--tall" />
-    <h1>找一篇作品</h1>
+  <header class="shell page-head">
+    <div class="page-head__meta">
+      <span class="label">搜索</span>
+      <span class="label">文集 · 投稿 · 社区</span>
+    </div>
+    <h1>找一段文字</h1>
+    <div class="page-head__foot">
+      <p class="lede">记得一句话，或者一个名字，都可以从这里开始。</p>
+    </div>
   </header>
-  <SearchPanel full />
-  <section class="search-browse" aria-labelledby="search-browse-title">
-    <div class="section-heading">
-      <h2 id="search-browse-title">按卷翻阅</h2>
-      <a href="/catalog/">完整目录 →</a>
-    </div>
-    <div class="search-volumes">
-      {book.categories.map((c, i) => (
-        <a href={`/catalog/#${c.id}`} style={`--vol: ${volumeInks[i % volumeInks.length]}`}>
-          <span class="search-volume-no">{String(i + 1).padStart(2, '0')}</span>
-          <span class="search-volume-name">{c.name}</span>
+
+  <div class="shell search-page">
+    <SearchPanel full />
+
+    <section class="search-browse" aria-labelledby="search-browse-title">
+      <div class="section-bar">
+        <span class="label">九卷</span>
+        <h2 id="search-browse-title" class="section-bar__title">按卷翻阅</h2>
+        <a class="action action--sm" href="/catalog/">
+          完整目录
+          <span class="action__arrow" aria-hidden="true">→</span>
         </a>
-      ))}
-    </div>
-  </section>
+      </div>
+      <div class="search-volumes">
+        {book.categories.map((c, i) => (
+          <a href={`/catalog/#${c.id}`}>
+            <span class="folio">{String(i + 1).padStart(2, '0')}</span>
+            <span class="search-volume-name">{c.name}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
 </Layout>

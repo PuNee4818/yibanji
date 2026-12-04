@@ -2,10 +2,11 @@
 import { articleUrl, book, sections, type Article, type Chapter } from '../lib/book';
 import { genreOf, genreNames, readingMinutes } from '../lib/presentation';
 import AuthorLink from './AuthorLink.astro';
-import ReadingSettings from './ReadingSettings.astro';
+import Icon from './Icon.astro';
 import ReaderFrame from './ReaderFrame.astro';
 import Discussion from './Discussion.astro';
 import Prose from './Prose.astro';
+
 interface Props {
   article: Article;
   chapter?: Chapter;
@@ -18,20 +19,14 @@ const position = siblings.findIndex((a) => a.id === article.id);
 const related = siblings.filter((a) => a.id !== article.id).slice(0, 3);
 const previous = chapter
   ? chapter.index > 1
-    ? {
-        url: articleUrl(article, chapter.index - 1),
-        title: article.chapters![chapter.index - 2]!.title,
-      }
+    ? { url: articleUrl(article, chapter.index - 1), title: article.chapters![chapter.index - 2]!.title }
     : null
   : position > 0
     ? { url: articleUrl(siblings[position - 1]!), title: siblings[position - 1]!.title }
     : null;
 const next = chapter
   ? chapter.index < article.chapters!.length
-    ? {
-        url: articleUrl(article, chapter.index + 1),
-        title: article.chapters![chapter.index]!.title,
-      }
+    ? { url: articleUrl(article, chapter.index + 1), title: article.chapters![chapter.index]!.title }
     : null
   : position < siblings.length - 1
     ? { url: articleUrl(siblings[position + 1]!), title: siblings[position + 1]!.title }
@@ -49,120 +44,134 @@ const words = chapter ? chapter.body.join('').length : article.chars;
 >
   <Fragment slot="toc">
     <details class="toc-tree" open>
-      <summary>
-        目录 <span>／ {category.name}</span>
+      <summary class="toc-summary">
+        <span>目录 <small>／ {category.name}</small></span>
+        <Icon name="chevron" size={14} />
       </summary>
-      <nav aria-label="本卷作品">
+      <nav class="toc-nav" aria-label="本卷作品">
         <a class="toc-back" href={'/catalog/#' + category.id}>
-          ← 返回{category.name}
+          <span aria-hidden="true">←</span> {category.name}
         </a>
-        {siblings.map((a) => (
-          <div class="toc-work">
-            <a
-              href={articleUrl(a)}
-              aria-current={a.id === article.id && !chapter ? 'page' : undefined}
-            >
-              {a.title}
-            </a>
-            {a.id === article.id &&
-              (a.chapters ? (
-                <ol>
-                  {a.chapters.map((c) => (
-                    <li>
-                      <a
-                        href={articleUrl(a, c.index)}
-                        aria-current={c.index === chapter?.index ? 'page' : undefined}
-                      >
-                        {String(c.index).padStart(2, '0')} {c.title}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                headings.length > 0 && (
-                  <ol>
-                    {headings.map((h, i) => (
+        <ol class="toc-works">
+          {siblings.map((a) => (
+            <li>
+              <a
+                class="toc-work"
+                href={articleUrl(a)}
+                aria-current={a.id === article.id && !chapter ? 'page' : undefined}
+              >
+                {a.title}
+              </a>
+              {a.id === article.id &&
+                (a.chapters ? (
+                  <ol class="toc-chapters">
+                    {a.chapters.map((c) => (
                       <li>
-                        <a href={'#section-' + (i + 1)}>{h.text}</a>
+                        <a
+                          href={articleUrl(a, c.index)}
+                          aria-current={c.index === chapter?.index ? 'page' : undefined}
+                        >
+                          <span class="folio">{String(c.index).padStart(2, '0')}</span>
+                          {c.title}
+                        </a>
                       </li>
                     ))}
                   </ol>
-                )
-              ))}
-          </div>
-        ))}
+                ) : (
+                  headings.length > 0 && (
+                    <ol class="toc-chapters">
+                      {headings.map((h, i) => (
+                        <li>
+                          <a href={'#section-' + (i + 1)}>{h.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  )
+                ))}
+            </li>
+          ))}
+        </ol>
       </nav>
     </details>
   </Fragment>
+
   <nav class="reader-breadcrumb" aria-label="阅读位置">
     <a href="/catalog/">文集</a>
-    <span>／</span>
+    <span aria-hidden="true">/</span>
     <a href={'/catalog/#' + category.id}>{category.name}</a>
     {chapter && (
       <>
-        <span>／</span>
+        <span aria-hidden="true">/</span>
         <a href={articleUrl(article)}>{article.title}</a>
       </>
     )}
   </nav>
+
   <header class="article-head">
-    <p class="eyebrow">
-      {genreNames[genreOf(article)]}{' '}
-      {chapter && ' / 第 ' + chapter.index + ' 章，共 ' + article.chapters!.length + ' 章'}
+    <p class="label">
+      {genreNames[genreOf(article)]}
+      {chapter && ` · 第 ${chapter.index} 章 / 共 ${article.chapters!.length} 章`}
     </p>
     <h1>{chapter?.title ?? article.title}</h1>
     {article.subtitle && <p class="article-subtitle">{article.subtitle}</p>}
-    <p class="muted">
-      <AuthorLink name={article.author} badges /> <span>·</span> {words.toLocaleString()} 字{' '}
-      <span>·</span> 约 {readingMinutes(words)} 分钟
-    </p>
+    <div class="article-byline">
+      <AuthorLink name={article.author} badges />
+      <span aria-hidden="true">·</span>
+      <span>{words.toLocaleString()} 字</span>
+      <span aria-hidden="true">·</span>
+      <span>约 {readingMinutes(words)} 分钟</span>
+    </div>
   </header>
-  <div class="reader-options">
-    <details>
-      <summary>
-        阅读设置 <span aria-hidden="true">Aa</span>
-      </summary>
-      <ReadingSettings />
-    </details>
-  </div>
+
   {!chapter && article.chapters && (
     <section class="novel-overview" aria-label="章节列表">
-      <p>一部长篇，从这里开始。</p>
-      <a class="button primary" href={articleUrl(article, 1)}>
-        开始读第一章 →
-      </a>
-      <h2>全书目录</h2>
+      <div class="novel-overview__lead">
+        <p class="label">长篇小说 · 共 {article.chapters.length} 章</p>
+        <a class="btn btn--primary" href={articleUrl(article, 1)}>
+          从第一章开始
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
       <ol class="chapter-list">
         {article.chapters.map((c) => (
           <li>
-            <a href={articleUrl(article, c.index)}>{c.title}</a>
+            <a href={articleUrl(article, c.index)}>
+              <span class="folio">{String(c.index).padStart(2, '0')}</span>
+              <span>{c.title}</span>
+            </a>
           </li>
         ))}
       </ol>
     </section>
   )}
+
   <Prose {article} {chapter} />
+
   {article.notes && (
-    <aside id="article-notes" class="notes" aria-label="原文注释">
+    <aside id="article-notes" class="article-notes" aria-label="原文注释">
       <h2>注释</h2>
       {article.notes.map((note) => (
         <p>{note}</p>
       ))}
     </aside>
   )}
+
   {article.colophon && (
     <footer class="colophon">
       <p>{article.colophon.signature}</p>
       <p>{article.colophon.date}</p>
     </footer>
   )}
+
   <div class="reading-end" aria-hidden="true">
-    · · ·
+    <span></span><span></span><span></span>
   </div>
+
   <p class="reading-feedback">
     读完了。觉得哪里不对味，可以
-    <button type="button" class="link-button" data-egg-open>扔一枚臭鸡蛋</button>。
+    <button type="button" class="link-btn" data-egg-open>扔一枚臭鸡蛋</button>。
   </p>
+
   <nav class="chapter-nav" aria-label="翻章">
     {previous ? (
       <a data-read-prev href={previous.url}>
@@ -187,16 +196,20 @@ const words = chapter ? chapter.body.join('').length : article.chars;
       </a>
     )}
   </nav>
+
   <Discussion kind="article" target={article.id} />
+
   <section class="related">
-    <h2>同卷再读</h2>
-    {related.map((a) => (
-      <p>
-        <a href={articleUrl(a)}>
-          {a.title}
-          <small>{a.author}</small>
-        </a>
-      </p>
-    ))}
+    <h2 class="label">同卷再读</h2>
+    <ul>
+      {related.map((a) => (
+        <li>
+          <a href={articleUrl(a)}>
+            <span>{a.title}</span>
+            <small>{a.author}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </ReaderFrame>

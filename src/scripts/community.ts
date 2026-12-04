@@ -205,7 +205,10 @@ async function initializeCommunity() {
         }
       }
     } catch {
-      highlights.textContent = '社区热点暂时无法加载。';
+      highlights.replaceChildren();
+      const note = document.createElement('p');
+      note.textContent = '社区热点暂时无法加载。';
+      highlights.append(note);
     }
   }
   const recent = document.querySelector('[data-recent-discussions]');
@@ -229,6 +232,7 @@ async function initializeCommunity() {
       note.textContent = '最近讨论暂时无法加载。';
       const retry = document.createElement('button');
       retry.type = 'button';
+      retry.className = 'link-btn';
       retry.textContent = '重试';
       retry.addEventListener('click', () => location.reload());
       note.append(retry);

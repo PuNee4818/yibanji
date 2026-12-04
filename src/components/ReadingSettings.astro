@@ -1,65 +1,87 @@
-<div class="settings-fields">
-  <label>
-    外观
-    <select data-preference="theme">
-      <option value="system">跟随系统</option>
-      <option value="light">日间</option>
-      <option value="dark">夜间</option>
-    </select>
-  </label>
-  <label>
-    正文字体
-    <select data-preference="face">
-      <option value="serif">宋体</option>
-      <option value="kai">楷体</option>
-      <option value="sans">黑体</option>
-    </select>
-  </label>
-  <label>
-    正文字号
-    <select data-preference="size">
-      <option value="16">小 · 16</option>
-      <option value="17">小 · 17</option>
-      <option value="18">适中 · 18</option>
-      <option value="19">标准 · 19</option>
-      <option value="20">适中 · 20</option>
-      <option value="21">大 · 21</option>
-      <option value="22">大 · 22</option>
-      <option value="23">特大 · 23</option>
-      <option value="24">特大 · 24</option>
-    </select>
-  </label>
-  <label>
-    行距
-    <select data-preference="line">
-      <option value="1.72">紧凑</option>
-      <option value="1.95">舒适</option>
-      <option value="2.16">宽松</option>
-    </select>
-  </label>
-  <label>
-    版心
-    <select data-preference="width">
-      <option value="650">窄</option>
-      <option value="720">舒适</option>
-      <option value="760">标准</option>
-      <option value="880">宽</option>
-    </select>
-  </label>
-  <label>
-    日间纸色
-    <select data-preference="paper">
-      <option value="rice">米白</option>
-      <option value="xuan">宣白</option>
-      <option value="sepia">暖褐</option>
-    </select>
-  </label>
-  <label>
-    首字下沉
-    <select data-preference="dropcap">
-      <option value="on">开启</option>
-      <option value="off">关闭</option>
-    </select>
-  </label>
-  <button data-reset-preferences>恢复默认</button>
+---
+const groups = [
+  {
+    key: 'theme',
+    label: '外观',
+    options: [
+      { value: 'light', label: '日' },
+      { value: 'dark', label: '夜' },
+      { value: 'system', label: '系统' },
+    ],
+  },
+  {
+    key: 'face',
+    label: '字体',
+    options: [
+      { value: 'serif', label: '宋' },
+      { value: 'kai', label: '楷' },
+      { value: 'sans', label: '黑' },
+    ],
+  },
+  {
+    key: 'size',
+    label: '字号',
+    options: [
+      { value: '17', label: '小' },
+      { value: '19', label: '标准' },
+      { value: '22', label: '大' },
+    ],
+  },
+  {
+    key: 'line',
+    label: '行距',
+    options: [
+      { value: '1.72', label: '紧' },
+      { value: '1.95', label: '适中' },
+      { value: '2.16', label: '松' },
+    ],
+  },
+  {
+    key: 'width',
+    label: '版心',
+    options: [
+      { value: '650', label: '窄' },
+      { value: '720', label: '标准' },
+      { value: '880', label: '宽' },
+    ],
+  },
+  {
+    key: 'paper',
+    label: '纸色',
+    options: [
+      { value: 'rice', label: '米白' },
+      { value: 'xuan', label: '宣白' },
+      { value: 'sepia', label: '暖褐' },
+    ],
+  },
+  {
+    key: 'dropcap',
+    label: '首字',
+    options: [
+      { value: 'on', label: '下沉' },
+      { value: 'off', label: '平齐' },
+    ],
+  },
+] as const;
+---
+
+<div class="settings">
+  {groups.map((group) => (
+    <div class="settings__row">
+      <span class="settings__label">{group.label}</span>
+      <div class="seg seg--mini" role="group" aria-label={group.label}>
+        {group.options.map((option) => (
+          <button
+            type="button"
+            data-preference-set={group.key}
+            data-value={option.value}
+            aria-pressed="false"
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  ))}
+  <button type="button" class="settings__reset" data-reset-preferences>恢复默认</button>
 </div>

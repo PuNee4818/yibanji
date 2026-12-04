@@ -1,0 +1,55 @@
+/* 搜索页：一条大输入，下面九卷。 */
+
+.search-page {
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+.search-page .search-panel {
+  padding: 0;
+  overflow: visible;
+}
+
+.search-page .search-field input {
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+
+.search-browse {
+  margin-top: clamp(44px, 6vw, 76px);
+}
+
+.search-volumes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 34px;
+  margin-top: 6px;
+}
+
+.search-volumes a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.search-volumes a:hover {
+  color: var(--accent-ink);
+}
+
+.search-volume-name {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .search-volumes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+  }
+}
+
+.search-retry-row {
+  padding: 12px 0;
+}

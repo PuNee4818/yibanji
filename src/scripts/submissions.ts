@@ -68,7 +68,7 @@ async function load(append = false) {
         link(
           '登录并继续 →',
           '/auth/?next=' + encodeURIComponent(location.pathname + location.search),
-          'button',
+          'btn btn--line btn--sm',
         ),
       );
       list.replaceChildren(empty);
@@ -104,8 +104,8 @@ async function load(append = false) {
       );
       empty.append(
         following || filtered
-          ? link('浏览全部作品 →', '/submissions/', 'button')
-          : link('写一篇文章 →', '/write/', 'button'),
+          ? link('浏览全部作品 →', '/submissions/', 'btn btn--line btn--sm')
+          : link('写一篇文章 →', '/write/', 'btn btn--line btn--sm'),
       );
       list.append(empty);
     }
@@ -114,8 +114,9 @@ async function load(append = false) {
       : '暂时没有更多作品';
   } catch (error) {
     if (request !== version) return;
-    state.textContent = (error as Error).message;
-    const retry = el('button', '重新加载');
+    console.error(error);
+    state.textContent = '作品暂时没有加载出来。';
+    const retry = el('button', '重新加载', 'btn btn--line btn--sm feed-retry');
     retry.dataset.feedError = '';
     retry.addEventListener('click', () => {
       retry.remove();
@@ -160,7 +161,8 @@ random.addEventListener('click', async () => {
     if (rows[0]) location.href = submissionUrl(rows[0].id);
     else state.textContent = '当前筛选下没有作品，换个条件再试试。';
   } catch (error) {
-    state.textContent = (error as Error).message;
+    console.error(error);
+    state.textContent = '暂时没能翻到一篇，稍后再试。';
   } finally {
     random.disabled = false;
   }
@@ -182,13 +184,15 @@ async function highlights() {
     );
     target.replaceChildren();
     data.popular.slice(0, 3).forEach((item, index) => {
-      const row = el('article', '', 'submission-hot-item');
-      const content = el('div');
-      const identity = el('div', '', 'author-identity');
-      identity.append(link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/'));
+      const row = el('article', '', 'spotlight__item');
+      const content = el('div', '', 'spotlight__body');
+      const identity = el('div', '', 'spotlight__by');
+      identity.append(
+        link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/', 'spotlight__author'),
+      );
       if (item.level) identity.append(levelBadge(item.level));
       if (item.author_verified) identity.append(authorBadge());
-      const title = el('h3');
+      const title = el('h3', '', 'spotlight__title');
       title.append(link(item.title, submissionUrl(item.id)));
       const stats = [
         [item.like_count, '点赞'],
@@ -201,10 +205,10 @@ async function highlights() {
       content.append(
         identity,
         title,
-        el('p', item.summary, 'submission-hot-excerpt'),
-        el('span', stats || '新发表', 'muted small'),
+        el('p', item.summary, 'spotlight__excerpt'),
+        el('span', stats || '新发表', 'spotlight__stats'),
       );
-      row.append(el('span', String(index + 1).padStart(2, '0'), 'submission-hot-rank'), content);
+      row.append(el('span', String(index + 1).padStart(2, '0'), 'spotlight__rank'), content);
       target.append(row);
     });
     if (!data.popular.length)
@@ -214,7 +218,7 @@ async function highlights() {
           '还没有公开作品。发表后，你的文章会出现在下方列表中。',
         ),
       );
-    const topics = document.querySelector<HTMLElement>('[data-submission-topics]')!;
+    const topics = document.querySelector<HTMLElement>('[data-submission-topics-list]')!;
     for (const item of data.topics)
       topics.append(
         link(
@@ -222,10 +226,11 @@ async function highlights() {
           '/submissions/?tag=' + encodeURIComponent(item.tag) + '#submission-feed-title',
         ),
       );
-    topics.hidden = !data.topics.length;
+    const panel = topics.closest<HTMLElement>('[data-submission-topics]');
+    if (panel) panel.hidden = !data.topics.length;
   } catch {
-    target.replaceChildren(el('p', '推荐暂时没有加载出来，下面仍可浏览与搜索作品。', 'muted'));
-    const retry = el('button', '重新加载推荐', 'quiet-button');
+    target.replaceChildren(el('p', '推荐暂时没有加载出来，下面仍可浏览与搜索作品。', 'spotlight__error'));
+    const retry = el('button', '重新加载推荐', 'btn btn--line btn--sm spotlight__retry');
     retry.addEventListener('click', () => {
       retry.disabled = true;
       void highlights();

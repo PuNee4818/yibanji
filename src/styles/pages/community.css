@@ -1,0 +1,443 @@
+/* 社区：一条安静的讨论流，右边一块去处。 */
+
+.community-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+.community-head h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+}
+
+.community-streams a {
+  font-family: var(--serif);
+  font-size: 1rem;
+  padding-bottom: 4px;
+}
+
+.community-feed {
+  min-width: 0;
+}
+
+/* —— 发帖入口 —— */
+.composer {
+  border-top: 1px solid var(--rule);
+}
+
+.composer__guest,
+.composer__entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.composer__glyph {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--ink-3);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.composer__guest:hover .composer__glyph,
+.composer__entry:hover .composer__glyph {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.composer__hint {
+  flex: 1;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.composer__go {
+  font-size: var(--fs-xs);
+  color: var(--accent-ink);
+}
+
+.feed-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.topic-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feed-more {
+  margin-top: 22px;
+}
+
+/* —— 侧栏 —— */
+.community-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 30px);
+  display: grid;
+  gap: 26px;
+  align-content: start;
+}
+
+.aside-block {
+  display: grid;
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.aside-block h2 {
+  margin-bottom: 4px;
+}
+
+.aside-block a {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.aside-block a:hover {
+  color: var(--ink);
+}
+
+/* —— 讨论卡片 —— */
+.discussion-card {
+  position: relative;
+  padding: 20px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.discussion-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.discussion-byline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.discussion-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.discussion-author:hover {
+  color: var(--accent-ink);
+}
+
+.discussion-avatar {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.discussion-kind {
+  margin-top: 10px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.post-title {
+  margin: 6px 0 2px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.post-title a:hover {
+  color: var(--accent-ink);
+}
+
+.discussion-content {
+  margin-top: 6px;
+  max-width: 60ch;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.discussion-content.is-collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.quoted-article {
+  display: inline-grid;
+  gap: 2px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--rule-2);
+  background: var(--surface);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.quoted-article small {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.discussion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+  font-size: var(--fs-label);
+}
+
+.discussion-actions > button,
+.discussion-actions > a,
+.discussion-overflow > summary {
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.discussion-actions > button:hover,
+.discussion-actions > a:hover,
+.discussion-overflow > summary:hover {
+  color: var(--ink);
+}
+
+.discussion-actions > button[aria-pressed='true'] {
+  color: var(--accent-ink);
+}
+
+.discussion-actions > a {
+  margin-left: auto;
+}
+
+.discussion-overflow {
+  position: relative;
+}
+
+.discussion-overflow > summary {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.discussion-overflow[open] > summary {
+  background: var(--surface-2);
+}
+
+.discussion-overflow > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 6;
+  min-width: 128px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-2);
+}
+
+.discussion-overflow > div button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--r-1);
+  font-size: var(--fs-xs);
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.discussion-overflow > div button:hover {
+  background: var(--surface-2);
+}
+
+/* —— 文章底部讨论 —— */
+.discussion-section {
+  margin-top: 58px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.discussion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.discussion-head h2 {
+  font-size: 1.5rem;
+}
+
+.discussion-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discussion-login {
+  margin-top: 16px;
+}
+
+.discussion-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.discussion-form textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-1);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  resize: vertical;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.discussion-form textarea:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+.discussion-form__foot {
+  display: flex;
+  gap: 10px;
+}
+
+.discussion-list {
+  margin-top: 8px;
+}
+
+/* 徽标 */
+.level-badge,
+.author-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.level-badge {
+  color: var(--ink-3);
+}
+
+.author-badge {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 900px) {
+  .community-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .community-aside {
+    position: static;
+    grid-row: 2;
+  }
+}
+
+.discussion-overflow summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 侧栏排行：脚本直接写入标签，这里给结构。 */
+.aside-highlights {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.aside-highlights h2 {
+  margin-top: 12px;
+  font-size: var(--fs-label);
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.aside-highlights h2:first-child {
+  margin-top: 0;
+}
+
+.aside-highlights p {
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+}
+
+.aside-highlights a {
+  color: var(--ink-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.aside-highlights a:hover {
+  color: var(--accent-ink);
+}
+
+.recent-error {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+  color: var(--ink-3);
+}

@@ -5,61 +5,77 @@ import Layout from '../../layouts/Layout.astro';
 ---
 
 <Layout title="奖励与任务">
-  <section class="narrow-page">
-    <header class="page-head">
-      <p class="eyebrow">我的书房 / 奖励与任务</p>
+  <div class="narrow-page">
+    <header class="page-head account-head">
+      <div class="page-head__meta">
+        <span class="label">我的书房</span>
+        <span class="label">奖励与任务</span>
+      </div>
       <h1>一点一滴，积成墨迹</h1>
-      <p>发表作品、签到、完成阅读与交流任务，都有机会获得墨迹。积攒墨迹，可以提升等级。</p>
+      <p class="lede">
+        发表作品、签到、完成阅读与交流任务，都有机会获得墨迹。积攒墨迹，可以提升等级。
+      </p>
     </header>
+
     <LevelGallery />
     <WritingRewards />
-    <p data-guest-only>
-      <a href="/auth/?next=/me/rewards/">登录后查看奖励与任务 →</a>
+
+    <p class="account-status" data-guest-only>
+      <a class="action action--sm" href="/auth/?next=/me/rewards/">
+        登录后查看奖励与任务
+        <span class="action__arrow" aria-hidden="true">→</span>
+      </a>
     </p>
+
     <div id="reward-center" data-auth-only hidden>
-      <div id="reward-summary" aria-live="polite">
-        正在加载墨迹记录…
+      <div id="reward-summary" class="reward-summary" aria-live="polite">正在加载墨迹记录…</div>
+      <div class="reward-actions">
+        <button type="button" class="btn btn--primary btn--sm" data-open-checkin>每日签到</button>
       </div>
-      <button data-open-checkin>每日签到</button>
-      <p class="muted">
+      <p class="reward-note">
         以北京时间零点划分每日。每周一开始新的任务；达成条件后奖励自动入账。连续签到每七天循环一轮，断签后从第一档重新开始。
       </p>
-      <section>
+
+      <section class="reward-section">
         <h2>今日任务</h2>
-        <p class="muted">
+        <p class="reward-note">
           有效阅读需前台停留至少 30 秒并读过 30%。有效讨论至少 8
           个文字或字母；重复和灌水内容不计入奖励。
         </p>
         <div id="daily-tasks" class="task-grid"></div>
       </section>
-      <section>
+
+      <section class="reward-section">
         <h2>本周任务与活跃度</h2>
         <div id="weekly-tasks" class="task-grid"></div>
       </section>
-      <section>
+
+      <section class="reward-section">
         <h2>勋章墙</h2>
-        <p class="muted">选择一枚已获得的勋章，在主页展示。等级和勋章不改变社区参与权限。</p>
+        <p class="reward-note">选择一枚已获得的勋章，在主页展示。等级和勋章不改变社区参与权限。</p>
         <div id="achievement-wall" class="task-grid"></div>
       </section>
-      <section>
-        <div class="section-heading">
-          <h2>收支记录</h2>
-          <label>
-            资产
-            <select id="ledger-asset">
+
+      <section class="reward-section">
+        <div class="section-bar">
+          <span class="label">记录</span>
+          <h2 class="section-bar__title">收支</h2>
+          <label class="select-wrap">
+            <span class="sr-only">资产</span>
+            <select id="ledger-asset" class="select select--bare">
               <option value="egg">臭鸡蛋</option>
               <option value="exp">墨迹</option>
             </select>
           </label>
         </div>
-        <p>墨迹与臭鸡蛋的增减都记在这里。臭鸡蛋只能投向文章，也不妨碍你同时点赞。</p>
+        <p class="reward-note">
+          墨迹与臭鸡蛋的增减都记在这里。臭鸡蛋只能投向文章，也不妨碍你同时点赞。
+        </p>
         <ol id="ledger-list" class="ledger-list"></ol>
-        <button id="ledger-more" hidden>
-          查看更多记录
-        </button>
+        <button id="ledger-more" class="btn btn--line btn--sm account-more" hidden>查看更多记录</button>
       </section>
     </div>
-  </section>
+  </div>
   <script>
     import '../../scripts/rewards';
   </script>

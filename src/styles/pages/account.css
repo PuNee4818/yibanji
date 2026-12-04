@@ -1,0 +1,566 @@
+/* 书房与个人主页：一条细线，几行字，不铺卡片。 */
+
+.account-head h1 {
+  font-size: clamp(2.5rem, 5.4vw, 3.9rem);
+}
+
+.account-tabs {
+  border-bottom: 1px solid var(--rule);
+}
+
+.account-status {
+  margin-top: 16px;
+  padding-bottom: 14px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.account-status .btn {
+  margin-left: 12px;
+}
+
+.account-more {
+  margin-top: 22px;
+}
+
+.settings-profile-link {
+  margin-top: 30px;
+}
+
+/* —— 创作列表 —— */
+.writing-draft-list {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+.writing-draft-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 32px;
+  padding: 20px 12px;
+  margin-inline: -12px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.writing-draft-card:hover {
+  background: var(--surface);
+}
+
+.writing-draft-card__title {
+  margin-top: 9px;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.writing-draft-card__title a {
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.writing-draft-card:hover .writing-draft-card__title {
+  color: var(--accent-ink);
+}
+
+.writing-draft-card__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 56ch;
+  margin-top: 7px;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.writing-draft-card small {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+
+.writing-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  align-self: start;
+  justify-content: flex-end;
+}
+
+/* —— 个人主页 —— */
+.profile-page {
+  width: min(100% - var(--gutter) * 2, 1080px);
+  margin-inline: auto;
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+
+.profile-preview-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  background: var(--accent-soft);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.profile-preview-notice button {
+  font-size: var(--fs-xs);
+  color: var(--accent-ink);
+}
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 24px 30px;
+  padding-block: clamp(40px, 6vw, 76px) 26px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--ink-3);
+}
+
+.profile-identity {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.profile-handle {
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.profile-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-name h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.profile-bio {
+  max-width: 46ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.profile-joined {
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.profile-owner-actions,
+.profile-public-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  justify-self: end;
+}
+
+.profile-social {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+
+.profile-social button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 20px 0;
+  text-align: left;
+  color: var(--ink-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.profile-social button + button {
+  padding-left: clamp(20px, 4vw, 44px);
+  border-left: 1px solid var(--rule);
+}
+
+.profile-social button:hover {
+  color: var(--ink);
+}
+
+.profile-social strong {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  font-feature-settings: 'tnum' 1;
+}
+
+.profile-social span {
+  font-size: var(--fs-xs);
+}
+
+.profile-social svg {
+  margin-left: auto;
+  color: var(--ink-3);
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+.profile-social button:hover svg {
+  transform: translateX(4px);
+  color: var(--accent-ink);
+}
+
+.profile-private {
+  border-bottom: 1px solid var(--rule);
+}
+
+.profile-growth-panel > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 16px 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.profile-growth-panel > summary small {
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.profile-growth-panel[open] > summary {
+  color: var(--ink);
+}
+
+.profile-growth-panel > div,
+.profile-growth-panel > a,
+.profile-growth-panel > section {
+  margin-bottom: 18px;
+}
+
+.profile-growth-panel > a {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  color: var(--accent-ink);
+}
+
+.profile-catalog-works {
+  padding-top: 32px;
+}
+
+.profile-publication {
+  padding-top: 34px;
+}
+
+.profile-publication .account-tabs {
+  margin-top: 14px;
+}
+
+.profile-publication [data-profile-activity] {
+  margin-top: 4px;
+}
+
+.profile-publication [data-profile-more] {
+  margin-top: 22px;
+}
+
+/* 关注/粉丝与人名条 */
+.profile-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.profile-person:hover {
+  color: var(--accent-ink);
+}
+
+.profile-person-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.profile-relations-tabs {
+  display: flex;
+  gap: 22px;
+  padding: 12px 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.profile-relations-tabs button {
+  height: 40px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.profile-relations-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+
+/* —— 登录 —— */
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  width: min(100% - var(--gutter) * 2, 1040px);
+  margin-inline: auto;
+  padding-block: clamp(48px, 8vw, 104px);
+}
+
+.auth-intro {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.auth-intro h1 {
+  font-size: clamp(2.7rem, 4.6vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.auth-intro p {
+  max-width: 30ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.auth-hint {
+  color: var(--ink-3);
+}
+
+.auth-card {
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.auth-card .form-stack {
+  gap: 16px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  margin: 0 0 6px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+}
+
+.auth-tabs label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.auth-tabs input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-tabs label:has(input:checked) {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(20 20 15 / 0.08);
+}
+
+.auth-row {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 46px;
+}
+
+.auth-row .quiet-link {
+  justify-self: end;
+}
+
+.quiet-link {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.quiet-link:hover {
+  color: var(--accent-ink);
+}
+
+.auth-skip {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.auth-skip:hover {
+  color: var(--ink);
+}
+
+#auth-message {
+  min-height: 1.4em;
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.auth-terms {
+  font-size: var(--fs-label);
+  line-height: 1.7;
+}
+
+.auth-terms a {
+  color: var(--accent-ink);
+  border-bottom: 1px solid currentColor;
+}
+
+/* —— 消息 —— */
+.notification-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.notification-card:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.notification-card[data-unread='true'] a::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.notification-card a {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ink);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.notification-card a:hover {
+  color: var(--accent-ink);
+}
+
+.notification-card small {
+  grid-column: 1;
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.notification-card button {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.notification-card button:hover {
+  color: var(--accent-ink);
+}
+
+.notification-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .profile-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .profile-owner-actions,
+  .profile-public-actions {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .profile-catalog-works .work__genre,
+  .profile-catalog-works .work__time {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .profile-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 1.5rem;
+  }
+  .writing-draft-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .writing-draft-actions {
+    justify-content: flex-start;
+  }
+  .profile-social button + button {
+    padding-left: 20px;
+  }
+}

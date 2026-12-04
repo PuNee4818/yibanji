@@ -12,14 +12,19 @@ if (reader) {
       });
       const works = rows.filter((row) => row.id !== reader!.dataset.submissionReader).slice(0, 2);
       related.replaceChildren(...works.map(submissionCard));
-      if (!works.length) related.append(el('p', '暂时没有同类新作，可以去投稿页逛逛。', 'muted'));
+      if (!works.length)
+        related.append(
+          el('p', '暂时没有同类新作，可以去来稿页逛逛。', 'submission-related__state'),
+        );
     } catch {
-      const retry = el('button', '重新加载推荐', 'quiet-button');
+      const retry = el('button', '重新加载推荐', 'btn btn--line btn--sm');
       retry.addEventListener('click', () => {
         retry.disabled = true;
         void loadRelated();
       });
-      related.replaceChildren(el('p', '推荐暂时无法加载，仍可继续阅读其他作品。', 'muted'), retry);
+      const message = el('div', '', 'submission-related__state');
+      message.append(el('p', '推荐暂时无法加载，仍可继续阅读其他作品。'), retry);
+      related.replaceChildren(message);
     }
   }
   const relatedObserver = new IntersectionObserver(

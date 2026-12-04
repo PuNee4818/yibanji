@@ -1,107 +1,133 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
 import SubmissionDiscovery from '../../components/SubmissionDiscovery.astro';
-import Sketch from '../../components/Sketch.astro';
 import { submissionGenres, submissionTags } from '../../lib/submissions';
 ---
 
 <Layout
-  title="自由投稿"
+  title="来稿"
   description="在一班集发表散文、诗歌、小说，阅读新作、关注作者。草稿随时保存，作品发布后即可阅读。"
 >
-  <section class="submission-masthead">
-    <Sketch name="letter" class="submission-sketch" />
-    <div>
-      <p class="eyebrow">投稿</p>
-      <h1>
-        写一篇，<br />
-        发在这里。
-      </h1>
+  <header class="shell page-head submissions-head">
+    <div class="page-head__meta">
+      <span class="label">自由投稿</span>
+      <span class="label">公开作品</span>
     </div>
-    <div class="submission-masthead-side">
-      <div class="submission-actions">
-        <a class="button primary" href="/write/">开始写 →</a>
-        <a href="/me/writing/">我的草稿 →</a>
+    <h1>来稿</h1>
+    <div class="page-head__foot">
+      <p class="lede">发表自己的作品，也在这里读别人的新作。</p>
+      <div class="submissions-cta">
+        <a class="btn btn--primary" href="/write/">
+          开始写作
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="action action--sm" href="/me/writing/">
+          我的草稿
+          <span class="action__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
-  </section>
-  <aside class="submission-facts" aria-label="投稿说明">
-    <dl>
-      <div><dt>文体</dt><dd>散文、诗、小说</dd></div>
-      <div><dt>篇幅</dt><dd>不限</dd></div>
-      <div><dt>草稿</dt><dd>自动保存</dd></div>
-      <div><dt>发布</dt><dd>需登录</dd></div>
-    </dl>
-  </aside>
+  </header>
+
   <SubmissionDiscovery />
-  <section class="submission-discovery" aria-labelledby="submission-feed-title">
-    <div class="section-heading">
-      <div>
-        <h2 id="submission-feed-title">最新来稿</h2>
+
+  <div class="shell submissions-layout">
+    <section class="submissions-feed" aria-labelledby="submission-feed-title">
+      <div class="feed-bar">
+        <h2 class="sr-only" id="submission-feed-title">最新来稿</h2>
+        <nav class="seg seg--line" aria-label="作品动态">
+          <button type="button" data-feed-tab="latest" aria-pressed="true">最新发表</button>
+          <button type="button" data-feed-tab="popular" aria-pressed="false">热门作品</button>
+          <button type="button" data-feed-tab="following" aria-pressed="false">关注作者</button>
+        </nav>
+        <div class="feed-bar__tools">
+          <p class="sr-only" role="status" data-submission-status>正在加载作品…</p>
+          <button type="button" class="link-btn" data-submission-random>偶遇一篇</button>
+        </div>
       </div>
-      <button type="button" data-submission-random class="quiet-button">
-        偶遇一篇 →
-      </button>
-    </div>
-    <nav class="submission-feed-tabs segmented" aria-label="作品动态">
-      <button data-feed-tab="latest" aria-pressed="true">
-        最新发表
-      </button>
-      <button data-feed-tab="popular" aria-pressed="false">
-        热门作品
-      </button>
-      <button data-feed-tab="following" aria-pressed="false">
-        关注作者
-      </button>
-    </nav>
-    <form class="submission-filters" id="submission-filters" role="search">
-      <div class="submission-search">
-        <label class="sr-only" for="submission-query">
-          搜索投稿作品
+
+      <form class="feed-filter" id="submission-filters" role="search">
+        <label class="feed-filter__search">
+          <span class="sr-only">搜索投稿作品</span>
+          <Icon name="search" size={15} />
+          <input
+            id="submission-query"
+            name="q"
+            type="search"
+            maxlength="100"
+            placeholder="篇名、作者，或记得的一句话"
+          />
         </label>
-        <input
-          id="submission-query"
-          name="q"
-          type="search"
-          maxlength="100"
-          placeholder="篇名、作者，或记得的一句话"
-        />
-      </div>
-      <label class="sr-only" for="submission-genre">文体</label>
-      <select id="submission-genre" name="genre">
-        <option value="">全部文体</option>
-        {Object.entries(submissionGenres).map(([key, label]) => (
-          <option value={key}>{label}</option>
-        ))}
-      </select>
-      <label class="sr-only" for="submission-tag">主题</label>
-      <select id="submission-tag" name="tag">
-        <option value="">全部主题</option>
-        {submissionTags.map((tag) => (
-          <option>{tag}</option>
-        ))}
-      </select>
-      <label class="submission-short">
-        <input type="checkbox" name="short" /> 短文
-      </label>
-      <button type="submit">搜索 →</button>
-    </form>
-    <div class="submission-feed-status">
-      <p role="status" data-submission-status>
-        正在加载作品…
-      </p>
-      <button type="button" data-submission-reset class="quiet-button" hidden>
-        清除筛选
+        <div class="feed-filter__selects">
+          <label class="select-wrap">
+            <span class="sr-only">文体</span>
+            <select id="submission-genre" name="genre" class="select select--bare">
+              <option value="">全部文体</option>
+              {Object.entries(submissionGenres).map(([key, label]) => <option value={key}>{label}</option>)}
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">主题</span>
+            <select id="submission-tag" name="tag" class="select select--bare">
+              <option value="">全部主题</option>
+              {submissionTags.map((tag) => <option>{tag}</option>)}
+            </select>
+          </label>
+          <label class="check feed-filter__short">
+            <input type="checkbox" name="short" />
+            短文
+          </label>
+          <button type="submit" class="btn btn--line btn--sm">搜索</button>
+          <button type="button" class="link-btn" data-submission-reset hidden>清除筛选</button>
+        </div>
+      </form>
+
+      <div class="submission-list" data-submission-list aria-busy="true"></div>
+      <button class="btn btn--line submissions-more" data-submission-more hidden>
+        查看更多作品
       </button>
-    </div>
-    <div class="submission-grid" data-submission-list aria-busy="true"></div>
-    <button class="submission-more" data-submission-more hidden>
-      查看更多作品
-    </button>
-    <noscript>
-      <p>请启用 JavaScript 浏览与搜索投稿作品。通过作品链接可以直接阅读全文。</p>
-    </noscript>
-  </section>
+      <noscript>
+        <p class="submissions-noscript">请启用 JavaScript 浏览与搜索投稿作品。通过作品链接可以直接阅读全文。</p>
+      </noscript>
+    </section>
+
+    <aside class="submissions-aside" aria-label="投稿说明">
+      <section class="submission-note">
+        <h2 class="label">投稿说明</h2>
+        <dl class="submission-facts">
+          <div><dt>文体</dt><dd>散文、诗、小说</dd></div>
+          <div><dt>篇幅</dt><dd>不限</dd></div>
+          <div><dt>草稿</dt><dd>自动保存</dd></div>
+          <div><dt>发布</dt><dd>需登录</dd></div>
+        </dl>
+      </section>
+      <section class="submission-note">
+        <h2 class="label">创作奖励</h2>
+        <dl class="submission-awards">
+          <div><dt>合格作品发表</dt><dd>+60 <small>墨迹</small></dd></div>
+          <div><dt>首次获得发表奖励</dt><dd>+40 <small>墨迹</small></dd></div>
+        </dl>
+        <a class="action action--sm" href="/me/rewards/#writing-rewards">
+          了解创作奖励
+          <span class="action__arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+      <section class="submission-note" data-submission-topics hidden>
+        <h2 class="label">大家最近写的</h2>
+        <div class="submission-topics" data-submission-topics-list></div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="shell page-foot">
+    <span>想写的那件小事，可以成为下一篇。</span>
+    <a class="action action--sm" href="/write/">
+      打开稿纸
+      <span class="action__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
   <script>
     import '../../scripts/submissions';
   </script>

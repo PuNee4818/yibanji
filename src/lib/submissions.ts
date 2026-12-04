@@ -42,6 +42,13 @@ export const submissionTags = [
 ];
 export const isVerse = (genre: string) => ['poetry', 'classical', 'ci'].includes(genre);
 export const submissionUrl = (id: string) => '/submissions/' + encodeURIComponent(id) + '/';
+export const formatDate = (iso: string) => {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(
+    date.getDate(),
+  ).padStart(2, '0')}`;
+};
 export const countWords = (body: string) => Array.from(body.replace(/\s|[#*>_]/g, '')).length;
 export type WritingBlock = { kind: 'paragraph' | 'heading' | 'quote' | 'break'; text: string };
 // A small, text-only writing format. No HTML, images or executable links are accepted.

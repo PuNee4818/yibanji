@@ -3,14 +3,16 @@ interface Props {
   full?: boolean;
 }
 const { full = false } = Astro.props;
+import Icon from './Icon.astro';
 import { submissionGenres } from '../lib/submissions';
 const prefix = full ? 'search' : 'quick';
 ---
 
 <div data-search-panel data-full={String(full)} class="search-panel">
   <form id={prefix + '-form'} role="search">
-    <label for={full ? 'query' : 'quick-query'}>搜索内容</label>
-    <div class="search-row">
+    <label class="sr-only" for={full ? 'query' : 'quick-query'}>搜索内容</label>
+    <div class="search-field">
+      <Icon name="search" size={18} />
       <input
         id={full ? 'query' : 'quick-query'}
         data-query
@@ -20,57 +22,60 @@ const prefix = full ? 'search' : 'quick';
         autocomplete="off"
         placeholder="篇名、作者，或记得的一句话"
       />
-      <button type="submit">搜索</button>
     </div>
-    <div class="search-filters">
-      <label>
-        来源
-        <select data-search-source name="source">
-          <option value="works">文集</option>
-          <option value="all">全部来源</option>
-          <option value="submissions">投稿作品</option>
-          <option value="community">社区讨论</option>
-          <option value="people">书友</option>
-        </select>
+    <div class="search-scope">
+      <label class="search-scope__item">
+        <span>范围</span>
+        <span class="select-wrap">
+          <select data-search-source name="source" class="select select--bare">
+            <option value="works">文集</option>
+            <option value="all">全部来源</option>
+            <option value="submissions">投稿作品</option>
+            <option value="community">社区讨论</option>
+            <option value="people">书友</option>
+          </select>
+        </span>
       </label>
-      <label>
-        文体
-        <select data-search-genre name="genre">
-          <option value="">全部文体</option>
-          <option value="poetry">诗歌</option>
-          <option value="essay">散文</option>
-          <option value="story">短篇小说</option>
-          <option value="novel">小说</option>
-          {Object.entries(submissionGenres)
-            .filter(([key]) => !['poetry', 'essay', 'story', 'novel'].includes(key))
-            .map(([key, label]) => (
-              <option value={key}>{label}</option>
-            ))}
-        </select>
+      <label class="search-scope__item">
+        <span>文体</span>
+        <span class="select-wrap">
+          <select data-search-genre name="genre" class="select select--bare">
+            <option value="">全部</option>
+            <option value="poetry">诗歌</option>
+            <option value="essay">散文</option>
+            <option value="story">短篇小说</option>
+            <option value="novel">小说</option>
+            {Object.entries(submissionGenres)
+              .filter(([key]) => !['poetry', 'essay', 'story', 'novel'].includes(key))
+              .map(([key, label]) => (
+                <option value={key}>{label}</option>
+              ))}
+          </select>
+        </span>
       </label>
     </div>
   </form>
+
   <div data-search-history class="search-history"></div>
-  <p id={prefix + '-state'} data-search-state role="status" class="muted small"></p>
+  <p id={prefix + '-state'} data-search-state role="status" class="search-state"></p>
+
   <div class="search-starters" data-search-starters>
+    <span class="label">试例</span>
     <div class="search-chips">
-      <button type="button" data-search-suggest="管中赋">管中赋</button>
-      <button type="button" data-search-suggest="第三关节">第三关节</button>
-      <button type="button" data-search-suggest="飞鸟">飞鸟</button>
+      <button type="button" class="chip" data-search-suggest="管中赋">管中赋</button>
+      <button type="button" class="chip" data-search-suggest="第三关节">第三关节</button>
+      <button type="button" class="chip" data-search-suggest="飞鸟">飞鸟</button>
     </div>
   </div>
+
   <div class="search-workspace">
-    <div>
-      <ul id={prefix + '-results'} data-search-results class="search-results"></ul>
-      <button data-search-more hidden>
-        更多结果
-      </button>
-    </div>
+    <ul id={prefix + '-results'} data-search-results class="search-results"></ul>
+    <button data-search-more class="btn btn--line btn--sm" hidden>更多结果</button>
     <aside data-search-preview class="search-preview" aria-label="内容预览" hidden>
-      <button type="button" class="quiet-button" data-preview-close>
-        关闭预览 ×
+      <button type="button" class="panel__close search-preview__close" data-preview-close aria-label="关闭预览">
+        <Icon name="close" size={18} />
       </button>
-      <div data-preview-body></div>
+      <div data-preview-body class="search-preview__body"></div>
     </aside>
   </div>
 </div>

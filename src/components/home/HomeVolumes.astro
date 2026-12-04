@@ -1,0 +1,63 @@
+---
+import { book } from '../../lib/book';
+import { volumePlates } from '../../lib/plates';
+import Plate from '../Plate.astro';
+
+const volumes = book.categories.map((category) => ({
+  ...category,
+  count: book.articles.filter((article) => article.category === category.name).length,
+  articles: book.articles.filter((article) => article.category === category.name),
+}));
+---
+
+<section class="volumes" id="volumes" data-scene="volumes" data-volumes>
+  <div class="volumes__pin">
+    <div class="shell volumes__head">
+      <span class="folio">03</span>
+      <h2 class="volumes__title">九卷</h2>
+      <p class="volumes__note">从左到右，一间教室的九个抽屉。</p>
+    </div>
+
+    <div class="volumes__viewport">
+      <ol class="volumes__track" data-volumes-track>
+        {volumes.map((volume, i) => (
+          <li class="volume">
+            <a href={`/catalog/#${volume.id}`}>
+              <span class="volume__plate">
+                <Plate
+                  name={volumePlates[volume.name] ?? 'field'}
+                  ratio="portrait"
+                  alt={`${volume.name}卷的版画`}
+                />
+                <span class="volume__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              </span>
+              <span class="volume__foot">
+                <strong class="volume__name">{volume.name}</strong>
+                <span class="volume__meta">
+                  {volume.count} 篇 · {volume.articles[0]?.author ?? ''}
+                </span>
+                <span class="volume__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+        <li class="volume volume--end">
+          <a href="/catalog/">
+            <span class="volume__end">
+              <span class="label">全部</span>
+              <strong>打开<br />完整目录</strong>
+              <span class="volume__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+
+    <div class="shell volumes__foot">
+      <p class="label">横向 · 滚动</p>
+      <div class="volumes__progress" aria-hidden="true">
+        <span data-volumes-progress></span>
+      </div>
+    </div>
+  </div>
+</section>

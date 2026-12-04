@@ -1,2 +1,16 @@
-<dialog id="checkin-dialog" aria-labelledby="checkin-title"><form method="dialog"><button class="dialog-close" aria-label="关闭签到面板">关闭</button></form><p class="eyebrow">每天见一面</p><h2 id="checkin-title">每日签到</h2><p id="checkin-summary">正在加载签到记录…</p><ol id="checkin-tiers" class="reward-tiers"></ol><button id="checkin-submit">签到，领取今日奖励</button><p id="checkin-result" role="status"></p><p class="muted">今天来过，记上一笔。哪天忙了，下次再来。</p></dialog>
-<script>import '../scripts/growth';</script>
+---
+import DialogHeading from './DialogHeading.astro';
+---
+
+<dialog id="checkin-dialog" class="panel" aria-labelledby="checkin-title">
+  <DialogHeading id="checkin-title" title="每日签到" closeLabel="关闭签到面板" />
+  <div class="panel__body">
+    <p id="checkin-summary" class="field__hint">正在加载签到记录…</p>
+    <ol id="checkin-tiers" class="reward-tiers"></ol>
+    <button id="checkin-submit" class="btn btn--primary" type="button">签到，领取今日奖励</button>
+    <p id="checkin-result" class="field__hint" role="status"></p>
+  </div>
+</dialog>
+<script>
+  import '../scripts/growth';
+</script>

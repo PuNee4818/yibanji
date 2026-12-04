@@ -1,7 +1,8 @@
 ---
 import AuthorLink from './AuthorLink.astro';
 import { articleUrl, type Article } from '../lib/book';
-import { genreOf, genreNames } from '../lib/presentation';
+import { genreOf, genreNames, readingMinutes } from '../lib/presentation';
+
 interface Props {
   articles: Article[];
   bookmarkList?: boolean;
@@ -9,18 +10,24 @@ interface Props {
 const { articles, bookmarkList = false } = Astro.props;
 ---
 
-<ul class="article-list">
+<ul class="work-list">
   {articles.map((article) => (
     <li
+      class="work"
       data-genre={genreOf(article)}
       data-bookmark-item={bookmarkList ? article.id : undefined}
       hidden={bookmarkList}
     >
-      <a href={articleUrl(article)}>
-        <span>{article.title}</span>
-        <small>{genreNames[genreOf(article)]}</small>
+      <a class="work__main" href={articleUrl(article)}>
+        <span class="work__index" aria-hidden="true"></span>
+        <span class="work__title">{article.title}</span>
+        <span class="work__genre">{genreNames[genreOf(article)]}</span>
+        <span class="work__time">{readingMinutes(article.chars)} 分钟</span>
       </a>
-      <AuthorLink name={article.author} />
+      <span class="work__author">
+        <AuthorLink name={article.author} />
+      </span>
+      <span class="work__arrow" aria-hidden="true">→</span>
     </li>
   ))}
 </ul>

@@ -16,17 +16,26 @@ if (data?.username)
 ---
 
 <Layout title={works.length ? name + '的作品' : '未找到作者'}>
-  <section class="narrow-page">
-    <header class="page-head">
-      <p class="eyebrow">一班集 · 文集作者</p>
+  <div class="narrow-page">
+    <header class="page-head account-head">
+      <div class="page-head__meta">
+        <span class="label">一班集</span>
+        <span class="label">文集作者</span>
+      </div>
       <h1>{works.length ? name : '未找到这位作者'}</h1>
-      <p>
-        {works.length
-          ? '收录于文集的 ' + works.length + ' 篇文字。作者账号关联后，这里将通往个人主页。'
-          : '回到目录，继续寻找喜欢的文字。'}
-      </p>
+      {works.length ? (
+        <div class="page-head__foot">
+          <p class="lede">收录于文集的 {works.length} 篇文字。作者账号关联后，这里将通往个人主页。</p>
+        </div>
+      ) : (
+        <p class="lede">回到目录，继续寻找喜欢的文字。</p>
+      )}
     </header>
     <ArticleList articles={works} />
-    <a href="/catalog/">← 返回目录</a>
-  </section>
+    <div class="page-foot">
+      <a class="action action--sm" href="/catalog/">
+        <span aria-hidden="true">←</span> 返回目录
+      </a>
+    </div>
+  </div>
 </Layout>

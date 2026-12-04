@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
-import Sketch from './Sketch.astro';
+
 interface Props {
   stream?: 'posts' | 'comments';
 }
@@ -9,87 +9,89 @@ const { stream = 'posts' } = Astro.props;
 const posts = stream === 'posts';
 ---
 
-<Layout title={posts ? '社区' : '社区 · 文章评论'}>
-  <header class="page-head community-head">
-    <div class="community-head-main">
-      <Sketch name="cup" class="community-head-sketch" />
-      <h1>{posts ? '社区' : '文章评论'}</h1>
+<Layout title={posts ? '社区' : '社区 · 文章评论'} description="一班集的社区讨论：读完聊两句。">
+  <header class="shell page-head community-head">
+    <div class="page-head__meta">
+      <span class="label">社区</span>
+      <span class="label">{posts ? '帖子' : '文章评论'}</span>
     </div>
-    <a class="button primary" href="/community/new/">
-      <Icon name="note" size={18} />
-      发布帖子
-    </a>
+    <h1>{posts ? '说两句' : '读后的话'}</h1>
+    <div class="page-head__foot">
+      <p class="lede">
+        {posts ? '读完一本书，总有一句想说的。' : '散在各篇下面的评论，收在这里。'}
+      </p>
+      <nav class="seg seg--line community-streams" aria-label="社区内容类型">
+        <a href="/community/" aria-current={posts ? 'page' : undefined}>讨论</a>
+        <a href="/community/comments/" aria-current={!posts ? 'page' : undefined}>文章评论</a>
+      </nav>
+    </div>
   </header>
-  <nav class="community-streams" aria-label="社区内容类型">
-    <a href="/community/" aria-current={posts ? 'page' : undefined}>讨论</a>
-    <a href="/community/comments/" aria-current={!posts ? 'page' : undefined}>文章评论</a>
-  </nav>
-  <div class="community-layout">
-    <section data-community-stream={stream}>
-      <div id="compose" class="compose-section">
+
+  <div class="shell community-layout">
+    <section class="community-feed" data-community-stream={stream} aria-label={posts ? '讨论' : '文章评论'}>
+      <div id="compose" class="composer">
         <a
-          class="guest-compose"
+          class="composer__guest"
           data-guest-only
           href={'/auth/?next=' + encodeURIComponent('/community/new/')}
         >
-          <span class="compose-glyph" aria-hidden="true">
-            <Icon name="note" size={16} />
-          </span>
-          <span class="compose-hint">想说什么？登录后可以发帖</span>
-          <span class="compose-go">登录参与 →</span>
+          <span class="composer__glyph" aria-hidden="true"><Icon name="pen" size={16} /></span>
+          <span class="composer__hint">想说什么？登录后可以发帖</span>
+          <span class="composer__go">登录参与</span>
         </a>
-        <a class="compose-entry" href="/community/new/" data-auth-only hidden>
-          <Icon name="note" />
-          写一个新帖 <span>发布 →</span>
+        <a class="composer__entry" href="/community/new/" data-auth-only hidden>
+          <span class="composer__glyph" aria-hidden="true"><Icon name="pen" size={16} /></span>
+          <span class="composer__hint">写点什么…</span>
+          <span class="btn btn--primary btn--sm">发帖</span>
         </a>
       </div>
+
       <div class="feed-controls">
-        <nav class="segmented" aria-label="社区排序">
-          <a href="?tab=hot" data-feed-tab="hot">
-            热门
-          </a>
-          <a href="?tab=latest" data-feed-tab="latest">
-            最新
-          </a>
-          <a href="?tab=following" data-feed-tab="following">
-            关注
-          </a>
+        <nav class="seg seg--pill" aria-label="排序">
+          <a href="?tab=hot" data-feed-tab="hot">热门</a>
+          <a href="?tab=latest" data-feed-tab="latest">最新</a>
+          <a href="?tab=following" data-feed-tab="following">关注</a>
         </nav>
         {posts && (
           <label class="topic-filter">
-            话题
-            <select data-feed-topic>
-              <option value="">全部</option>
-              <option>读书</option>
-              <option>随笔</option>
-              <option>提问</option>
-              <option>闲谈</option>
-            </select>
+            <span class="label">话题</span>
+            <span class="select-wrap">
+              <select data-feed-topic class="select select--bare">
+                <option value="">全部</option>
+                <option>读书</option>
+                <option>随笔</option>
+                <option>提问</option>
+                <option>闲谈</option>
+              </select>
+            </span>
           </label>
         )}
       </div>
+
       <p class="sr-only" data-feed-description>
         正在加载{posts ? '帖子' : '文章评论'}…
       </p>
-      <div data-feed aria-live="polite">
+
+      <div data-feed class="feed-list" aria-live="polite">
         <div class="skeleton" role="status" aria-label="正在加载讨论"></div>
       </div>
-      <button data-more-feed hidden>
+
+      <button data-more-feed class="btn btn--line btn--sm feed-more" hidden>
         查看更多{posts ? '帖子' : '评论'}
       </button>
     </section>
-    <aside>
-      <section class="community-guide">
-        <h2>{posts ? '去哪里' : '从一篇文章开始'}</h2>
-        <a href="/catalog/">读一读文集 →</a>
-        <a href="/me/rewards/">积分与等级 →</a>
+
+    <aside class="community-aside">
+      <section class="aside-block">
+        <h2 class="label">{posts ? '去哪里' : '从一篇开始'}</h2>
+        <a href="/catalog/">浏览文集</a>
+        <a href="/me/rewards/">积分与等级</a>
+        <a href="/community/guidelines/">社区规范</a>
       </section>
-      <div data-highlights></div>
-      <a class="community-rules" href="/community/guidelines/">
-        社区规范
-      </a>
+      <div data-highlights class="aside-highlights"></div>
     </aside>
   </div>
+
   <script>
     import '../scripts/community';
   </script>

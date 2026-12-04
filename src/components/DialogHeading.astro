@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  id: string;
+  title: string;
+  closeLabel: string;
+  shortcut?: boolean;
+}
+const { id, title, closeLabel, shortcut = false } = Astro.props;
+---
+
+<div class="panel__head">
+  <h2 class="panel__title" id={id}>{title}</h2>
+  <form method="dialog">
+    <button type="submit" class="panel__close" aria-label={closeLabel}>
+      <Icon name="close" size={16} />
+      {shortcut && <kbd aria-hidden="true">Esc</kbd>}
+    </button>
+  </form>
+</div>

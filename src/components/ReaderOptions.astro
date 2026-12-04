@@ -1,0 +1,21 @@
+---
+import ReadingSettings from './ReadingSettings.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="reader-options">
+  <details data-dismissable>
+    <summary class="settings-trigger" aria-label="阅读设置" aria-controls="reader-settings-panel">
+      <span class="settings-trigger__aa" aria-hidden="true">Aa</span>
+    </summary>
+    <div id="reader-settings-panel" class="settings-panel">
+      <header class="settings-panel__head">
+        <span class="label">阅读设置</span>
+        <button type="button" class="panel__close" data-panel-close aria-label="关闭阅读设置">
+          <Icon name="close" size={17} />
+        </button>
+      </header>
+      <ReadingSettings />
+    </div>
+  </details>
+</div>

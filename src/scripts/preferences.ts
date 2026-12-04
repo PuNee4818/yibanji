@@ -1,3 +1,4 @@
+import { holdReadingPosition } from './reading-position';
 import {
   defaults,
   migratePreferences,
@@ -22,15 +23,20 @@ function apply() {
   );
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', dark ? '#181b1e' : '#f8f5ee');
+    ?.setAttribute('content', dark ? '#0d0d0b' : '#f3f1ea');
   document
     .querySelector('#theme-toggle')
     ?.setAttribute('aria-label', dark ? '切换到日间模式' : '切换到夜间模式');
   document
     .querySelectorAll<HTMLSelectElement>('[data-preference]')
     .forEach((s) => (s.value = preferences[s.dataset.preference as keyof Preferences]));
+  document.querySelectorAll<HTMLButtonElement>('[data-preference-set]').forEach((button) => {
+    const key = button.dataset.preferenceSet as keyof Preferences;
+    button.setAttribute('aria-pressed', String(preferences[key] === button.dataset.value));
+  });
 }
 function save() {
+  const restorePosition = holdReadingPosition(document.querySelector<HTMLElement>('.reader .prose'));
   const keys = {
     theme: 'yb_theme',
     face: 'yb_face',
@@ -48,10 +54,18 @@ function save() {
     if (status) status.textContent = '设置已应用，此浏览器暂时无法保存。';
   }
   apply();
+  restorePosition?.();
 }
 document.querySelectorAll<HTMLSelectElement>('[data-preference]').forEach((s) =>
   s.addEventListener('change', () => {
     preferences = normalizePreferences({ ...preferences, [s.dataset.preference!]: s.value });
+    save();
+  }),
+);
+document.querySelectorAll<HTMLButtonElement>('[data-preference-set]').forEach((button) =>
+  button.addEventListener('click', () => {
+    const key = button.dataset.preferenceSet as keyof Preferences;
+    preferences = normalizePreferences({ ...preferences, [key]: button.dataset.value });
     save();
   }),
 );
@@ -72,20 +86,8 @@ window.addEventListener('storage', () => {
 });
 apply();
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !document.querySelector('dialog[open]'))
-    document.querySelectorAll<HTMLDetailsElement>('details[open]:not(.toc-tree)').forEach((d) => {
-      d.open = false;
-      d.querySelector('summary')?.focus();
-    });
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+  if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     document.dispatchEvent(new Event('open-search'));
   }
 });
-document.addEventListener('click', (event) =>
-  document
-    .querySelectorAll<HTMLDetailsElement>('.user-menu[open],.more-actions[open]')
-    .forEach((d) => {
-      if (event.target instanceof Node && !d.contains(event.target)) d.open = false;
-    }),
-);

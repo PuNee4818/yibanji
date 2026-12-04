@@ -1,0 +1,160 @@
+/* 字：标题用宋，界面用无衬线，数字用等宽。层级只由字号、字距与留白决定。 */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+
+h4 {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.display {
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: var(--fs-lead);
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 560;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-feature-settings: 'tnum' 1;
+}
+
+.label--inverse {
+  color: var(--inverse-ink);
+  opacity: 0.66;
+}
+
+.meta {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 脚本里仍在用的弱化色 */
+.muted {
+  color: var(--ink-3);
+}
+
+.folio {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-feature-settings: 'tnum' 1;
+  color: var(--ink-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 文字链接：一条从左向右生长的下划线 */
+.link {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 1px;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--accent-ink);
+}
+
+/* 带箭头的动作链接 */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-sm);
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.action .action__arrow {
+  display: inline-block;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.action:hover {
+  color: var(--accent-ink);
+}
+
+.action:hover .action__arrow {
+  transform: translateX(5px);
+}
+
+.action--sm {
+  font-size: var(--fs-xs);
+}

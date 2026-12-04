@@ -34,7 +34,7 @@ test('reader has one action bar, a real PDF download, and accessible focus mode'
   const pdf = await page.request.get('/pdf/a01.pdf');
   expect(pdf.ok()).toBeTruthy();
   expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
-  await expect(page.locator('[class*="seal"]')).toHaveCount(0);
+  await expect(page.locator('.site-header .brand-mark')).toBeVisible();
   await page.getByRole('button', { name: '沉浸阅读', exact: true }).click();
   await expect(page.locator('.site-header')).toBeHidden();
   await page.keyboard.press('Escape');

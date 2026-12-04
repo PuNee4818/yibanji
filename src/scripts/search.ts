@@ -111,7 +111,8 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
   let errors: string[] = [];
   function closePreview() {
     preview.hidden = true;
-    selectedTrigger?.focus();
+    (selectedTrigger?.isConnected ? selectedTrigger : input).focus();
+    selectedTrigger = undefined;
   }
   panel.querySelector('[data-preview-close]')?.addEventListener('click', closePreview);
   function history() {
@@ -129,7 +130,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     if (historyBox.childElementCount) {
       const clear = document.createElement('button');
       clear.type = 'button';
-      clear.className = 'quiet-button';
+      clear.className = 'btn btn--quiet';
       clear.textContent = '清空记录';
       clear.addEventListener('click', () => {
         writeStorage('yb_search_history', '[]');
@@ -207,9 +208,11 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     if (errors.length) {
       const retry = document.createElement('button');
       retry.type = 'button';
+      retry.className = 'link-btn search-retry';
       retry.textContent = '重试未完成的搜索';
       retry.addEventListener('click', () => void search());
       const li = document.createElement('li');
+      li.className = 'search-retry-row';
       li.append(retry);
       list.append(li);
     }
@@ -445,7 +448,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
       closePreview();
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (e.target instanceof HTMLSelectElement) return;
+      if (e.target !== input && !(e.target instanceof Element && e.target.matches('.search-result > a'))) return;
       const links = [...list.querySelectorAll<HTMLAnchorElement>('.search-result > a')];
       const position = links.indexOf(document.activeElement as HTMLAnchorElement);
       const next =
@@ -463,8 +466,11 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     else history();
   });
   panel.addEventListener('search-reset', () => {
+    clearTimeout(debounce);
     version++;
     controller?.abort();
+    preview.hidden = true;
+    selectedTrigger = undefined;
   });
   panel.closest('dialog')?.addEventListener('cancel', (event) => {
     if (!preview.hidden) {
@@ -486,6 +492,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
 const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
 let opener: HTMLElement | null = null;
 function open() {
+  if (dialog.open) return;
   opener = document.activeElement as HTMLElement;
   dialog.showModal();
   dialog.querySelector('[data-search-panel]')?.dispatchEvent(new Event('search-opened'));
@@ -493,6 +500,7 @@ function open() {
 }
 document.querySelectorAll('[data-search-open]').forEach((a) =>
   a.addEventListener('click', (e) => {
+    if (!(e instanceof MouseEvent) || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     open();
   }),

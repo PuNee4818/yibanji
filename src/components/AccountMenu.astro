@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+---
+
+<details class="account user-menu" data-dismissable>
+  <summary aria-label="打开个人菜单">
+    <span class="avatar" aria-hidden="true" data-auth-only hidden>读</span>
+    <span class="account__guest" data-guest-only>登录</span>
+    <span class="account__label-member" data-auth-only hidden>书房</span>
+    <span class="account__chev"><Icon name="chevron" size={13} /></span>
+  </summary>
+
+  <div class="account__panel">
+    <p class="account__label menu-caption">我的书房</p>
+    <p class="meta" data-auth-pending>正在确认登录状态…</p>
+    <button type="button" class="link-btn" data-auth-retry hidden>重新确认</button>
+
+    <div data-guest-only>
+      <a class="btn btn--primary btn--block" href="/auth/">登录 / 注册</a>
+      <div class="account__group">
+        <a class="account__row" href="/write/">写一篇文章</a>
+        <a class="account__row" href="/me/settings/">阅读设置</a>
+        <a class="account__row" href="/community/guidelines/">社区规范</a>
+      </div>
+    </div>
+
+    <div data-auth-only hidden>
+      <a class="account__row" href="/notifications/">
+        消息<span class="account__count" data-notification-count></span>
+      </a>
+      <a class="account__row" href="/me/" data-my-profile>我的主页</a>
+
+      <div class="account__group">
+        <p class="account__label">阅读</p>
+        <a class="account__row" href="/me/bookmarks/">收藏</a>
+        <a class="account__row" href="/me/history/">阅读历史</a>
+        <a class="account__row" href="/me/settings/">阅读设置</a>
+      </div>
+      <div class="account__group">
+        <p class="account__label">写作</p>
+        <a class="account__row" href="/me/writing/">我的创作</a>
+        <a class="account__row" href="/write/">写一篇文章</a>
+        <a class="account__row" href="/me/rewards/">奖励与任务</a>
+      </div>
+      <div class="account__group">
+        <p class="account__label">社区</p>
+        <a class="account__row" href="/community/guidelines/">社区规范</a>
+        <a class="account__row" href="/admin/moderation/" data-admin-only hidden>社区管理</a>
+      </div>
+      <div class="account__group">
+        <button class="account__row" data-open-checkin type="button">每日签到</button>
+        <button class="account__row" data-signout type="button">退出登录</button>
+      </div>
+    </div>
+  </div>
+</details>

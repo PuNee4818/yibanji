@@ -55,7 +55,10 @@ if (root) {
         row.append(count, document.createTextNode(' '), caption);
         stats.append(row);
       }
-    } else stats.textContent = '互动暂时不可用';
+    } else {
+      stats.textContent = '—';
+      stats.setAttribute('title', '互动暂时不可用，正文仍可阅读。');
+    }
     root!.querySelector('[data-egg-wallet]')!.textContent =
       `你有 ${context.balance ?? 0} 枚臭鸡蛋 · 已向本文投出 ${context.my_eggs} 枚`;
   }
@@ -144,7 +147,9 @@ if (root) {
     await rpc('track_view', { p_article: id });
     await refresh();
   } catch {
-    root.querySelector('[data-article-stats]')!.textContent = '互动暂时无法加载，正文仍可阅读。';
+    const stats = root.querySelector<HTMLElement>('[data-article-stats]')!;
+    stats.textContent = '—';
+    stats.title = '互动暂时无法加载，正文仍可阅读。';
   }
   if (user) {
     try {

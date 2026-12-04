@@ -44,10 +44,14 @@ try {
         card.append(text, state);
         if (tab !== 'resolved' && !r.is_admin) {
           const form = document.createElement('form');
-          form.className = 'form-stack';
+          form.className = 'form-stack admin-decision';
           const label = document.createElement('label');
-          label.textContent = '处理方式';
+          label.className = 'field';
+          const caption = document.createElement('span');
+          caption.className = 'field__label';
+          caption.textContent = '处理方式';
           const select = document.createElement('select');
+          select.className = 'select';
           const kind =
             r.target_kind ??
             (tab === 'users'
@@ -76,16 +80,22 @@ try {
             o.textContent = name!;
             select.append(o);
           }
-          label.append(select);
+          label.append(caption, select);
           const reason = document.createElement('label');
-          reason.textContent = '处理原因';
+          reason.className = 'field';
+          const reasonCaption = document.createElement('span');
+          reasonCaption.className = 'field__label';
+          reasonCaption.textContent = '处理原因';
           const area = document.createElement('textarea');
+          area.className = 'textarea';
+          reason.append(reasonCaption);
           area.required = true;
           area.minLength = 5;
           area.maxLength = 1000;
           reason.append(area);
           const submit = document.createElement('button');
           submit.textContent = '执行处理';
+          submit.className = 'btn btn--line btn--sm';
           form.append(label, reason, submit);
           form.addEventListener('submit', async (event) => {
             event.preventDefault();

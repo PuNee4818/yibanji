@@ -1,26 +1,22 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
 import SearchDialog from '../components/SearchDialog.astro';
-import Icon from '../components/Icon.astro';
-import BrandMark from '../components/BrandMark.astro';
 import Checkin from '../components/Checkin.astro';
 import Report from '../components/Report.astro';
+
 interface Props {
   title?: string;
   description?: string;
+  surface?: 'paper' | 'ink';
 }
 const {
   title = '一班集',
-  description = '一班的文集，散文、诗歌与小说。',
+  description = '一班同学的文集：散文、诗歌与小说。',
 } = Astro.props;
 const path = Astro.url.pathname;
 const backendOrigin = new URL(import.meta.env.PUBLIC_SUPABASE_URL).origin;
-// 1.5MB 的正文衬线只在“以阅读为主”的页面预载，避免表单/社交页争抢带宽。
-const readingFirst =
-  path === '/' ||
-  ['/catalog', '/articles', '/submissions', '/authors', '/u/'].some((prefix) =>
-    path.startsWith(prefix),
-  );
+const readingFirst = path === '/' || /^\/(articles|submissions)\/[^/]+/.test(path);
 ---
 
 <!doctype html>
@@ -30,7 +26,7 @@ const readingFirst =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f2ea" />
+    <meta name="theme-color" content="#f3f1ea" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -38,26 +34,21 @@ const readingFirst =
     <link rel="preconnect" href={backendOrigin} crossorigin />
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
     {readingFirst && (
-      <link
-        rel="preload"
-        href="/fonts/ReadingSerif.woff2"
-        as="font"
-        type="font/woff2"
-        crossorigin
-      />
+      <link rel="preload" href="/fonts/ReadingSerif.woff2" as="font" type="font/woff2" crossorigin />
     )}
     <title>{title === '一班集' ? title : `${title} · 一班集`}</title>
     <script is:inline>
       (() => {
-        // Resolve identity before showing guest prompts; without JS, public navigation stays usable.
-        document.documentElement.dataset.authState = 'pending';
+        const root = document.documentElement;
+        root.classList.add('js');
+        root.dataset.authState = 'pending';
         let theme = 'system';
         try {
           theme = localStorage.getItem('yb_theme') || 'system';
         } catch {
-          /* Reading stays available without storage. */
+          /* 阅读不依赖本地存储 */
         }
-        document.documentElement.dataset.theme =
+        root.dataset.theme =
           theme === 'dark' ||
           (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
             ? 'dark'
@@ -66,238 +57,37 @@ const readingFirst =
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">
-      跳到正文
-    </a>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="一班集首页">
-        <BrandMark class="brand-seal--header" />
-        <span class="brand-name">一班集</span>
-      </a>
-      <nav aria-label="主导航">
-        <a href="/" aria-current={path === '/' ? 'page' : undefined}>
-          首页
-        </a>
-        <a href="/catalog/" aria-current={path.startsWith('/catalog') ? 'page' : undefined}>
-          目录
-        </a>
-        <a
-          href="/submissions/"
-          aria-current={
-            path.startsWith('/submissions') || path.startsWith('/write') ? 'page' : undefined
-          }
-        >
-          投稿
-        </a>
-        <a href="/community/" aria-current={path.startsWith('/community') ? 'page' : undefined}>
-          社区
-        </a>
-      </nav>
-      <div class="header-actions">
-        <a data-search-open class="search-link" href="/search/" aria-label="搜索文集">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m16 16 5 5" />
-          </svg>
-          <span>搜索</span>
-          <kbd data-search-kbd>⌘ K</kbd>
-        </a>
-        <button id="theme-toggle" class="icon-button" aria-label="切换到夜间模式">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="8" />
-            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
-          </svg>
-        </button>
-        <a
-          class="icon-button notification-link"
-          href="/notifications/"
-          aria-label="消息"
-          data-auth-only
-          hidden
-        >
-          <Icon name="bell" />
-          <span data-notification-count></span>
-        </a>
-        <details class="user-menu">
-          <summary aria-label="打开个人菜单">
-            <span class="avatar" aria-hidden="true" data-auth-only hidden>读</span>
-            <span class="user-menu-label label-guest">登录</span>
-            <span class="user-menu-label label-member">我的书房</span>
-            <svg
-              class="menu-chevron"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </summary>
-          <nav aria-label="个人菜单">
-            <p class="menu-caption">我的书房</p>
-            <p class="muted small" data-auth-pending>正在确认登录状态…</p>
-            <button type="button" data-auth-retry hidden>重新确认登录状态</button>
-            <div data-guest-only class="menu-guest">
-              <a class="menu-login" href="/auth/">登录 / 注册</a>
-              <div class="menu-group">
-                <a href="/write/">写一篇文章</a>
-                <a href="/me/settings/">阅读设置</a>
-                <a href="/community/guidelines/">社区规范</a>
-              </div>
-            </div>
-            <div data-auth-only hidden class="menu-account">
-              <a href="/notifications/" class="menu-row">
-                消息<span class="menu-count" data-notification-count></span>
-              </a>
-              <a href="/me/" data-my-profile class="menu-row">我的主页</a>
-              <div class="menu-group">
-                <p class="menu-group-label">阅读</p>
-                <a href="/me/bookmarks/">收藏</a>
-                <a href="/me/history/">阅读历史</a>
-                <a href="/me/settings/">阅读设置</a>
-              </div>
-              <div class="menu-group">
-                <p class="menu-group-label">写作</p>
-                <a href="/me/writing/">我的创作</a>
-                <a href="/write/">写一篇文章</a>
-                <a href="/me/rewards/">奖励与任务</a>
-              </div>
-              <div class="menu-group">
-                <p class="menu-group-label">社区</p>
-                <a href="/community/guidelines/">社区规范</a>
-                <a href="/admin/moderation/" data-admin-only hidden>社区管理</a>
-              </div>
-              <div class="menu-group menu-group-actions">
-                <button data-open-checkin type="button">每日签到</button>
-                <button data-signout type="button">退出登录</button>
-              </div>
-            </div>
-          </nav>
-        </details>
-      </div>
-    </header>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <SiteHeader />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
-      <div>
-        <a class="footer-brand" href="/">
-          <BrandMark class="brand-seal--footer" />
-          <span>一班集</span>
-        </a>
+      <div class="footer__inner">
+        <div>
+          <p class="footer__word">一班集</p>
+          <p class="footer__note">一班同学的文集。读，或者写。</p>
+        </div>
+        <nav class="footer__links" aria-label="页脚导航">
+          <a href="/catalog/">文集目录</a>
+          <a href="/submissions/">自由来稿</a>
+          <a href="/community/">社区讨论</a>
+          <a href="/write/">写作台</a>
+          <a href="/community/guidelines/">社区规范</a>
+          <a href="/search/">搜索</a>
+        </nav>
       </div>
-      <div class="footer-links">
-        <a href="/catalog/">文集目录</a>
-        <a href="/community/guidelines/">社区规范</a>
+      <div class="shell footer__base">
+        <span>© 2026 一班集</span>
+        <span>所有文字归作者所有</span>
       </div>
     </footer>
     <div id="status" role="status" aria-live="polite"></div>
-    <!-- 玻璃折射用的位移贴图：低频噪声当法线，扰动磨砂后的背景 -->
-    <svg class="refract-defs" aria-hidden="true" focusable="false" width="0" height="0">
-      <!-- 朱印的玻璃体：三段墨色跟随主题换浓淡，stop-color 写在 layout.css -->
-      <radialGradient id="yb-seal-grad" cx="34%" cy="22%" r="96%">
-        <stop offset="0" class="seal-hi" />
-        <stop offset="0.62" class="seal-mid" />
-        <stop offset="1" class="seal-lo" />
-      </radialGradient>
-      <filter
-        id="yb-refract"
-        x="-10%"
-        y="-20%"
-        width="120%"
-        height="140%"
-        color-interpolation-filters="sRGB"
-        primitiveUnits="userSpaceOnUse"
-      >
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.007 0.011"
-          numOctaves="2"
-          seed="9"
-          result="noise"
-        />
-        <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="soft"
-          scale="6"
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
-      </filter>
-      <!-- 手绘：一路极轻的位移让线条带上手腕的抖，另一路让淡彩洇出线外 -->
-      <filter
-        id="yb-sketch"
-        x="-8%"
-        y="-8%"
-        width="116%"
-        height="116%"
-        color-interpolation-filters="sRGB"
-      >
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.018 0.024"
-          numOctaves="3"
-          seed="11"
-          result="n"
-        />
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="n"
-          scale="2.4"
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
-      </filter>
-      <filter
-        id="yb-wash"
-        x="-20%"
-        y="-20%"
-        width="140%"
-        height="140%"
-        color-interpolation-filters="sRGB"
-      >
-        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n" />
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="n"
-          scale="9"
-          xChannelSelector="R"
-          yChannelSelector="G"
-          result="d"
-        />
-        <feGaussianBlur in="d" stdDeviation="1.4" />
-      </filter>
-    </svg>
     <Checkin />
     <Report />
     <SearchDialog />
     <script>
-      import '../scripts/surfaces';
-    </script>
-    <script>
       import '../scripts/site';
-    </script>
-    <script>
       import '../scripts/auth';
     </script>
   </body>

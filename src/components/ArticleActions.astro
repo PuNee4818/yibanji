@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import PdfPreview from './PdfPreview.astro';
+
 interface Props {
   id: string;
   title: string;
@@ -14,83 +15,86 @@ const pdf = '/pdf/' + id + (chapter ? '-' + chapter : '') + '.pdf';
 ---
 
 <section class="reader-actions" data-interactions={id} aria-label="文章互动">
-  <div class="article-actions" role="group" aria-label="阅读操作">
-    <div class="action-group action-group-social">
-      <button data-like aria-pressed="false">
-        <Icon name="heart" />
-        <span data-action-label>点赞</span>
+  <aside class="reader-rail" aria-label="阅读工具">
+    <div class="rail-group">
+      <button class="rail-btn" data-like aria-pressed="false" aria-label="点赞">
+        <Icon name="heart" size={18} />
+        <span class="rail-btn__label" data-action-label>点赞</span>
       </button>
-      <a class="rail-action" href="#comments">
-        <Icon name="comment" />
-        <span>评论</span>
+      <a class="rail-btn" href="#comments" aria-label="查看评论">
+        <Icon name="comment" size={18} />
+        <span class="rail-btn__label">评论</span>
       </a>
-      <button data-article-bookmark aria-pressed="false">
-        <Icon name="bookmark" />
-        <span data-action-label>收藏</span>
+      <button class="rail-btn" data-article-bookmark aria-pressed="false" aria-label="收藏">
+        <Icon name="bookmark" size={18} />
+        <span class="rail-btn__label" data-action-label>收藏</span>
       </button>
     </div>
-    <div class="action-group action-group-tools">
-      <button data-focus-reading aria-pressed="false" aria-label="沉浸阅读" title="沉浸阅读">
-        <Icon name="focus" />
-        <span aria-hidden="true">沉浸</span>
+
+    <span class="rail-rule" aria-hidden="true"></span>
+
+    <div class="rail-group">
+      <button class="rail-btn" data-focus-reading aria-pressed="false" aria-label="沉浸阅读">
+        <Icon name="focus" size={18} />
+        <span class="rail-btn__label">沉浸</span>
       </button>
       {source === 'catalog' ? (
         <a
-          class="rail-action"
+          class="rail-btn"
           data-pdf-open
           href={pdf}
+          aria-label="打开 PDF 预览"
           aria-haspopup="dialog"
           aria-controls="pdf-dialog"
-          aria-label="PDF 预览"
-          title="PDF 预览"
           data-astro-prefetch="false"
         >
-          <Icon name="download" />
-          <span aria-hidden="true">PDF</span>
+          <Icon name="download" size={18} />
+          <span class="rail-btn__label">PDF</span>
         </a>
       ) : (
-        <button data-print aria-label="打印或导出 PDF" title="打印或导出 PDF">
-          <Icon name="download" />
-          <span aria-hidden="true">打印</span>
+        <button class="rail-btn" data-print aria-label="打印正文">
+          <Icon name="download" size={18} />
+          <span class="rail-btn__label">打印</span>
         </button>
       )}
-      <button data-share aria-label="分享链接" title="分享链接">
-        <Icon name="share" />
-        <span aria-hidden="true">分享</span>
+      <button class="rail-btn" data-share aria-label="分享这篇文章">
+        <Icon name="share" size={18} />
+        <span class="rail-btn__label">分享</span>
       </button>
     </div>
-  </div>
-  <div class="article-statistics" data-article-stats aria-live="polite">
-    <span class="muted">互动加载中</span>
-  </div>
-  <dialog id="egg-dialog" aria-labelledby="egg-title">
-    <form method="dialog">
-      <button class="dialog-close" aria-label="关闭投掷面板">
-        关闭
+
+    <span class="rail-rule" aria-hidden="true"></span>
+    <div class="rail-stats" data-article-stats aria-live="polite"></div>
+  </aside>
+
+  <dialog id="egg-dialog" class="panel" aria-labelledby="egg-title">
+    <header class="panel__head">
+      <h2 id="egg-title" class="panel__title">扔一枚臭鸡蛋</h2>
+      <button type="button" class="panel__close" data-dialog-close aria-label="关闭">
+        <Icon name="close" size={18} />
       </button>
-    </form>
-    <h2 id="egg-title">给文章扔臭鸡蛋</h2>
-    <p data-egg-wallet>正在查询剩余数量…</p>
-    <form id="egg-form">
-      <label>
-        投掷数量
-        <input name="quantity" type="number" min="1" max="50" value="1" required />
-      </label>
-      <div class="egg-actions">
-        <button type="button" data-quantity="1">
-          扔 1 枚
-        </button>
-        <button type="button" data-quantity="5">
-          扔 5 枚
-        </button>
-        <button>按数量投掷</button>
-      </div>
-    </form>
-    <p data-egg-result role="status"></p>
-    <p class="muted">只面向文章内容，可以重复投掷；点赞和臭鸡蛋互不冲突。</p>
+    </header>
+    <div class="panel__body">
+      <p class="meta" data-egg-wallet>正在查询剩余数量…</p>
+      <form id="egg-form" class="form-stack">
+        <label class="field">
+          <span class="field__label">数量</span>
+          <input class="input" name="quantity" type="number" min="1" max="50" value="1" required />
+        </label>
+        <div class="form-row">
+          <button type="button" class="btn btn--line btn--sm" data-quantity="1">扔 1 枚</button>
+          <button type="button" class="btn btn--line btn--sm" data-quantity="5">扔 5 枚</button>
+          <button class="btn btn--primary btn--sm">投掷</button>
+        </div>
+      </form>
+      <p data-egg-result role="status" class="meta"></p>
+      <p class="field__hint">只针对文章内容，可重复投掷；与点赞互不影响。</p>
+    </div>
   </dialog>
 </section>
+
 {source === 'catalog' && <PdfPreview {id} {title} {chapterTitle} {chapter} {novel} />}
+
 <script>
   import '../scripts/article-interactions';
 </script>

@@ -1,0 +1,94 @@
+/* 状态提示：左下角的一块墨。 */
+
+#status {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 12px 18px;
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  transform: translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    opacity var(--dur-3) var(--ease-out);
+}
+
+#status.is-visible {
+  transform: none;
+  opacity: 1;
+}
+
+#status:empty {
+  display: none;
+}
+
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.error-state {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.error-state button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-1);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.error-state button:hover {
+  border-color: var(--ink);
+}
+
+.empty-state {
+  padding: clamp(32px, 6vw, 64px) 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  border-top: 1px solid var(--rule);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+  min-height: 96px;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--surface), transparent);
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}

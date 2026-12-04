@@ -1,2 +1,25 @@
-<dialog id="report-dialog" aria-labelledby="report-title"><div class="dialog-heading"><h2 id="report-title">举报内容</h2><form method="dialog"><button aria-label="关闭举报面板">关闭</button></form></div><p>请说明具体问题。举报仅管理员可见。</p><form id="report-form" class="form-stack"><label>举报原因<textarea name="reason" minlength="5" maxlength="1000" required placeholder="例如：垃圾广告、骚扰或泄露个人隐私。"></textarea></label><button>提交举报</button><p data-report-result role="status"></p></form></dialog>
-<script>import '../scripts/notifications';</script>
+---
+import DialogHeading from './DialogHeading.astro';
+---
+
+<dialog id="report-dialog" class="panel" aria-labelledby="report-title">
+  <DialogHeading id="report-title" title="举报内容" closeLabel="关闭举报面板" />
+  <form id="report-form" class="panel__body form-stack">
+    <p class="field__hint">请说明具体问题。举报仅管理员可见。</p>
+    <label class="field">
+      <span class="field__label">举报原因</span>
+      <textarea
+        class="textarea"
+        name="reason"
+        minlength="5"
+        maxlength="1000"
+        required
+        placeholder="例如：垃圾广告、骚扰或泄露个人隐私。"></textarea>
+    </label>
+    <button class="btn btn--primary">提交举报</button>
+    <p class="field__hint" data-report-result role="status"></p>
+  </form>
+</dialog>
+<script>
+  import '../scripts/notifications';
+</script>

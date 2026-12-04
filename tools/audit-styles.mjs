@@ -1,12 +1,38 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
+
 const directory = 'src/styles';
 const failures = [];
 let rules = 0;
+
+/** 递归收集样式文件（相对 src/styles 的 posix 路径）。 */
+function collect(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(path.join(directory, dir), { withFileTypes: true })) {
+    const rel = dir ? dir + '/' + entry.name : entry.name;
+    if (entry.isDirectory()) out.push(...collect(rel));
+    else if (entry.name.endsWith('.css') && rel !== 'global.css') out.push(rel);
+  }
+  return out;
+}
+
+/** 从 global.css 的 @import 读每个文件所属的层；层不同即允许同名覆盖。 */
+function layers() {
+  const source = fs.readFileSync(path.join(directory, 'global.css'), 'utf8');
+  const map = new Map();
+  for (const [, file, layer] of source.matchAll(/@import\s+'\.\/(.+?)'\s+layer\((\w+)\)/g))
+    map.set(file, layer);
+  return map;
+}
+
+const layerOf = layers();
 const crossFile = new Map();
-for (const file of fs.readdirSync(directory).filter((f) => f.endsWith('.css'))) {
-  const root = postcss.parse(fs.readFileSync(path.join(directory, file), 'utf8'), { from: file });
+
+for (const file of collect('')) {
+  const css = fs.readFileSync(path.join(directory, file), 'utf8');
+  const root = postcss.parse(css, { from: file });
+  const fileLayer = layerOf.get(file) ?? '(none)';
   const seen = new Map();
   root.walkRules((rule) => {
     if (rule.parent.type === 'atrule' && /keyframes$/.test(rule.parent.name)) return;
@@ -17,7 +43,7 @@ for (const file of fs.readdirSync(directory).filter((f) => f.endsWith('.css'))) 
       if (parent.type === 'atrule') parents.unshift('@' + parent.name + ' ' + parent.params);
       parent = parent.parent;
     }
-    const scope = parents.join(' / ');
+    const scope = fileLayer + (parents.length ? ' / ' + parents.join(' / ') : '');
     // A shared base group followed by disjoint properties is not an override.
     // Detect repeated blocks and repeated selector/property pairs instead.
     const blockKey = scope + ' :: ' + rule.selector;
@@ -51,14 +77,25 @@ for (const file of fs.readdirSync(directory).filter((f) => f.endsWith('.css'))) 
       if (properties.has(decl.prop))
         failures.push(file + ': duplicate property ' + decl.prop + ' in ' + rule.selector);
       properties.add(decl.prop);
+      // reset 层的动效降级与 print 样式必须压过一切，白名单放行；
+      // 其他 !important 需在同一规则上方写 /* audit-allow: 理由 */ 说明原因。
+      const allowed = (node) => {
+        const parent = node.parent;
+        const index = parent.nodes.indexOf(node);
+        const before = parent.nodes[index - 1];
+        return before?.type === 'comment' && before.text.includes('audit-allow');
+      };
       if (
         decl.important &&
-        !(file === 'global.css' || (file === 'reader.css' && scope === '@media print'))
+        !['global.css', 'core/reset.css'].includes(file) &&
+        !(file === 'pages/reader.css' && scope.endsWith('@media print')) &&
+        !allowed(rule)
       )
         failures.push(file + ': unscoped !important');
     });
   });
 }
+
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;

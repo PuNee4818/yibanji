@@ -3,31 +3,31 @@ import Layout from '../../layouts/Layout.astro';
 ---
 
 <Layout title="我的创作">
-  <header class="page-head writing-desk-head">
-    <div>
-      <p class="eyebrow">我的创作</p>
+  <div class="narrow-page">
+    <header class="page-head account-head">
+      <div class="page-head__meta">
+        <span class="label">我的书房</span>
+        <span class="label">创作</span>
+      </div>
       <h1>写过的，正写着的。</h1>
-      <p>写到一半的，留给下次的自己。</p>
-    </div>
-    <a href="/write/" class="button primary">
-      新写一篇 →
-    </a>
-  </header>
-  <nav class="tabs" aria-label="创作状态">
-    <button data-writing-tab="draft" aria-pressed="true">
-      草稿
-    </button>
-    <button data-writing-tab="published" aria-pressed="false">
-      已发布
-    </button>
-    <button data-writing-tab="withdrawn" aria-pressed="false">
-      已撤回
-    </button>
-  </nav>
-  <p data-writing-list-status role="status">
-    正在加载草稿与作品…
-  </p>
-  <div class="writing-draft-list" data-writing-list></div>
+      <div class="page-head__foot">
+        <p class="lede">写到一半的，留给下次的自己。</p>
+        <a class="btn btn--primary" href="/write/">
+          新写一篇
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="seg seg--line account-tabs" aria-label="创作状态">
+      <button type="button" data-writing-tab="draft" aria-pressed="true">草稿</button>
+      <button type="button" data-writing-tab="published" aria-pressed="false">已发布</button>
+      <button type="button" data-writing-tab="withdrawn" aria-pressed="false">已撤回</button>
+    </nav>
+    <p class="account-status" data-writing-list-status role="status">正在加载草稿与作品…</p>
+    <div class="writing-draft-list" data-writing-list></div>
+  </div>
+
   <script>
     import '../../scripts/writing-desk';
   </script>

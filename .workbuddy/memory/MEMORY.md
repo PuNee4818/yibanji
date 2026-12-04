@@ -29,9 +29,14 @@
 - 个人菜单分组：阅读 / 写作 / 社区 + 账号操作；访客只显示登录、写文章、阅读设置、社区规范。
 - 改 logo 图形要同步 `src/components/BrandMark.astro` 与 `public/favicon.svg`（后者用 `scale(1.44)` 复用 48 网格路径），改完跑 `node tools/generate-brand-icons.mjs` 重建 ICO / Apple touch / 192 / 512；该脚本走 sharp，不需要浏览器。
 
+## 墨色层级（可访问性约束）
+- **`--ink-4` 不能承担正文级小字**：它在 `--bg` 上只有约 3:1，axe 一条 `/catalog/` 就能报 138 个节点。现在全部小字用 `--ink-3`（浅色 `#66625a` / 暗色 `#948e80`），`--ink-4` 只留给线条、圆点、装饰。加新的淡色小字前先算对比度。
+- 反色带 `.band--ink` 里 `--ink-3/--ink-4` 单独一套值，暗色主题下整条带反相成奶油底，也要保证 4.5:1。
+
 ## 验证
 - 常规：`npx astro check`、`npm run lint`、`npm run audit:styles`、`npm test`、`npm run test:content`。
-- `audit:styles` 很严：同文件重复 rule block、跨文件同选择器同属性、rule 内重复属性、非 global.css 的 `!important` 都会 fail。改样式先想清楚归属文件。
+- `audit:styles` 已改为**递归**扫描 `src/styles`，并从 `global.css` 的 `@import ... layer(x)` 反查文件所属层，把 layer 并入 scope：跨层同名覆盖合法，同层同选择器同属性才 fail。`!important` 白名单只放 `global.css`、`core/reset.css`、`pages/reader.css` 的 print；其他必需处要在规则正上方写 `/* audit-allow: 理由 */`。改样式先想清楚归属层与文件。
+- 无障碍基线：axe AA 在 1280 与 390 两个视口、日/夜两主题下全部页面必须 0 violation 且 `scrollWidth - clientWidth === 0`。脚本见 `tmp/a11y-sweep.mjs`（临时，勿提交）。
 - 生产构建要 `PUBLIC_SUPABASE_PUBLISHABLE_KEY` 以 `sb_publishable_` 开头；本地 `.env.local` 写占位值即可 build，`.env` 会被 `.env.local` 覆盖。
 - `npm test` 里的仓库测试依赖 `.env.local` 与 `dist/client`，先 `npm run build` 再跑。
 - Playwright 需要 Chromium；本机下载被网络拦截时，用系统 Edge：`npx playwright test --config=tmp/pw.edge.ts`（临时配置，勿提交；`testDir` 要写绝对路径）。

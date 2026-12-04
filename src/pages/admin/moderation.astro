@@ -1,98 +1,110 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
 ---
 
 <Layout title="社区管理">
-  <section class="narrow-page">
-    <header class="page-head">
-      <p class="eyebrow">社区 / 管理</p>
+  <div class="narrow-page">
+    <header class="page-head account-head">
+      <div class="page-head__meta">
+        <span class="label">社区</span>
+        <span class="label">管理</span>
+      </div>
       <h1>让讨论继续</h1>
-      <p>每项处理都需要理由，并留下审计记录。</p>
+      <p class="lede">每项处理都需要理由，并留下审计记录。</p>
     </header>
-    <p id="admin-status" role="status">
-      正在核验管理权限…
-    </p>
+
+    <p class="account-status" id="admin-status" role="status">正在核验管理权限…</p>
+
     <div id="admin-panel" hidden>
-      <details>
-        <summary>作者认证</summary>
-        <form id="author-verification-form" class="form-stack">
-          <label>
-            账号用户名
-            <input
-              name="username"
-              required
-              pattern="[a-z][a-z0-9_]{2,39}"
-              placeholder="例如 wjx_xix"
-            />
-          </label>
-          <label>
-            认证状态
-            <select name="verified">
-              <option value="true">认证为作者</option>
-              <option value="false">取消认证</option>
-            </select>
-          </label>
-          <label>
-            关联文集署名（可选）
-            <select name="author">
-              <option value="">不变更署名关联</option>
-              {['王俊舾', '孟祥霖', '张贺然', '翟竞源', '刘政阳', '黄思乐'].map((name) => (
-                <option>{name}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            认证依据<textarea name="reason" required minlength="5" maxlength="1000"></textarea>
-          </label>
-          <button>保存作者认证</button>
-          <p role="status" data-author-verification-status></p>
-        </form>
+      <details class="disclosure">
+        <summary class="disclosure__summary">
+          作者认证
+          <Icon name="chevron" size={14} class="disclosure__chev" />
+        </summary>
+        <div class="disclosure__inner">
+          <form id="author-verification-form" class="form-stack">
+            <label class="field">
+              <span class="field__label">账号用户名</span>
+              <input
+                class="input"
+                name="username"
+                required
+                pattern="[a-z][a-z0-9_]{2,39}"
+                placeholder="例如 wjx_xix"
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">认证状态</span>
+              <span class="select-wrap">
+                <select class="select" name="verified">
+                  <option value="true">认证为作者</option>
+                  <option value="false">取消认证</option>
+                </select>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field__label">关联文集署名（可选）</span>
+              <span class="select-wrap">
+                <select class="select" name="author">
+                  <option value="">不变更署名关联</option>
+                  {['王俊舾', '孟祥霖', '张贺然', '翟竞源', '刘政阳', '黄思乐'].map((name) => (
+                    <option>{name}</option>
+                  ))}
+                </select>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field__label">认证依据</span>
+              <textarea class="textarea" name="reason" required minlength="5" maxlength="1000"></textarea>
+            </label>
+            <button class="btn btn--line btn--sm">保存作者认证</button>
+            <p class="field__hint" role="status" data-author-verification-status></p>
+          </form>
+        </div>
       </details>
-      <nav class="tabs" aria-label="管理分类">
-        <button data-admin-tab="pending" aria-pressed="true">
-          待处理
-        </button>
-        <button data-admin-tab="comments" aria-pressed="false">
-          评论
-        </button>
-        <button data-admin-tab="posts" aria-pressed="false">
-          动态
-        </button>
-        <button data-admin-tab="users" aria-pressed="false">
-          用户
-        </button>
-        <button data-admin-tab="resolved" aria-pressed="false">
-          已处理
-        </button>
+
+      <nav class="seg seg--line account-tabs" aria-label="管理分类">
+        <button type="button" data-admin-tab="pending" aria-pressed="true">待处理</button>
+        <button type="button" data-admin-tab="comments" aria-pressed="false">评论</button>
+        <button type="button" data-admin-tab="posts" aria-pressed="false">动态</button>
+        <button type="button" data-admin-tab="users" aria-pressed="false">用户</button>
+        <button type="button" data-admin-tab="resolved" aria-pressed="false">已处理</button>
       </nav>
+
       <div id="moderation-list"></div>
-      <button id="admin-more" hidden>
-        下一页
-      </button>
-      <details>
-        <summary>社区资产调整</summary>
-        <form id="adjust-form" class="form-stack">
-          <label>
-            用户 ID
-            <input name="user" required pattern="[a-fA-F0-9-]{36}" />
-          </label>
-          <label>
-            臭鸡蛋增减
-            <input name="eggs" type="number" min="-10000" max="10000" value="0" required />
-          </label>
-          <label>
-            墨迹 增减
-            <input name="exp" type="number" min="-10000" max="10000" value="0" required />
-          </label>
-          <label>
-            调整原因<textarea name="reason" minlength="5" maxlength="1000" required></textarea>
-          </label>
-          <button>记录并执行调整</button>
-          <p>负数表示扣减。余额不能低于零，每笔调整均写入用户流水。</p>
-        </form>
+      <button id="admin-more" class="btn btn--line btn--sm account-more" hidden>下一页</button>
+
+      <details class="disclosure">
+        <summary class="disclosure__summary">
+          社区资产调整
+          <Icon name="chevron" size={14} class="disclosure__chev" />
+        </summary>
+        <div class="disclosure__inner">
+          <form id="adjust-form" class="form-stack">
+            <label class="field">
+              <span class="field__label">用户 ID</span>
+              <input class="input" name="user" required pattern="[a-fA-F0-9-]{36}" />
+            </label>
+            <label class="field">
+              <span class="field__label">臭鸡蛋增减</span>
+              <input class="input" name="eggs" type="number" min="-10000" max="10000" value="0" required />
+            </label>
+            <label class="field">
+              <span class="field__label">墨迹增减</span>
+              <input class="input" name="exp" type="number" min="-10000" max="10000" value="0" required />
+            </label>
+            <label class="field">
+              <span class="field__label">调整原因</span>
+              <textarea class="textarea" name="reason" minlength="5" maxlength="1000" required></textarea>
+            </label>
+            <button class="btn btn--line btn--sm">记录并执行调整</button>
+            <p class="field__hint">负数表示扣减。余额不能低于零，每笔调整均写入用户流水。</p>
+          </form>
+        </div>
       </details>
     </div>
-  </section>
+  </div>
   <script>
     import '../../scripts/moderation';
   </script>

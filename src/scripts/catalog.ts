@@ -1,96 +1,95 @@
-const params = new URLSearchParams(location.search);
-const buttons = document.querySelectorAll<HTMLButtonElement>('[data-genre-filter]');
-function filter(value: string) {
-  let count = 0;
-  document.querySelectorAll<HTMLElement>('.catalog-grid li[data-genre]').forEach((li) => {
-    li.hidden = !!value && li.dataset.genre !== value;
-    if (!li.hidden) count++;
-  });
-  document
-    .querySelectorAll<HTMLElement>('[data-volume]')
-    .forEach(
-      (section) =>
-        (section.hidden = ![...section.querySelectorAll<HTMLElement>('li')].some(
-          (li) => !li.hidden,
-        )),
-    );
-  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.genreFilter === value)));
-  document.querySelector('[data-catalog-count]')!.textContent = '显示 ' + count + ' 篇';
-}
-buttons.forEach((b) =>
-  b.addEventListener('click', () => {
-    filter(b.dataset.genreFilter ?? '');
-    const q = new URLSearchParams(location.search);
-    if (b.dataset.genreFilter) q.set('genre', b.dataset.genreFilter);
-    else q.delete('genre');
-    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
-  }),
-);
-const value = params.get('genre') ?? '';
-filter(['poetry', 'essay', 'story', 'novel'].includes(value) ? value : '');
-const volume = params.get('volume');
-if (volume) {
-  const section = [...document.querySelectorAll<HTMLElement>('[data-volume]')].find(
-    (s) => s.dataset.volume === volume,
-  );
-  if (section) {
-    filter('');
-    requestAnimationFrame(() => section.scrollIntoView());
-    history.replaceState(null, '', location.pathname + '#' + section.id);
+const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-genre-filter]')];
+const volumes = [...document.querySelectorAll<HTMLElement>('[data-volume]')];
+const index = document.querySelector<HTMLDetailsElement>('.catalog-index')!;
+const countLabel = document.querySelector<HTMLElement>('[data-catalog-count]')!;
+const empty = document.querySelector<HTMLElement>('[data-catalog-empty]')!;
+const narrow = matchMedia('(max-width: 760px)');
+
+const entries = volumes.map((section) => ({
+  section,
+  rows: [...section.querySelectorAll<HTMLElement>('li[data-genre]')],
+  link: index.querySelector<HTMLAnchorElement>(`a[href="#${CSS.escape(section.id)}"]`)!,
+}));
+let visible = entries;
+let frame = 0;
+
+function syncIndex() {
+  frame = 0;
+  const top = (document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0) + 44;
+  const current = visible.findLast(({ section }) => section.getBoundingClientRect().top <= top)
+    ?? visible[0];
+  for (const item of visible) {
+    if (item === current) item.link.setAttribute('aria-current', 'location');
+    else item.link.removeAttribute('aria-current');
   }
 }
 
-// Keep the volume index honest: highlight the section the reader is actually in.
-const volumes = [...document.querySelectorAll<HTMLElement>('[data-volume]')];
-const volumeLinks = [
-  ...document.querySelectorAll<HTMLAnchorElement>('.catalog-volumes a'),
-];
-let spyFrame = 0;
-function syncVolumeIndex() {
-  const offset = 150;
-  let current: HTMLElement | null = null;
-  let currentTop = -Infinity;
-  let currentLeft = Infinity;
-  for (const section of volumes) {
-    if (section.hidden || getComputedStyle(section).display === 'none') continue;
-    const rect = section.getBoundingClientRect();
-    if (rect.top > offset) continue;
-    // 两列布局里同一行两卷顶部相同，取左侧那卷作为“当前”。
-    if (rect.top > currentTop + 4 || (Math.abs(rect.top - currentTop) <= 4 && rect.left < currentLeft)) {
-      current = section;
-      currentTop = rect.top;
-      currentLeft = rect.left;
-    }
-  }
-  const visible = volumes.filter(
-    (section) => !section.hidden && getComputedStyle(section).display !== 'none',
-  );
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8)
-    current = visible[visible.length - 1] ?? current;
-  if (!current) current = visible[0] ?? null;
-  if (!current) return;
-  let activeLink: HTMLAnchorElement | null = null;
-  for (const link of volumeLinks) {
-    const active = link.getAttribute('href') === '#' + current.id;
-    if (active) {
-      link.setAttribute('aria-current', 'location');
-      activeLink = link;
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  }
-  const nav = document.querySelector<HTMLElement>('.catalog-volumes');
-  if (activeLink && nav && nav.scrollWidth > nav.clientWidth + 4) {
-    nav.scrollTo({
-      left: activeLink.offsetLeft - nav.clientWidth / 2 + activeLink.offsetWidth / 2,
-      behavior: 'smooth',
-    });
-  }
-}
 function scheduleSync() {
-  cancelAnimationFrame(spyFrame);
-  spyFrame = requestAnimationFrame(syncVolumeIndex);
+  if (!frame) frame = requestAnimationFrame(syncIndex);
 }
+
+function render(genre: string) {
+  let total = 0;
+  visible = entries.filter(({ section, rows, link }) => {
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = genre !== '' && row.dataset.genre !== genre;
+      if (!row.hidden) count++;
+    }
+    total += count;
+    section.hidden = link.hidden = count === 0;
+    link.querySelector('[data-volume-count]')!.textContent = String(count);
+    link.removeAttribute('aria-current');
+    return count > 0;
+  });
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.genreFilter === genre));
+  }
+  countLabel.textContent = `${total} 篇作品`;
+  empty.hidden = total > 0;
+  index.hidden = total === 0;
+  scheduleSync();
+}
+
+function renderLocation() {
+  const url = new URL(location.href);
+  const legacy = entries.find(({ section }) => section.dataset.volume === url.searchParams.get('volume'));
+  if (legacy) {
+    url.searchParams.delete('volume');
+    url.searchParams.delete('genre');
+    url.hash = legacy.section.id;
+    history.replaceState(history.state, '', url);
+  }
+  const genre = url.searchParams.get('genre') ?? '';
+  render(buttons.some((button) => button.dataset.genreFilter === genre) ? genre : '');
+  if (legacy) requestAnimationFrame(() => legacy.section.scrollIntoView());
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    const genre = button.dataset.genreFilter ?? '';
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (genre) url.searchParams.set('genre', genre);
+    else url.searchParams.delete('genre');
+    render(genre);
+    if (!visible.some(({ section }) => '#' + section.id === url.hash)) url.hash = '';
+    history.pushState(history.state, '', url);
+  });
+}
+
+for (const { link, section } of entries) {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (narrow.matches) index.open = false;
+    section.querySelector('h2')?.focus({ preventScroll: true });
+  });
+}
+
+function setIndexLayout() { index.open = !narrow.matches; }
+setIndexLayout();
+narrow.addEventListener('change', setIndexLayout);
 window.addEventListener('scroll', scheduleSync, { passive: true });
 window.addEventListener('resize', scheduleSync);
-syncVolumeIndex();
+window.addEventListener('popstate', renderLocation);
+renderLocation();

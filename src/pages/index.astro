@@ -1,157 +1,54 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HomeWriting from '../components/HomeWriting.astro';
-import HeroStack from '../components/HeroStack.astro';
-import Sketch from '../components/Sketch.astro';
-import Icon from '../components/Icon.astro';
-import { book, articleUrl } from '../lib/book';
-const prefaces = book.articles.filter((a) => a.category === '卷首');
-const volumeInks = [
-  '#9a4433',
-  '#7c6a4a',
-  '#5f7359',
-  '#6d5a72',
-  '#4f6875',
-  '#8a5a3c',
-  '#59634f',
-  '#7d5a52',
-  '#6a6255',
+import HomeCover from '../components/home/HomeCover.astro';
+import HomePreface from '../components/home/HomePreface.astro';
+import HomeSelected from '../components/home/HomeSelected.astro';
+import HomeVolumes from '../components/home/HomeVolumes.astro';
+import HomeNotes from '../components/home/HomeNotes.astro';
+
+const acts = [
+  { id: 'cover', label: '封面' },
+  { id: 'preface', label: '卷首' },
+  { id: 'selections', label: '选读' },
+  { id: 'volumes', label: '九卷' },
+  { id: 'notes', label: '之外' },
 ];
 ---
 
-<Layout>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow hero-kicker">2026 · 一班文集</p>
-      <h1>
-        读一读<br />我们写的东西
-      </h1>
-      <p class="hero-lede">一班同学写的散文、诗和故事。</p>
-      <div class="hero-actions">
-        <a class="button primary" href="/catalog/">
-          浏览目录 <Icon name="arrow" size={17} />
+<Layout description="一班同学的文集：散文、诗歌与小说，共九卷五十四篇。">
+  <div class="home">
+    <HomeCover />
+    <HomePreface />
+    <HomeSelected />
+
+    <section class="bookmarks" data-home-bookmarks hidden>
+      <div class="shell bookmarks__row">
+        <span class="label">收藏 <span data-home-bookmark-count></span></span>
+        <div class="bookmarks__list" data-home-bookmark-list></div>
+        <a class="action action--sm" href="/me/bookmarks/">
+          全部收藏
+          <span class="action__arrow" aria-hidden="true">→</span>
         </a>
-        <a class="button" href="/write/">写一篇文章</a>
       </div>
-    </div>
-    <HeroStack />
-  </section>
+    </section>
 
-  <section class="reading-return glass" data-continue-reading hidden aria-label="继续上次阅读"></section>
+    <HomeVolumes />
+    <HomeNotes />
+  </div>
 
-  <section class="preface-strip" aria-label="卷首三篇">
-    <div class="preface-label">
-      <Sketch name="quill" class="section-sketch" />
-      <h2>卷首</h2>
-    </div>
-    {prefaces.map((a, i) => (
-      <a href={articleUrl(a)} class="preface-link">
-        <span class="number">0{i + 1}</span>
-        <span class="preface-text">
-          <strong>{a.title}</strong>
-          <small>{a.author}</small>
-        </span>
+  <nav class="acts" aria-label="首页章节" data-acts>
+    {acts.map(({ id, label }) => (
+      <a href={`#${id}`} data-act={id} aria-current={id === 'cover' ? 'true' : undefined}>
+        <span class="acts__dot" aria-hidden="true"></span>
+        <span class="acts__label">{label}</span>
       </a>
     ))}
-  </section>
+  </nav>
 
-  <section class="home-reading">
-    <div class="section-heading">
-      <div class="section-heading-main">
-        <Sketch name="book" class="section-sketch" />
-        <h2>近期文章</h2>
-      </div>
-      <a href="/catalog/">全部 →</a>
-    </div>
-    <div class="hot-works glass" data-hot-works>
-      {['a03', 'a10', 'tianhuaban'].map((id, i) => {
-        const a = book.articles.find((x) => x.id === id)!;
-        const ink = volumeInks[book.categories.findIndex((c) => c.name === a.category)];
-        return (
-          <a
-            class="hot-work"
-            href={articleUrl(a)}
-            style={`--vol: ${ink ?? 'var(--accent)'}`}
-          >
-            <span class="work-index">0{i + 1}</span>
-            <span class="eyebrow">{a.category}</span>
-            <h3>{a.title}</h3>
-            <p class="work-author">{a.author}</p>
-            <span class="work-excerpt">
-              {(a.body[0] ?? a.chapters?.[0]?.body[0] ?? '').slice(0, 60)}…
-            </span>
-            <span class="text-link">开始阅读 →</span>
-          </a>
-        );
-      })}
-    </div>
-  </section>
-
-  <HomeWriting />
-
-  <section class="volume-section">
-    <div class="section-heading">
-      <div class="section-heading-main">
-        <Sketch name="shelf" class="section-sketch section-sketch--wide" />
-        <h2>九卷</h2>
-      </div>
-      <span class="section-links">
-        <a href="/submissions/">卷外 →</a>
-        <a href="/catalog/">按卷浏览 →</a>
-      </span>
-    </div>
-    <div class="volume-grid">
-      {book.categories.map((c, i) => (
-        <a
-          class="volume-card"
-          href={'/catalog/#' + c.id}
-          style={`--vol: ${volumeInks[i % volumeInks.length]}`}
-        >
-          <span class="number">0{i + 1}</span>
-          <span class="volume-text">
-            <strong>{c.name}</strong>
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section data-home-bookmarks hidden>
-    <div class="section-heading">
-      <h2>收藏</h2>
-      <a href="/me/bookmarks/">
-        我的收藏 <span data-home-bookmark-count></span> →
-      </a>
-    </div>
-    <div data-home-bookmark-list class="bookmark-strip"></div>
-  </section>
-
-  <section class="community-invitation glass" data-specular>
-    <Sketch name="cup" class="community-sketch sketch--light" />
-    <div class="community-copy">
-      <h2>讨论区</h2>
-    </div>
-    <a class="button" href="/community/">
-      进入社区 <Icon name="arrow" size={17} />
-    </a>
-  </section>
-
-  <section class="recent-section">
-    <div class="section-heading">
-      <div class="section-heading-main">
-        <Sketch name="letter" class="section-sketch" />
-        <h2>最近的讨论</h2>
-      </div>
-      <a href="/community/?tab=latest">全部讨论 →</a>
-    </div>
-    <div data-recent-discussions class="recent-grid" aria-busy="true">
-      <div class="skeleton"></div>
-      <div class="skeleton"></div>
-      <div class="skeleton"></div>
-    </div>
-  </section>
   <script>
     import '../scripts/home';
+    import '../scripts/home-writing';
     import '../scripts/community';
+    import '../scripts/home-motion';
   </script>
 </Layout>

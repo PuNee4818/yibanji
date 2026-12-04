@@ -14,25 +14,51 @@ if (!post) Astro.response.status = 404;
 
 <Layout title={post?.title || '书友帖子'}>
   {post ? (
-    <section class="narrow-page" data-post-id={post.id}>
-      <p>
-        <a href="/community/">← 回到社区</a>
-      </p>
-      <h1 data-post-title>{post.title || '书友帖子'}</h1>
-      <div data-post-body>
+    <div class="narrow-page post-page" data-post-id={post.id}>
+      <nav class="reader-breadcrumb" aria-label="当前位置">
+        <a href="/community/">社区</a>
+        <span aria-hidden="true">/</span>
+        <span>帖子</span>
+      </nav>
+
+      <header class="post-page__head">
+        <p class="label">书友帖子</p>
+        <h1 data-post-title>{post.title || '书友帖子'}</h1>
+      </header>
+
+      <div class="post-page__body" data-post-body>
         <p>{post.content}</p>
       </div>
+
       {post.article_id && (
-        <p>
-          <a href={`/articles/${post.article_id}/`}>阅读引用的文章 →</a>
-        </p>
+        <a class="post-page__reference" href={`/articles/${post.article_id}/`}>
+          <span class="label">引用的作品</span>
+          <span>阅读全文</span>
+          <span aria-hidden="true">→</span>
+        </a>
       )}
+
       <Discussion kind="post_comment" target={post.id} />
-    </section>
+
+      <div class="page-foot">
+        <a class="action action--sm" href="/community/">
+          <span aria-hidden="true">←</span> 回到社区
+        </a>
+        <a class="action action--sm" href="/community/new/">
+          写一篇帖子
+          <span class="action__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
   ) : (
-    <section class="empty-state">
+    <section class="missing-page">
+      <p class="label">社区</p>
       <h1>这篇帖子暂时无法查看</h1>
-      <a href="/community/">回到社区</a>
+      <p>它可能已被作者删除，或转入仅自己可见。</p>
+      <a class="btn btn--line" href="/community/">
+        回到社区
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
     </section>
   )}
   <script>

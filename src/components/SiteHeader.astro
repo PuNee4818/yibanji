@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import AccountMenu from './AccountMenu.astro';
+
+const path = Astro.url.pathname;
+const destinations = [
+  { href: '/catalog/', label: '目录', active: /^\/(catalog|articles|authors)(\/|$)/.test(path) },
+  { href: '/submissions/', label: '投稿', active: /^\/(submissions|write)(\/|$)/.test(path) },
+  { href: '/community/', label: '社区', active: /^\/community(\/|$)/.test(path) },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="header__inner">
+    <a class="brand" href="/" aria-label="一班集首页">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span class="brand__word">一班集</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      {destinations.map(({ href, label, active }) => (
+        <a href={href} aria-current={active ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+
+    <div class="header__actions">
+      <a
+        data-search-open
+        class="search-trigger"
+        href="/search/"
+        aria-label="搜索"
+        aria-haspopup="dialog"
+        aria-controls="search-dialog"
+      >
+        <Icon name="search" size={15} />
+        <span>搜索</span>
+        <kbd data-search-kbd>⌘K</kbd>
+      </a>
+      <button id="theme-toggle" class="icon-btn" aria-label="切换到夜间模式">
+        <span class="theme-light"><Icon name="moon" size={17} /></span>
+        <span class="theme-dark"><Icon name="sun" size={17} /></span>
+      </button>
+      <a class="icon-btn notification-link" href="/notifications/" aria-label="消息" data-auth-only hidden>
+        <Icon name="bell" size={17} />
+        <span data-notification-count></span>
+      </a>
+      <AccountMenu />
+      <button
+        class="icon-btn nav-toggle"
+        data-nav-open
+        aria-label="打开菜单"
+        aria-haspopup="dialog"
+        aria-controls="nav-sheet"
+      >
+        <Icon name="menu" size={19} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="nav-sheet" class="nav-sheet" aria-label="站点菜单">
+  <div class="nav-sheet__inner">
+    <div class="nav-sheet__top">
+      <a class="brand" href="/" aria-label="一班集首页">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__word">一班集</span>
+      </a>
+      <button class="icon-btn" data-nav-close aria-label="关闭菜单">
+        <Icon name="close" size={20} />
+      </button>
+    </div>
+    <nav class="nav-sheet__links" aria-label="移动端主导航">
+      {destinations.map(({ href, label, active }, i) => (
+        <a href={href} aria-current={active ? 'page' : undefined}>
+          {label}
+          <small>{['CATALOG', 'SUBMISSIONS', 'COMMUNITY'][i]}</small>
+        </a>
+      ))}
+      <a href="/search/">搜索<small>SEARCH</small></a>
+    </nav>
+    <div class="nav-sheet__foot">
+      <a class="link" href="/me/">我的书房</a>
+      <a class="link" href="/community/guidelines/">社区规范</a>
+      <a class="link" href="/auth/">登录 / 注册</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/ui/chrome';
+</script>

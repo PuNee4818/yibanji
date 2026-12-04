@@ -8,6 +8,7 @@ import {
   type WritingDraft,
 } from '../lib/submissions';
 import { readLocalWriting, storeLocalWriting, removeLocalWriting } from '../lib/writing-storage';
+import { setupWritingView } from './writing-view';
 import { renderWriting } from './submission-ui';
 const form = document.querySelector<HTMLFormElement>('#writing-form')!;
 const field = <T extends HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
@@ -347,20 +348,7 @@ body.addEventListener('compositionend', () => {
   changed();
 });
 document.querySelector('[data-writing-save]')!.addEventListener('click', () => void save());
-document.querySelector('[data-writing-focus]')!.addEventListener('click', (event) => {
-  const enabled = document.body.classList.toggle('writing-focus');
-  (event.currentTarget as HTMLButtonElement).setAttribute('aria-pressed', String(enabled));
-  (event.currentTarget as HTMLButtonElement).textContent = enabled ? '退出专注' : '专注';
-  refresh();
-});
-previewButton.addEventListener('click', () => {
-  panel.hidden = !panel.hidden;
-  form.hidden = !panel.hidden;
-  previewButton.setAttribute('aria-expanded', String(!panel.hidden));
-  previewButton.textContent = panel.hidden ? '预览' : '返回写作';
-  if (!panel.hidden) preview();
-  else refresh();
-});
+setupWritingView({ form, editor: body, panel, previewButton, render: preview, refresh });
 form.querySelectorAll<HTMLButtonElement>('[data-writing-tag]').forEach((button) =>
   button.addEventListener('click', () => {
     const selected = values().tags,

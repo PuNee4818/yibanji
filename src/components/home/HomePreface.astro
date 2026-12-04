@@ -1,0 +1,40 @@
+---
+import { articleUrl, book } from '../../lib/book';
+
+const prefaces = book.articles.filter((article) => article.category === '卷首');
+const lead = prefaces.find((article) => article.id === 'a01') ?? prefaces[0]!;
+const [quote, ...rest] = (lead.body[0] ?? '').split('。');
+---
+
+<section class="preface" id="preface" data-scene="preface">
+  <div class="shell preface__grid">
+    <div class="preface__rail">
+      <span class="label">01 / 卷首</span>
+      <ol class="preface__list">
+        {prefaces.map((article, i) => (
+          <li>
+            <a href={articleUrl(article)}>
+              <span class="folio">{String(i + 1).padStart(2, '0')}</span>
+              <span class="preface__name">{article.title}</span>
+              <small>{article.author}</small>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="preface__main">
+      <p class="label" data-reveal>序言 · {lead.author}</p>
+      <blockquote class="preface__quote" data-reveal>
+        {quote}。
+      </blockquote>
+      <p class="preface__body" data-reveal style="--reveal-delay:120ms">
+        {rest.join('。')}
+      </p>
+      <a class="action" href={articleUrl(lead)} data-reveal style="--reveal-delay:200ms">
+        读序言
+        <span class="action__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

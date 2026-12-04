@@ -47,7 +47,7 @@ async function load(append = false) {
       );
   } catch {
     state.textContent = '投稿作品记录暂时无法读取，请重试。';
-    const retry = el('button', '重试');
+    const retry = el('button', '重试', 'btn btn--line btn--sm');
     retry.addEventListener('click', () => void load(append));
     state.append(retry);
   } finally {

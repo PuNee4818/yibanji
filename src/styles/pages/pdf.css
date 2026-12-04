@@ -1,0 +1,128 @@
+/* PDF 预览：浮层里的一块暗台子，纸页浮在上面。 */
+
+.pdf {
+  height: min(90dvh, 940px);
+  max-height: 90dvh;
+}
+
+.pdf__ident {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pdf__ident .panel__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pdf__field {
+  display: grid;
+  gap: 7px;
+}
+
+.pdf__field .select {
+  min-height: 38px;
+  padding-block: 8px;
+  font-size: var(--fs-xs);
+}
+
+.pdf__field .select-wrap {
+  min-width: 168px;
+}
+
+.pdf__paging {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 缩放始终贴右，翻页紧跟在范围之后；范围被隐藏时左边也不会空出一大块。 */
+.pdf__field:last-of-type {
+  margin-left: auto;
+}
+
+.pdf__count {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  padding-inline: 2px;
+  min-width: 62px;
+  text-align: center;
+}
+
+.pdf__stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  min-height: 0;
+  padding: 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-deep);
+}
+
+.pdf__stage canvas {
+  display: block;
+  background: #fff;
+  box-shadow: var(--shadow-2);
+}
+
+.pdf__stage[aria-busy='true'] canvas {
+  opacity: 0.45;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.pdf__foot {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pdf__status {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  margin: 0;
+}
+
+.pdf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 720px) {
+  .pdf {
+    height: 94dvh;
+    max-height: 94dvh;
+  }
+
+  .pdf__bar {
+    padding: 12px 16px;
+  }
+
+  .pdf__stage {
+    padding: 12px;
+  }
+
+  .pdf__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pdf__actions {
+    justify-content: flex-end;
+  }
+}

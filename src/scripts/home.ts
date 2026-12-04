@@ -1,5 +1,5 @@
 import { readStorage, parseBookmarks } from '../lib/storage';
-import { getCurrentUser, rpc, supabase } from '../lib/supabase';
+import { getCurrentUser, supabase } from '../lib/supabase';
 import { readingUrl } from '../lib/reading';
 interface Entry {
   id: string;
@@ -42,13 +42,13 @@ if (response?.ok) {
     const chapter = Math.max(1, Math.min(a.chapters || 1, Number(value?.chapter) || 1));
     resume.replaceChildren();
     const caption = document.createElement('span');
-    caption.className = 'eyebrow';
+    caption.className = 'label';
     caption.textContent = '上次读到';
     const title = document.createElement('strong');
     title.textContent = a.title + (a.chapters ? ' · 第 ' + chapter + ' 章' : '');
     const link = document.createElement('a');
     link.href = readingUrl(a.id) + (a.chapters ? chapter + '/' : '') + '?resume=1';
-    link.textContent = '接着读 →';
+    link.textContent = '继续阅读';
     resume.append(caption, title, link);
     resume.hidden = false;
   }
@@ -130,39 +130,4 @@ if (response?.ok) {
         await showResume({ id: row.article_id, chapter: row.chapter });
     })
     .catch(() => {});
-  void rpc<{ hot: { id: string }[] }>('community_highlights')
-    .then((data) => {
-      const works = data.hot
-        .map((row) => ({ entry: find(row.id) }))
-        .filter((x) => x.entry)
-        .slice(0, 3);
-      if (!works.length) {
-        return;
-      }
-      const list = document.querySelector('[data-hot-works]')!;
-      list.replaceChildren();
-      works.forEach(({ entry: a }, i) => {
-        if (!a) return;
-        const link = document.createElement('a');
-        link.className = 'hot-work';
-        link.href = readingUrl(a.id);
-        for (const [tag, cls, text] of [
-          ['span', 'work-index', '0' + (i + 1)],
-          ['span', 'eyebrow', a.category],
-          ['h3', '', a.title],
-          ['p', '', a.author],
-          ['span', 'work-excerpt', a.excerpt.slice(0, 60) + '…'],
-          ['span', 'text-link', '开始阅读 →'],
-        ] as [string, string, string][]) {
-          const el = document.createElement(tag);
-          el.className = cls;
-          el.textContent = text;
-          link.append(el);
-        }
-        list.append(link);
-      });
-    })
-    .catch(() => {
-      /* 取不到热文，就留着服务端那三篇 */
-    });
 }

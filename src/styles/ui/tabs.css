@@ -1,0 +1,142 @@
+/* 分段与标签：一条线，或一个胶囊。不要边框方块堆叠。 */
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.seg :is(button, a) {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.seg :is(button, a):hover {
+  color: var(--ink);
+}
+
+.seg :is(button, a)[aria-pressed='true'],
+.seg :is(button, a)[aria-selected='true'],
+.seg :is(button, a)[aria-current='page'] {
+  color: var(--ink);
+}
+
+/* 下划线式：章节切换、页面主标签 */
+.seg--line {
+  gap: clamp(18px, 3vw, 34px);
+}
+
+.seg--line :is(button, a) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0;
+  font-weight: 500;
+}
+
+.seg--line :is(button, a)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.seg--line :is(button, a)[aria-pressed='true']::after,
+.seg--line :is(button, a)[aria-selected='true']::after,
+.seg--line :is(button, a)[aria-current='page']::after {
+  transform: none;
+}
+
+/* 胶囊式：筛选项 */
+.seg--pill {
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: var(--r-pill);
+}
+
+.seg--pill :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.seg--pill :is(button, a)[aria-pressed='true'],
+.seg--pill :is(button, a)[aria-selected='true'],
+.seg--pill :is(button, a)[aria-current='page'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(20 20 15 / 0.08);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+button.chip:hover {
+  color: var(--ink);
+  border-color: var(--rule-2);
+}
+
+button.chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--fs-label);
+  font-weight: 560;
+  letter-spacing: 0.06em;
+}
+

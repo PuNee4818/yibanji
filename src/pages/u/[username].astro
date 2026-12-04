@@ -37,18 +37,16 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
     >
       <div class="profile-preview-notice" data-profile-preview-notice hidden role="status">
         <span>正在预览他人看到的主页。预览中的关注与互动不可用。</span>
-        <button data-profile-preview-exit>返回我的视角</button>
+        <button type="button" data-profile-preview-exit>返回我的视角</button>
       </div>
+
       <header class="profile-hero">
         <div class="profile-avatar" aria-hidden="true">
           {Array.from(profile.display_name)[0] || '读'}
         </div>
         <div class="profile-identity">
-          <p class="eyebrow">
-            书友 /{' '}
-            <span data-profile-handle title={profile.username}>
-              @{profile.username}
-            </span>
+          <p class="profile-handle">
+            书友 / <span data-profile-handle title={profile.username}>@{profile.username}</span>
           </p>
           <div class="profile-name">
             <h1 data-profile-display-name>{profile.display_name}</h1>
@@ -66,128 +64,123 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
             </span>
             {profile.author_verified && <AuthorBadge />}
           </div>
-          <p class="profile-bio" data-profile-bio-text>
-            {profile.bio || '还没有填写简介。'}
-          </p>
+          <p class="profile-bio" data-profile-bio-text>{profile.bio || '还没有填写简介。'}</p>
           <p class="profile-joined">
             加入于{' '}
-            {new Date(profile.created_at).toLocaleDateString('zh-CN', {
-              timeZone: 'Asia/Shanghai',
-            })}
+            {new Date(profile.created_at).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' })}
           </p>
         </div>
         <div class="profile-owner-actions" data-profile-owner hidden>
-          <button class="button primary" data-profile-edit>
-            <Icon name="note" size={16} />
+          <button class="btn btn--line btn--sm" data-profile-edit>
+            <Icon name="note" size={15} />
             编辑资料
           </button>
-          <button class="quiet-button" data-profile-preview aria-pressed="false">
-            预览他人视角
-          </button>
+          <button class="btn btn--quiet" data-profile-preview aria-pressed="false">预览他人视角</button>
         </div>
         <div class="profile-public-actions" data-profile-public-actions hidden>
           <button
-            class="button primary"
+            class="btn btn--primary btn--sm"
             data-follow-user={profile.id}
             aria-pressed="false"
             disabled
           >
             关注
           </button>
-          <button class="quiet-button" data-report-profile={profile.id}>
-            举报用户
-          </button>
+          <button class="btn btn--quiet" data-report-profile={profile.id}>举报用户</button>
         </div>
       </header>
+
       <nav class="profile-social" aria-label="社交关系">
-        <button data-profile-relations="following">
+        <button type="button" data-profile-relations="following">
           <strong data-following-count>{profile.following_count}</strong>
           <span>关注</span>
           <Icon name="arrow" size={14} />
         </button>
-        <button data-profile-relations="followers">
+        <button type="button" data-profile-relations="followers">
           <strong data-follower-count>{profile.follower_count}</strong>
           <span>粉丝</span>
           <Icon name="arrow" size={14} />
         </button>
       </nav>
+
       <section class="profile-private" data-profile-private hidden aria-label="我的成长">
         <details class="profile-growth-panel">
           <summary>
             <span>我的墨迹与成长</span>
             <small>查看等级与成长记录 · 仅自己可见</small>
           </summary>
-          <div id="profile-growth" aria-live="polite">
-            正在加载墨迹记录…
-          </div>
+          <div id="profile-growth" aria-live="polite">正在加载墨迹记录…</div>
           <LevelGallery />
-          <a href="/me/rewards/">查看奖励与任务 →</a>
+          <a class="action action--sm" href="/me/rewards/">
+            查看奖励与任务
+            <span class="action__arrow" aria-hidden="true">→</span>
+          </a>
         </details>
       </section>
+
       {catalogWorks.length > 0 && (
         <section class="profile-catalog-works">
-          <div class="section-heading">
-            <h2>收录于一班集</h2>
-            <span class="muted small">{catalogWorks.length} 篇作品</span>
+          <div class="section-bar">
+            <span class="label">文集</span>
+            <h2 class="section-bar__title">收录于一班集</h2>
+            <span class="label">{catalogWorks.length} 篇</span>
           </div>
           <ArticleList articles={catalogWorks} />
         </section>
       )}
+
       <section class="profile-publication" id="profile-activity">
-        <div class="section-heading">
-          <h2>留在这里的文字</h2>
-          <a href="/me/writing/" data-profile-write hidden>
-            我的创作 →
+        <div class="section-bar">
+          <span class="label">活动</span>
+          <h2 class="section-bar__title">留在这里的文字</h2>
+          <a class="action action--sm" href="/me/writing/" data-profile-write hidden>
+            我的创作
+            <span class="action__arrow" aria-hidden="true">→</span>
           </a>
         </div>
-        <nav class="tabs" aria-label="个人活动类型">
-          <a href="?stream=works" data-profile-stream="works">
-            作品
-          </a>
-          <a href="?stream=posts" data-profile-stream="posts" aria-current="page">
-            帖子
-          </a>
-          <a href="?stream=comments" data-profile-stream="comments">
-            评论
-          </a>
+        <nav class="seg seg--line account-tabs" aria-label="个人活动类型">
+          <a href="?stream=works" data-profile-stream="works">作品</a>
+          <a href="?stream=posts" data-profile-stream="posts" aria-current="page">帖子</a>
+          <a href="?stream=comments" data-profile-stream="comments">评论</a>
         </nav>
         <div data-profile-activity>正在加载公开活动…</div>
-        <button data-profile-more hidden>
-          查看更多活动
-        </button>
+        <button class="btn btn--line btn--sm account-more" data-profile-more hidden>查看更多活动</button>
       </section>
+
       <ProfileEditor />
+
       <dialog
         id="profile-relations-dialog"
-        class="profile-relations-dialog"
+        class="panel profile-relations-dialog"
         aria-labelledby="profile-relations-title"
       >
-        <header class="profile-dialog-head">
-          <h2 id="profile-relations-title">关注与粉丝</h2>
+        <div class="panel__head">
+          <h2 class="panel__title" id="profile-relations-title">关注与粉丝</h2>
           <form method="dialog">
-            <button class="icon-button" aria-label="关闭关注与粉丝">
-              <Icon name="close" />
+            <button class="panel__close" aria-label="关闭关注与粉丝">
+              <Icon name="close" size={16} />
             </button>
           </form>
-        </header>
-        <div class="profile-relations-tabs" aria-label="关系类型">
-          <button data-relations-tab="following" aria-pressed="true">
-            关注
-          </button>
-          <button data-relations-tab="followers" aria-pressed="false">
-            粉丝
-          </button>
         </div>
-        <div data-relations-list aria-live="polite"></div>
-        <button data-relations-more hidden>
-          查看更多书友
-        </button>
+        <div class="profile-relations-tabs" aria-label="关系类型">
+          <button type="button" data-relations-tab="following" aria-pressed="true">关注</button>
+          <button type="button" data-relations-tab="followers" aria-pressed="false">粉丝</button>
+        </div>
+        <div class="panel__body" data-relations-list aria-live="polite"></div>
+        <div class="panel__foot">
+          <button class="btn btn--line btn--sm" data-relations-more hidden>查看更多书友</button>
+        </div>
       </dialog>
     </section>
   ) : (
-    <section class="empty-state">
+    <section class="missing-page">
+      <p class="label">书友</p>
       <h1>{error ? '暂时无法打开主页' : '没有找到这位书友'}</h1>
-      <a href="/community/">回到社区</a>
+      <p>{error ? '请稍后重试。' : '用户名可能写错了，或者主页已经搬走。'}</p>
+      <a class="btn btn--line" href="/community/">
+        回到社区
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
     </section>
   )}
   <script>

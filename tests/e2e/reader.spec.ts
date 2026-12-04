@@ -4,7 +4,7 @@ test('original reader opens home, article and novel without script errors', asyn
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('#main')).toContainText('一班集');
+  await expect(page.getByRole('heading', { name: '一班集', exact: true })).toBeVisible();
   await page.goto('/#/read/a01');
   await expect(page.locator('#main')).toContainText('文墨愈简，情意越厚。');
   await page.goto('/#/read/tianhuaban/1');

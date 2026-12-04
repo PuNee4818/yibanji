@@ -1,6 +1,7 @@
 import { legacyDestination } from '../lib/navigation';
 import './preferences';
 import './navigation';
+import './disclosures';
 
 let announcementTimer: ReturnType<typeof setTimeout>;
 export function announce(message: string) {
@@ -38,18 +39,3 @@ document.querySelector('[data-share]')?.addEventListener('click', async () => {
     announce('请复制地址栏链接进行分享。');
   }
 });
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('reveal-in');
-        observer.unobserve(e.target);
-      }
-    }
-  },
-  { threshold: 0.12 },
-);
-document
-  .querySelectorAll('.volume-section,.community-invitation,.home-reading,.preface-strip')
-  .forEach((e) => observer.observe(e));

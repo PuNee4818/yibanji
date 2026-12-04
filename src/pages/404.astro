@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
 import { book, articleUrl } from '../lib/book';
 const picks = ['a01', 'tianhuaban', 'a03']
   .map((id) => book.articles.find((a) => a.id === id))
@@ -8,10 +9,12 @@ const picks = ['a01', 'tianhuaban', 'a03']
 <Layout title="找不到这一页">
   <section class="not-found">
     <p class="not-found-code" aria-hidden="true">404</p>
+    <p class="label">迷路</p>
     <h1>这一页不在书里</h1>
     <p class="not-found-lede">链接可能过期了。搜一下篇名，或者从目录重新找。</p>
     <form class="not-found-search" action="/search/" method="get" role="search">
       <label class="sr-only" for="notfound-q">搜索内容</label>
+      <Icon name="search" size={16} />
       <input
         id="notfound-q"
         name="q"
@@ -19,10 +22,10 @@ const picks = ['a01', 'tianhuaban', 'a03']
         maxlength="100"
         placeholder="篇名、作者，或记得的一句话"
       />
-      <button class="primary">搜索</button>
+      <button class="link-btn" type="submit">搜索</button>
     </form>
     <div class="not-found-picks">
-      <p class="eyebrow">不妨先读</p>
+      <p class="label">不妨先读</p>
       <div class="not-found-list">
         {picks.map((a) => (
           <a href={articleUrl(a)}>

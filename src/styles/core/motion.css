@@ -1,0 +1,120 @@
+/* 动效：只做两件事——把东西放到该在的位置，和让手感觉到回应。 */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal='wipe'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 画面像被印出来一样，从下往上显影 */
+html.js [data-reveal='wipe'] > * {
+  clip-path: inset(0 0 102% 0);
+  transition: clip-path var(--dur-5) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal='wipe'].is-in > * {
+  clip-path: inset(0 0 -2% 0);
+}
+
+html.js [data-reveal='fade'] {
+  transform: none;
+}
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 细线从左向右画开 */
+html.js [data-draw] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-5) var(--ease-out);
+}
+
+html.js [data-draw].is-in {
+  transform: none;
+}
+
+/* 数字与页码的滚动视差由 JS 写入 --parallax */
+[data-parallax] {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: yb-leave 200ms var(--ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: yb-enter 320ms var(--ease-out) both;
+  }
+}
+
+@keyframes yb-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes yb-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes yb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes yb-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes yb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes yb-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 按下时的统一手感 */
+.tap {
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.tap:active {
+  transform: scale(0.985);
+}

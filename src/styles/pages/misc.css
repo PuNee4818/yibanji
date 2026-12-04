@@ -1,0 +1,304 @@
+/* 迷路页与空白页：一页只有一句话和一条路。 */
+
+.missing-page {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  width: min(100% - var(--gutter) * 2, 720px);
+  margin-inline: auto;
+  padding-block: clamp(80px, 14vw, 180px);
+}
+
+.missing-page h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.missing-page p {
+  max-width: 46ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.missing-page .btn {
+  margin-top: 10px;
+}
+
+/* —— 404 —— */
+.not-found {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  width: min(100% - var(--gutter) * 2, 880px);
+  margin-inline: auto;
+  padding-block: clamp(56px, 9vw, 120px) clamp(60px, 9vw, 110px);
+}
+
+.not-found-code {
+  justify-self: end;
+  margin-bottom: -6px;
+  font-family: var(--serif);
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--rule-2);
+  pointer-events: none;
+  user-select: none;
+}
+
+.not-found h1 {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.not-found-lede {
+  max-width: 40ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.not-found-search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 480px);
+  margin-top: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-2);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.not-found-search:focus-within {
+  border-color: var(--ink);
+}
+
+.not-found-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.not-found-search input::placeholder {
+  color: var(--ink-3);
+}
+
+.not-found-picks {
+  width: 100%;
+  margin-top: clamp(28px, 5vw, 56px);
+}
+
+.not-found-list {
+  display: grid;
+  margin-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.not-found-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.not-found-list a:hover {
+  color: var(--accent-ink);
+}
+
+.not-found-list small {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.not-found-catalog {
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 620px) {
+  .not-found-code {
+    font-size: 30vw;
+  }
+}
+
+/* —— 社区规范 —— */
+.guidelines {
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+.guidelines h2 {
+  margin-top: clamp(30px, 4vw, 44px);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.guidelines p,
+.guidelines li {
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
+.guidelines p {
+  max-width: 62ch;
+  margin-top: 10px;
+}
+
+.guidelines ul {
+  margin-top: 12px;
+  padding-left: 22px;
+  list-style: square;
+}
+
+.guidelines li {
+  margin-top: 6px;
+}
+
+.guidelines li::marker {
+  color: var(--ink-3);
+}
+
+/* —— 帖子详情 —— */
+.post-page {
+  padding-block: clamp(32px, 5vw, 56px) clamp(40px, 6vw, 80px);
+}
+
+.post-page__head {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-page__head h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.post-page__body {
+  padding-top: 6px;
+}
+
+.post-page__body .post-title {
+  display: none;
+}
+
+.post-page__body .discussion-content {
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+.post-page__reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 11px 16px;
+  border: 1px solid var(--rule);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+.post-page__reference:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* —— 发帖 —— */
+.post-editor {
+  padding-block: clamp(28px, 4vw, 48px) clamp(48px, 7vw, 96px);
+}
+
+.post-editor__guest {
+  justify-items: start;
+  padding-block: 48px 24px;
+}
+
+.post-editor__guest h2 {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.post-editor__form {
+  display: grid;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.post-editor__title {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+
+.post-editor__body {
+  min-height: 320px;
+  font-family: var(--serif);
+  line-height: 1.9;
+}
+
+.post-editor-meta {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.reference-field {
+  display: grid;
+  gap: 10px;
+}
+
+.composer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: var(--fs-label);
+  color: var(--ink-3);
+}
+
+.post-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.post-draft-preview {
+  margin-top: 26px;
+}
+
+.post-draft-preview .label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 620px) {
+  .post-editor-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,3 +1,4 @@
+import { setupReaderFocus } from './reader-focus';
 import { parseBookmarks, readStorage, writeStorage } from '../lib/storage';
 const reader = document.querySelector<HTMLElement>('[data-article-id]');
 if (reader) {
@@ -9,10 +10,30 @@ if (reader) {
   const bar = document.querySelector<HTMLElement>('[data-reading-progress]')!;
   const toc = document.querySelector<HTMLDetailsElement>('.toc-tree');
   const small = matchMedia('(max-width:800px)');
+  const headings = Array.from(prose.querySelectorAll<HTMLElement>('h2[id]'));
+  const sectionLinks = Array.from(toc?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? []);
+  const highlightTocEntry = () => {
+    const current = toc?.querySelector<HTMLElement>('a[aria-current="page"]');
+    const panel = toc?.closest<HTMLElement>('.reader-toc');
+    const navigation = toc?.querySelector('nav');
+    const box = small.matches ? navigation : panel;
+    if (!current || !box || !toc?.open) return;
+    const viewport = box.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    if (item.bottom > viewport.bottom) box.scrollTop += item.bottom - viewport.bottom + 12;
+  };
+  toc?.addEventListener('toggle', highlightTocEntry);
+  highlightTocEntry();
   const updateToc = () => {
     if (toc) toc.open = !small.matches;
   };
   updateToc();
+  toc?.addEventListener('click', (event) => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || !small.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    toc.open = false;
+    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+  });
   small.addEventListener('change', updateToc);
   let frame = 0;
   let timer: ReturnType<typeof setTimeout>;
@@ -22,10 +43,10 @@ if (reader) {
     const fraction = Math.max(0, Math.min(1, (innerHeight - rect.top) / Math.max(1, rect.height)));
     bar.style.transform = 'scaleX(' + fraction + ')';
     let current: Element | undefined;
-    prose.querySelectorAll('h2[id]').forEach((e) => {
+    headings.forEach((e) => {
       if (e.getBoundingClientRect().top < innerHeight * 0.4) current = e;
     });
-    document.querySelectorAll<HTMLAnchorElement>('.toc-tree a[href^="#"]').forEach((a) => {
+    sectionLinks.forEach((a) => {
       if (current && a.hash === '#' + current.id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
@@ -154,44 +175,6 @@ if (reader) {
       }
     }
   });
-  const focusButton = document.querySelector<HTMLButtonElement>('[data-focus-reading]')!;
-  const controls = document.querySelector<HTMLElement>('.focus-controls')!;
-  const exit = controls.querySelector<HTMLButtonElement>('.exit-focus')!;
-  let idle: ReturnType<typeof setTimeout>;
-  function awake() {
-    controls.classList.remove('is-idle');
-    clearTimeout(idle);
-    if (document.body.classList.contains('focus-reading'))
-      idle = setTimeout(() => {
-        if (!document.body.classList.contains('focus-settings')) controls.classList.add('is-idle');
-      }, 3200);
-  }
-  function focus(on: boolean) {
-    document.body.classList.toggle('focus-reading', on);
-    document.body.classList.remove('focus-settings');
-    controls.hidden = !on;
-    focusButton.setAttribute('aria-pressed', String(on));
-    (on ? exit : focusButton).focus();
-    awake();
-  }
-  focusButton.addEventListener('click', () => focus(true));
-  exit.addEventListener('click', () => focus(false));
-  controls.querySelector('[data-focus-settings]')?.addEventListener('click', () => {
-    document.body.classList.add('focus-settings');
-    const d = document.querySelector<HTMLDetailsElement>('.reader-options details')!;
-    d.open = true;
-    d.scrollIntoView({ block: 'center' });
-    d.querySelector('select')?.focus();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (
-      e.key === 'Escape' &&
-      !document.querySelector('dialog[open]') &&
-      document.body.classList.contains('focus-reading')
-    )
-      focus(false);
-  });
-  for (const event of ['pointermove', 'pointerdown', 'keydown', 'scroll'])
-    window.addEventListener(event, awake, { passive: true });
+  setupReaderFocus(prose);
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
 }

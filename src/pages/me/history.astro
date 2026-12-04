@@ -5,23 +5,35 @@ import { book } from '../../lib/book';
 ---
 
 <Layout title="阅读历史">
-  <header class="page-head">
-    <h1>读到这里</h1>
-    <p>从上次停下的地方继续。</p>
-  </header>
-  <p data-library-loading role="status">正在读取阅读记录…</p>
-  <p id="history-empty" hidden>还没有阅读记录，去目录挑一篇吧。</p>
-  <ul class="article-list">
-    {book.articles.map((a) => (
-      <li data-history-item={a.id} hidden>
-        <a href={`/articles/${a.id}/`}>
-          {a.title} · {a.author}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <div class="narrow-page">
+    <header class="page-head account-head">
+      <div class="page-head__meta">
+        <span class="label">我的书房</span>
+        <span class="label">阅读记录</span>
+      </div>
+      <h1>读到这里</h1>
+      <p class="lede">从上次停下的地方继续。</p>
+    </header>
+
+    <p class="account-status" data-library-loading role="status">正在读取阅读记录…</p>
+    <p class="account-status" id="history-empty" hidden>还没有阅读记录，去目录挑一篇吧。</p>
+
+    <section class="library-block" aria-label="阅读过的文章">
+      <ul class="history-list">
+        {book.articles.map((a) => (
+          <li data-history-item={a.id} hidden>
+            <a href={`/articles/${a.id}/`}>
+              <span class="history-list__title">{a.title}</span>
+              <small class="history-list__meta">{a.author}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <SubmissionLibrary kind="history" />
+  </div>
   <script>
     import '../../scripts/library';
   </script>
-  <SubmissionLibrary kind="history" />
 </Layout>

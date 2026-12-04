@@ -22,7 +22,7 @@ function renderPreview() {
   const h = document.createElement('h2');
   h.textContent = title.value || '未填写标题';
   const meta = document.createElement('p');
-  meta.className = 'eyebrow';
+  meta.className = 'label';
   meta.textContent = topic.value + ' · 发布前预览';
   preview.append(meta, h);
   for (const paragraph of content.value.split(/\n\s*\n/)) {
