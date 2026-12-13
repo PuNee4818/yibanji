@@ -1,8 +1,7 @@
-<svg class="brand-mark" viewBox="0 0 48 40" width="42" height="35" aria-hidden="true">
-  <circle cx="31" cy="13" r="11" fill="var(--accent)" />
-  <path
-    fill="currentColor"
-    d="M1 9C15 11 21 15 26 21c5-3 8-3 11-1l8 1-8 2c-5 5-11 6-17 5L2 36l12-10L1 27l17-4C12 18 9 14 1 9Z"
-  />
-  <path fill="currentColor" d="M21 25c5 1 8 0 12-2-1 8-7 12-15 16 4-6 6-10 3-14Z" />
+---
+import { pressMark } from '../lib/press-mark.mjs';
+---
+
+<svg class="brand-mark" viewBox="4 4 40 40" width="38" height="38" aria-hidden="true">
+  <path fill="currentColor" d={pressMark} />
 </svg>

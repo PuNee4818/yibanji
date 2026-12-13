@@ -140,6 +140,7 @@
 }
 
 .profile-identity {
+  overflow-wrap: anywhere;
   display: grid;
   gap: 9px;
   min-width: 0;
@@ -177,6 +178,11 @@
   color: var(--ink-3);
 }
 
+@media (min-width: 761px) and (max-width: 980px) {
+  .profile-owner-actions {
+    max-width: 220px;
+  }
+}
 .profile-owner-actions,
 .profile-public-actions {
   display: flex;

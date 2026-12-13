@@ -1,12 +1,44 @@
-<picture class="cover-plate">
-  <source media="(max-width: 760px)" srcset="/covers/campus-mobile.webp" />
-  <img
-    src="/covers/campus.webp"
-    srcset="/covers/campus-small.webp 1200w, /covers/campus.webp 1900w"
-    sizes="100vw"
-    width="1900"
-    height="828"
-    fetchpriority="high"
-    alt="燕子飞过钟楼和橘红色的太阳，两位同学推着单车走在教学楼前。"
-  />
-</picture>
+---
+import { book } from '../../lib/book';
+import { band } from '../../lib/cover';
+
+const count = book.articles.length;
+let offset = 0;
+const volumes = book.categories.map((volume, i) => {
+  const first = offset;
+  offset += volume.articles.length;
+  return {
+    fill: 'var(--print-' + i + ')',
+    blur: band(first / count, offset / count),
+    lines: volume.articles.map((_, j) => band((first + j) / count, (first + j + 0.66) / count)),
+  };
+});
+---
+
+<div class="cover-plate">
+  <div
+    class="cover-engraving"
+    role="img"
+    aria-label="九组共五十四道墨线交织起伏，代表文集九卷五十四篇。"
+  >
+    <div class="fold-back" aria-hidden="true">
+      <svg viewBox="-600 0 1500 660">
+        {volumes.map((v) => (
+          <path fill={v.fill} d={v.blur} />
+        ))}
+      </svg>
+    </div>
+    <div class="fold-ink" aria-hidden="true">
+      <svg viewBox="-600 0 1500 660">
+        {volumes.map((v) => v.lines.map((d) => <path fill={v.fill} {d} />))}
+      </svg>
+    </div>
+    <div class="fold-front" aria-hidden="true">
+      <svg viewBox="-600 0 1500 660">
+        {volumes.map((v) => (
+          <path fill={v.fill} d={v.blur} />
+        ))}
+      </svg>
+    </div>
+  </div>
+</div>

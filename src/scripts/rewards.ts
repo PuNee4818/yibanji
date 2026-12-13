@@ -1,14 +1,7 @@
 import { supabase, rpc, getCurrentUser } from '../lib/supabase';
-import { levelBadge, levelNames, type Growth, type Task } from '../lib/growth';
+import { levelBadge } from '../lib/badges';
+import { levelNames, type Growth, type Task } from '../lib/growth';
 import { announce } from './site';
-interface Badge {
-  id: string;
-  name: string;
-  description: string;
-  target: number;
-  reward_eggs: number;
-  reward_exp: number;
-}
 export function growthCard(g: { exp: number; level: number }): HTMLElement {
   const box = document.createElement('div');
   box.className = 'growth-card';
@@ -72,54 +65,6 @@ if (center) {
       g.tasks.filter((t) => t.frequency === 'weekly'),
     );
   }
-  async function badges() {
-    if (!user) return;
-    const [{ data: defs, error }, { data: owned }, { data: profile }] = await Promise.all([
-      supabase.from('achievement_definitions').select('*').eq('hidden', false).order('target'),
-      supabase.from('user_achievements').select('*').eq('user_id', user.id),
-      supabase.from('profiles').select('featured_achievement').eq('id', user.id).single(),
-    ]);
-    if (error) throw error;
-    const wall = document.querySelector('#achievement-wall')!;
-    wall.replaceChildren();
-    for (const d of (defs ?? []) as Badge[]) {
-      const a = owned?.find((x) => x.achievement_id === d.id);
-      const card = document.createElement('article');
-      card.className = 'task-card';
-      const h = document.createElement('h3');
-      h.textContent = d.name;
-      const p = document.createElement('p');
-      p.textContent = d.description;
-      const state = document.createElement('p');
-      state.className = 'muted';
-      state.textContent = a?.unlocked_at ? '已获得' : `${a?.progress ?? 0} / ${d.target}`;
-      card.append(h, p, state);
-      if (d.reward_eggs || d.reward_exp) {
-        const reward = document.createElement('small');
-        reward.textContent = `解锁奖励：${d.reward_eggs} 枚臭鸡蛋、${d.reward_exp} 墨迹`;
-        card.append(reward);
-      }
-      if (a?.unlocked_at) {
-        const b = document.createElement('button');
-        const selected = profile?.featured_achievement === d.id;
-        b.textContent = selected ? '正在展示 · 取消' : '展示这枚勋章';
-        b.setAttribute('aria-pressed', String(selected));
-        b.addEventListener('click', async () => {
-          b.disabled = true;
-          try {
-            await rpc('select_achievement', { p_achievement: selected ? null : d.id });
-            await badges();
-          } catch (error) {
-            announce((error as Error).message);
-          } finally {
-            b.disabled = false;
-          }
-        });
-        card.append(b);
-      }
-      wall.append(card);
-    }
-  }
   const reasons: Record<string, string> = {
     submission_publish: '发表作品',
     submission_debut: '首次发表奖励',
@@ -128,7 +73,7 @@ if (center) {
     daily_checkin: '每日签到',
     daily_task: '每日任务',
     weekly_task: '每周任务',
-    achievement: '勋章奖励',
+    achievement: '徽标奖励',
     egg_throw: '投掷臭鸡蛋',
     admin_adjustment: '管理员调整',
     migration: '初始迁移',
@@ -178,11 +123,11 @@ if (center) {
   document.addEventListener('growth-updated', (event) =>
     safe(async () => {
       page = 0;
-      await Promise.all([summary((event as CustomEvent<Growth>).detail), badges(), ledger()]);
+      await Promise.all([summary((event as CustomEvent<Growth>).detail), ledger()]);
     }),
   );
   if (user)
     safe(async () => {
-      await Promise.all([summary(), badges(), ledger()]);
+      await Promise.all([summary(), ledger()]);
     });
 }

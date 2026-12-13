@@ -1,4 +1,5 @@
 ---
+import BadgeManager from '../../components/BadgeManager.astro';
 import WritingRewards from '../../components/WritingRewards.astro';
 import LevelGallery from '../../components/LevelGallery.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -17,20 +18,39 @@ import Layout from '../../layouts/Layout.astro';
       </p>
     </header>
 
+    <section class="badge-entry" id="badges">
+      <div>
+        <h2>我的徽标</h2>
+        <p>选出至多三枚，展示在主页和公开署名旁。</p>
+      </div>
+      <button type="button" class="btn btn--line btn--sm" data-manage-badges>
+        <span data-guest-only>试戴徽标</span>
+        <span data-auth-only hidden>
+          管理徽标
+        </span>
+      </button>
+    </section>
+    <BadgeManager />
     <LevelGallery />
     <WritingRewards />
 
     <p class="account-status" data-guest-only>
       <a class="action action--sm" href="/auth/?next=/me/rewards/">
         登录后查看奖励与任务
-        <span class="action__arrow" aria-hidden="true">→</span>
+        <span class="action__arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </p>
 
     <div id="reward-center" data-auth-only hidden>
-      <div id="reward-summary" class="reward-summary" aria-live="polite">正在加载墨迹记录…</div>
+      <div id="reward-summary" class="reward-summary" aria-live="polite">
+        正在加载墨迹记录…
+      </div>
       <div class="reward-actions">
-        <button type="button" class="btn btn--primary btn--sm" data-open-checkin>每日签到</button>
+        <button type="button" class="btn btn--primary btn--sm" data-open-checkin>
+          每日签到
+        </button>
       </div>
       <p class="reward-note">
         以北京时间零点划分每日。每周一开始新的任务；达成条件后奖励自动入账。连续签到每七天循环一轮，断签后从第一档重新开始。
@@ -51,12 +71,6 @@ import Layout from '../../layouts/Layout.astro';
       </section>
 
       <section class="reward-section">
-        <h2>勋章墙</h2>
-        <p class="reward-note">选择一枚已获得的勋章，在主页展示。等级和勋章不改变社区参与权限。</p>
-        <div id="achievement-wall" class="task-grid"></div>
-      </section>
-
-      <section class="reward-section">
         <div class="section-bar">
           <span class="label">记录</span>
           <h2 class="section-bar__title">收支</h2>
@@ -72,7 +86,9 @@ import Layout from '../../layouts/Layout.astro';
           墨迹与臭鸡蛋的增减都记在这里。臭鸡蛋只能投向文章，也不妨碍你同时点赞。
         </p>
         <ol id="ledger-list" class="ledger-list"></ol>
-        <button id="ledger-more" class="btn btn--line btn--sm account-more" hidden>查看更多记录</button>
+        <button id="ledger-more" class="btn btn--line btn--sm account-more" hidden>
+          查看更多记录
+        </button>
       </section>
     </div>
   </div>

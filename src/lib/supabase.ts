@@ -39,6 +39,7 @@ export function friendlyError(error: { message?: string; code?: string } | null)
   const message = error?.message ?? '';
   if (/AUTH_REQUIRED|JWT|session|Invalid login credentials/i.test(message))
     return '登录已失效或邮箱密码不正确，请重新登录。';
+  if (/ACHIEVEMENT_LOCKED|INVALID_BADGES/.test(message)) return '徽标状态已变动，请重新打开面板。';
   if (/ACCOUNT_RESTRICTED/.test(message)) return '此账号暂时不能参与社区互动。';
   if (/RATE_LIMITED|rate limit/i.test(message)) return '操作有些快，请稍后再试。';
   if (/INSUFFICIENT_EGGS/.test(message)) return '臭鸡蛋不够了，签到和任务可以继续领取。';

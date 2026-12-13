@@ -157,6 +157,7 @@ export interface Submission {
   updated_at: string;
   display_name: string;
   author_verified?: boolean;
+  display_badges?: string[] | null;
   level?: number;
   username: string;
   like_count: number;

@@ -1,6 +1,5 @@
 ---
-import AuthorBadge from '../../components/AuthorBadge.astro';
-import { levelNames, normalizedLevel } from '../../lib/growth';
+import Badges from '../../components/Badges.astro';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import ReaderFrame from '../../components/ReaderFrame.astro';
@@ -38,7 +37,9 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
         <Fragment slot="toc">
           <details class="toc-tree" open>
             <summary class="toc-summary">
-              <span>目录 <small>／ {submissionGenres[item.genre]}</small></span>
+              <span>
+                目录 <small>／ {submissionGenres[item.genre]}</small>
+              </span>
               <Icon name="chevron" size={14} />
             </summary>
             <nav class="toc-nav" aria-label="作品目录">
@@ -47,7 +48,9 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
               </a>
               <ol class="toc-works">
                 <li>
-                  <a class="toc-work" href="#submission-title" aria-current="page">{item.title}</a>
+                  <a class="toc-work" href="#submission-title" aria-current="page">
+                    {item.title}
+                  </a>
                   {headings.length > 0 && (
                     <ol class="toc-chapters">
                       {headings.map((heading, i) => (
@@ -62,7 +65,9 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
                   )}
                 </li>
               </ol>
-              <a class="toc-author" href={authorUrl + '?stream=works'}>这位作者的其他作品</a>
+              <a class="toc-author" href={authorUrl + '?stream=works'}>
+                这位作者的其他作品
+              </a>
             </nav>
           </details>
         </Fragment>
@@ -79,17 +84,13 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
           <div class="article-byline">
             <span class="submission-byline__author">
               <a href={authorUrl}>{item.display_name}</a>
-              {item.level && (
-                <span class="level-badge" data-level={normalizedLevel(item.level)}>
-                  {levelNames[normalizedLevel(item.level) - 1]}
-                </span>
-              )}
-              {item.author_verified && <AuthorBadge />}
+              <Badges row={item} />
             </span>
-            <span aria-hidden="true">·</span>
-            <span>{item.word_count.toLocaleString()} 字</span>
-            <span aria-hidden="true">·</span>
-            <span>约 {minutes} 分钟</span>
+            <span class="reading-stats">
+              <span>{item.word_count.toLocaleString()} 字</span>
+              <span aria-hidden="true">·</span>
+              <span>约 {minutes} 分钟</span>
+            </span>
           </div>
           {item.tags.length > 0 && (
             <div class="submission-work-tags">
@@ -105,7 +106,9 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
         </div>
 
         <div class="reading-end" aria-hidden="true">
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
 
         <div class="work-tools">
@@ -118,12 +121,19 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
           >
             关注作者
           </button>
-          <a class="btn btn--quiet btn--sm" href={'/write/?draft=' + item.id} data-submission-edit hidden>
+          <a
+            class="btn btn--quiet btn--sm"
+            href={'/write/?draft=' + item.id}
+            data-submission-edit
+            hidden
+          >
             编辑作品
           </a>
           <a class="action action--sm" href={authorUrl + '?stream=works'}>
             作者主页
-            <span class="action__arrow" aria-hidden="true">→</span>
+            <span class="action__arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </div>
 
@@ -132,10 +142,14 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
         <section class="submission-related" aria-labelledby="related-title">
           <div class="section-bar">
             <span class="label">同类</span>
-            <h2 id="related-title" class="section-bar__title">再读一篇</h2>
+            <h2 id="related-title" class="section-bar__title">
+              再读一篇
+            </h2>
             <a class="action action--sm" href="/submissions/">
               全部来稿
-              <span class="action__arrow" aria-hidden="true">→</span>
+              <span class="action__arrow" aria-hidden="true">
+                →
+              </span>
             </a>
           </div>
           <div class="submission-grid" data-related-works aria-live="polite">
@@ -151,7 +165,9 @@ const authorUrl = item ? '/u/' + encodeURIComponent(item.username) + '/' : '/';
       <p>{error ? '请稍后重试，或先看看其他作品。' : '作品可能尚未发布、已撤回或已删除。'}</p>
       <a class="btn btn--line" href="/submissions/">
         阅读其他作品
-        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="btn__arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </section>
   )}

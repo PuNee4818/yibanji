@@ -13,35 +13,36 @@
 
 :root {
   color-scheme: light;
-  --blue: #153e87;
+  --blue: #342c26;
 
   /* —— 纸 —— */
-  --bg: #f7f3ea;
-  --bg-deep: #e8e5db;
-  --surface: #fbfaf5;
-  --surface-2: #ece9df;
-  --ink: #112749;
-  --ink-2: #304159;
-  --ink-3: #5d6572;
-  --ink-4: #8a8578;
-  --rule: #d5d4cd;
-  --rule-2: #bcb6a5;
-  --inverse-bg: #112749;
-  --inverse-ink: #f0ebdd;
+  --bg: #f7f0df;
+  --bg-deep: #ede2cc;
+  --surface: #fff9ec;
+  --surface-2: #f0e6d3;
+  --ink: #292522;
+  --ink-2: #493f36;
+  --ink-3: #706253;
+  --ink-4: #827363;
+  --rule: #ddd1bb;
+  --rule-2: #bdac92;
+  --inverse-bg: #292522;
+  --inverse-ink: #fff4de;
   --inverse-rule: #3a382f;
 
-  /* —— 朱砂 —— */
-  --accent: #ed4d21;
-  --accent-ink: #a82f0d;
-  --accent-soft: #f4e0d6;
-  --on-accent: #fff9f4;
+  /* —— 陶橙 —— */
+  --accent: #bd4921;
+  --accent-ink: #a23c17;
+  --accent-soft: #f5dac2;
+  --on-accent: #fffaf2;
 
   --shadow-1: 0 1px 2px rgb(20 20 15 / 0.05), 0 10px 30px -18px rgb(20 20 15 / 0.35);
   --shadow-2: 0 2px 4px rgb(20 20 15 / 0.05), 0 30px 60px -30px rgb(20 20 15 / 0.4);
 
   /* —— 字 —— */
-  --sans: Inter, 'Noto Sans SC', system-ui, 'PingFang SC', 'Microsoft YaHei UI',
-    'Microsoft YaHei', sans-serif;
+  --sans:
+    Inter, 'Noto Sans SC', system-ui, 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    sans-serif;
   --serif: 'Reading Serif', 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', serif;
   --mono: 'Cascadia Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --ui: var(--sans);
@@ -81,8 +82,8 @@
   --reading-font: var(--serif);
 
   /* —— 形状 —— */
-  --r-1: 2px;
-  --r-2: 4px;
+  --r-1: 5px;
+  --r-2: 9px;
   --r-3: 10px;
   --r-4: 18px;
   --r-pill: 999px;
@@ -104,42 +105,42 @@
   --z-dialog: 300;
   --z-toast: 400;
 
-  --grain: 0.032;
+  --grain: 0.046;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --blue: #a3c6ff;
-  --bg: #10192b;
-  --bg-deep: #0c1321;
-  --surface: #19253b;
-  --surface-2: #24314a;
-  --ink: #efe9db;
-  --ink-2: #cec8b8;
-  --ink-3: #abb6c6;
-  --ink-4: #857f71;
-  --rule: #333f52;
-  --rule-2: #515c70;
-  --inverse-bg: #efe9db;
-  --inverse-ink: #112749;
-  --inverse-rule: #c8c2b2;
+  --blue: #f0dac2;
+  --bg: #151413;
+  --bg-deep: #100f0e;
+  --surface: #1e1c1a;
+  --surface-2: #292622;
+  --ink: #ebe3d7;
+  --ink-2: #d2c9bd;
+  --ink-3: #ada498;
+  --ink-4: #948a7e;
+  --rule: #35312d;
+  --rule-2: #544c44;
+  --inverse-bg: #ebe3d7;
+  --inverse-ink: #292522;
+  --inverse-rule: #b8a998;
 
-  --accent: #ff6b3c;
-  --accent-ink: #ff8a63;
-  --accent-soft: #2b160e;
-  --on-accent: #190a05;
+  --accent: #f29461;
+  --accent-ink: #ffa674;
+  --accent-soft: #42291e;
+  --on-accent: #21160e;
 
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -18px rgb(0 0 0 / 0.8);
   --shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 30px 60px -30px rgb(0 0 0 / 0.9);
-  --grain: 0.05;
+  --grain: 0.012;
 }
 
 /* 日间纸色：只改纸，不改墨。 */
 :root[data-theme='light'][data-paper='xuan'] {
-  --bg: #faf9f4;
-  --bg-deep: #f1eee4;
-  --surface: #fffef9;
-  --surface-2: #f3f0e6;
+  --bg: #fbf8f0;
+  --bg-deep: #f2ece0;
+  --surface: #fffdf7;
+  --surface-2: #f5efe3;
 }
 
 :root[data-theme='light'][data-paper='sepia'] {

@@ -3,18 +3,27 @@ import { articleById, articleUrl } from '../../lib/book';
 import { genreNames, genreOf } from '../../lib/presentation';
 import Icon from '../Icon.astro';
 
-const picks = [
-  { id: 'tianhuaban', image: 'stairwell', alt: '从旋梯下仰望一束天光' },
-  { id: 'x_gangchengdong', image: 'winter', alt: '港城飘雪，骑车的人迎着海风' },
-  { id: 'a10', image: 'ridge-portrait', alt: '暮色中的山脊与人影' },
-].map(({ id, ...art }) => {
+const editions = [
+  { id: 'tianhuaban', alt: '靛色波纹在深黑的横面下收紧，夹着一抹橙色' },
+  { id: 'x_gangchengdong', alt: '咖啡杯中的深色液面延伸成海，海堤上有人迎风骑行', start: 1 },
+  { id: 'a10', alt: '江畔白衣吹笛，群鸟掠过水面，渐渐融入波光', start: 1, lines: 3 },
+  { id: 'a30', alt: '从雨伞间仰望巨大的橙色飞艇掠过天空', start: 1 },
+  { id: 'x_wanfangjie', alt: '街道向不同方向散开，风扬起一条橙色围巾', lines: 4 },
+  { id: 'a24', alt: '翻卷的床单化作深蓝色巨浪，帆船驶进梦里', lines: 2 },
+  { id: 'a28', alt: '访客推开一道橙色门缝，长长的影子重叠成一排侧脸', lines: 3 },
+  { id: 'x_gouyade', alt: '便利店的橙色灯光里，两道走远的影子重新交叠', lines: 2 },
+  { id: 'a35', alt: '一串玻璃汽水瓶被提起，浮冰之间映出破碎的倒影', start: 2 },
+];
+const picks = editions.map(({ id, alt, start = 0, lines = 1 }) => {
   const article = articleById.get(id)!;
   const opening = article.chapters?.[0];
+  const body = opening?.body ?? article.body;
+  const text = body.slice(start, start + lines).join(article.kind === 'verse' ? '\n' : '');
   const excerpt =
-    opening?.body[0] ??
-    (article.kind === 'verse' ? article.body.slice(1, 4).join('\n') : article.body[0]);
-  return { ...art, article, opening, excerpt };
+    text.length > 76 ? text.slice(0, 76).replace(/[，。；、：]?[^，。；、：]*$/, '') + '…' : text;
+  return { alt, article, opening, excerpt, genre: genreOf(article) };
 });
+const genres = [...new Set(picks.map((p) => p.genre))];
 ---
 
 <section class="selected" id="selections" aria-labelledby="selected-title">
@@ -22,28 +31,34 @@ const picks = [
     <header class="home-heading">
       <h2 id="selected-title">篇目选读</h2>
       <div class="selected__switch" role="group" aria-label="切换选读篇目" hidden>
-        {picks.map(({ article }, i) => (
-          <button type="button" aria-controls={'pick-' + article.id} aria-pressed={i === 0}>
-            {genreNames[genreOf(article)]}
+        {genres.map((genre) => (
+          <button type="button" aria-controls="pick-stage" data-genre={genre} aria-pressed="false">
+            {genreNames[genre]}
           </button>
         ))}
       </div>
     </header>
-    <div class="selected__stage" aria-live="polite" data-reveal>
-      {picks.map(({ article, opening, excerpt, image, alt }) => (
-        <article class="pick" id={'pick-' + article.id}>
+    <div id="pick-stage" role="group" class="selected__stage" aria-live="polite" data-reveal>
+      {picks.map(({ article, opening, excerpt, genre, alt }) => (
+        <article class="pick" data-genre={genre} id={'pick-' + article.id}>
           <a
             class="pick__art"
             href={articleUrl(article, opening?.index)}
             aria-label={'阅读《' + article.title + '》'}
           >
-            <img src={'/covers/' + image + '.webp'} {alt} loading="lazy" width="800" height="600" />
+            <img
+              src={'/covers/' + article.id + '.webp'}
+              {alt}
+              loading="lazy"
+              width="1100"
+              height="825"
+            />
           </a>
           <div class="pick__copy">
             <p class="kicker">
-              {article.category} · {article.author}
+              {genreNames[genre]} · {article.author}
             </p>
-            <h3>
+            <h3 class:list={{ 'pick-long': article.title.length > 6 }}>
               <a href={articleUrl(article)}>{article.title}</a>
             </h3>
             <p class="pick__excerpt">{excerpt}</p>
@@ -60,6 +75,20 @@ const picks = [
           </div>
         </article>
       ))}
+    </div>
+    <div class="pick-nav" hidden>
+      <button type="button" data-step="-1" aria-label="上一篇选读">
+        <Icon name="arrow-left" size={18} />
+      </button>
+      <span class="pick-nav__number" aria-live="polite">
+        <span data-current-pick>01</span> / {String(picks.length).padStart(2, '0')}
+      </span>
+      <div class="pick-nav__track" aria-hidden="true">
+        <i></i>
+      </div>
+      <button type="button" data-step="1" aria-label="下一篇选读">
+        下一篇 <Icon name="arrow" size={18} />
+      </button>
     </div>
   </div>
 </section>

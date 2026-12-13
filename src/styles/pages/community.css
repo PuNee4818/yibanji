@@ -128,6 +128,7 @@
 }
 
 .discussion-meta {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -137,6 +138,8 @@
 }
 
 .discussion-byline {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -360,29 +363,6 @@
 
 .discussion-list {
   margin-top: 8px;
-}
-
-/* 徽标 */
-.level-badge,
-.author-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 6px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-pill);
-  font-size: 9px;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.level-badge {
-  color: var(--ink-3);
-}
-
-.author-badge {
-  border-color: var(--accent);
-  color: var(--accent-ink);
 }
 
 @media (max-width: 900px) {

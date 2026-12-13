@@ -4,6 +4,7 @@ export interface Discussion {
   topic?: string | null;
   level?: number;
   author_verified?: boolean;
+  display_badges?: string[] | null;
   kind: 'article' | 'post' | 'post_comment';
   id: string;
   user_id: string;

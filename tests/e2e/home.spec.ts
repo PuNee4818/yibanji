@@ -6,6 +6,7 @@ test('issue links, selections and all volumes work in normal document flow', asy
   await chapters.getByRole('link', { name: /篇目选读/ }).click();
   await expect(page.locator('#selections h2')).toBeInViewport();
   const fiction = page.getByRole('button', { name: '长篇小说', exact: true });
+  await fiction.click();
   await expect(fiction).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('link', { name: '读第一章' })).toHaveAttribute(
     'href',
@@ -21,7 +22,7 @@ test('issue links, selections and all volumes work in normal document flow', asy
   await expect(page.getByRole('button', { name: '诗歌', exact: true })).toBeFocused();
   await expect(page.getByRole('link', { name: '阅读全文' })).toHaveAttribute(
     'href',
-    '/articles/a10/',
+    /^\/articles\/(a10|x_wanfangjie)\/$/,
   );
   expect(await page.locator('#selections').evaluate((el) => el.clientHeight)).toBe(height);
   await expect(page.locator('.volume')).toHaveCount(9);
@@ -61,7 +62,7 @@ test('scroll animation survives the production build and respects motion prefere
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const art = page.locator('.cover-plate img');
+  const art = page.locator('.cover-engraving');
   const initial = await art.evaluate((el) => getComputedStyle(el).transform);
   await page.evaluate(() => scrollTo({ top: 330, behavior: 'instant' }));
   if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {

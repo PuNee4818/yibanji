@@ -19,14 +19,20 @@ const position = siblings.findIndex((a) => a.id === article.id);
 const related = siblings.filter((a) => a.id !== article.id).slice(0, 3);
 const previous = chapter
   ? chapter.index > 1
-    ? { url: articleUrl(article, chapter.index - 1), title: article.chapters![chapter.index - 2]!.title }
+    ? {
+        url: articleUrl(article, chapter.index - 1),
+        title: article.chapters![chapter.index - 2]!.title,
+      }
     : null
   : position > 0
     ? { url: articleUrl(siblings[position - 1]!), title: siblings[position - 1]!.title }
     : null;
 const next = chapter
   ? chapter.index < article.chapters!.length
-    ? { url: articleUrl(article, chapter.index + 1), title: article.chapters![chapter.index]!.title }
+    ? {
+        url: articleUrl(article, chapter.index + 1),
+        title: article.chapters![chapter.index]!.title,
+      }
     : null
   : position < siblings.length - 1
     ? { url: articleUrl(siblings[position + 1]!), title: siblings[position + 1]!.title }
@@ -45,7 +51,9 @@ const words = chapter ? chapter.body.join('').length : article.chars;
   <Fragment slot="toc">
     <details class="toc-tree" open>
       <summary class="toc-summary">
-        <span>目录 <small>／ {category.name}</small></span>
+        <span>
+          目录 <small>／ {category.name}</small>
+        </span>
         <Icon name="chevron" size={14} />
       </summary>
       <nav class="toc-nav" aria-label="本卷作品">
@@ -116,10 +124,11 @@ const words = chapter ? chapter.body.join('').length : article.chars;
     {article.subtitle && <p class="article-subtitle">{article.subtitle}</p>}
     <div class="article-byline">
       <AuthorLink name={article.author} badges />
-      <span aria-hidden="true">·</span>
-      <span>{words.toLocaleString()} 字</span>
-      <span aria-hidden="true">·</span>
-      <span>约 {readingMinutes(words)} 分钟</span>
+      <span class="reading-stats">
+        <span>{words.toLocaleString()} 字</span>
+        <span aria-hidden="true">·</span>
+        <span>约 {readingMinutes(words)} 分钟</span>
+      </span>
     </div>
   </header>
 
@@ -129,7 +138,9 @@ const words = chapter ? chapter.body.join('').length : article.chars;
         <p class="label">长篇小说 · 共 {article.chapters.length} 章</p>
         <a class="btn btn--primary" href={articleUrl(article, 1)}>
           从第一章开始
-          <span class="btn__arrow" aria-hidden="true">→</span>
+          <span class="btn__arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
       <ol class="chapter-list">
@@ -164,12 +175,17 @@ const words = chapter ? chapter.body.join('').length : article.chars;
   )}
 
   <div class="reading-end" aria-hidden="true">
-    <span></span><span></span><span></span>
+    <span></span>
+    <span></span>
+    <span></span>
   </div>
 
   <p class="reading-feedback">
     读完了。觉得哪里不对味，可以
-    <button type="button" class="link-btn" data-egg-open>扔一枚臭鸡蛋</button>。
+    <button type="button" class="link-btn" data-egg-open>
+      扔一枚臭鸡蛋
+    </button>
+    。
   </p>
 
   <nav class="chapter-nav" aria-label="翻章">

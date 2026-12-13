@@ -39,13 +39,3 @@ export const levelDescriptions = [
 export function normalizedLevel(value: number) {
   return Number.isInteger(value) ? Math.max(1, Math.min(6, value)) : 1;
 }
-export function levelBadge(value: number) {
-  const level = normalizedLevel(value);
-  const badge = document.createElement('span');
-  badge.className = 'level-badge';
-  badge.dataset.level = String(level);
-  badge.textContent = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ'][level - 1] + ' ' + levelNames[level - 1];
-  badge.setAttribute('aria-label', '等级 ' + level + '，' + levelNames[level - 1]);
-  badge.title = levelDescriptions[level - 1]!;
-  return badge;
-}

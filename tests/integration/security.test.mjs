@@ -184,6 +184,24 @@ test('hidden content cannot be mutated, nested reply targets receive notificatio
       ).error,
     );
     assert.ok((await a.rpc('select_achievement', { p_achievement: 'streak100' })).error);
+    for (const p_badges of [
+      ['verified'],
+      ['streak100'],
+      ['member', 'member'],
+      ['level', 'member', 'read1', 'like1'],
+      ['unknown'],
+    ]) {
+      assert.ok((await a.rpc('save_badges', { p_badges })).error);
+    }
+    for (const p_badges of [['member', 'level'], []]) {
+      assert.deepEqual((await a.rpc('save_badges', { p_badges })).data, p_badges);
+      assert.deepEqual((await a.rpc('my_badges')).data.display_badges, p_badges);
+      assert.deepEqual(
+        (await b.from('profile_summaries').select('display_badges').eq('id', ua.id).single()).data
+          .display_badges,
+        p_badges,
+      );
+    }
     const seeded = sql(
       `insert into app_private.rate_windows(user_id,scope,window_start,count) values(${quote(ua.id)},'discussion_write',date_trunc('minute',clock_timestamp()),10) on conflict(user_id,scope) do update set count=10,window_start=excluded.window_start returning window_start`,
     )[0];

@@ -164,7 +164,9 @@ test('real reading-to-community loop: likes, bookmarks, comments, multi/repeat e
     await page.goto('/me/rewards/');
     await live(page.locator('#reward-summary')).toContainText('0 枚臭鸡蛋');
     await live(page.locator('#ledger-list')).toContainText('投掷臭鸡蛋');
+    await page.locator('[data-manage-badges]').click();
     await live(page.locator('#achievement-wall')).toContainText('破壳一刻');
+    await page.locator('.badge-manager [data-dialog-close]').click();
     expect(
       (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze())
         .violations,

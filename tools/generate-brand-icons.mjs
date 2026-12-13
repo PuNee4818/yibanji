@@ -1,8 +1,13 @@
 import sharp from 'sharp';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { pressMark } from '../src/lib/press-mark.mjs';
+import { writeFileSync } from 'node:fs';
 
-const mark = readFileSync('public/favicon.svg', 'utf8');
-const appIcon = mark.replace('viewBox="0 0 48 48"', 'viewBox="-5 -5 58 58"');
+const mark =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#c94e22"/><path fill="#fff3d9" d="' +
+  pressMark +
+  '"/></svg>';
+writeFileSync('public/favicon.svg', mark + '\n');
+const appIcon = mark.replace('rx="10"', 'rx="0"');
 
 const render = (svg, size) =>
   sharp(Buffer.from(svg.replace('<svg ', `<svg width="${size}" height="${size}" `)))
@@ -35,8 +40,5 @@ images.forEach(({ size, data }, index) => {
   header.writeUInt32LE(offset, start + 12);
   offset += data.length;
 });
-writeFileSync(
-  'public/favicon.ico',
-  Buffer.concat([header, ...images.map(({ data }) => data)]),
-);
+writeFileSync('public/favicon.ico', Buffer.concat([header, ...images.map(({ data }) => data)]));
 console.log('Exported favicon ICO, Apple icon, and 192/512 PNGs from favicon.svg.');

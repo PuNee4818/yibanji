@@ -1,5 +1,4 @@
-import { authorBadge } from '../lib/author';
-import { levelBadge } from '../lib/growth';
+import { appendBadges } from '../lib/badges';
 import {
   submissionGenres,
   submissionUrl,
@@ -50,8 +49,7 @@ export function submissionCard(item: Submission) {
   identity.append(
     link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/', 'work-row__author'),
   );
-  if (item.level) identity.append(levelBadge(item.level));
-  if (item.author_verified) identity.append(authorBadge());
+  appendBadges(identity, item);
   side.append(
     identity,
     el('span', formatDate(item.published_at) + ' · ' + item.like_count + ' 喜欢', 'work-row__stats'),

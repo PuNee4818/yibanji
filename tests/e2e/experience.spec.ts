@@ -5,7 +5,7 @@ test('home gives all three prefaces, real reading return, and respects reduced m
 }) => {
   await page.goto('/');
   await expect(page.locator('.preface-link')).toHaveCount(3);
-  await expect(page.locator('.cover-plate img')).toBeVisible();
+  await expect(page.locator('.cover-engraving')).toBeVisible();
   await page.evaluate(() => {
     localStorage.setItem(
       'yb_last',
@@ -20,7 +20,7 @@ test('home gives all three prefaces, real reading return, and respects reduced m
   );
   await expect(page.locator('[data-home-bookmark-list]')).toContainText('序言');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.cover-plate img')).toHaveCSS('transform', 'none');
+  await expect(page.locator('.cover-engraving')).toHaveCSS('transform', 'none');
 });
 test('live search shows excerpts, previews, chapter targets and isolates unavailable sources', async ({
   page,

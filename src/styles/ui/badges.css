@@ -1,0 +1,211 @@
+/* The name, strip and individual marks all align by their boxes, never by SVG baselines. */
+.author-identity[data-author-badges],
+.badge-strip,
+.badge-preview,
+.badge-choice__line,
+.badge-tray__line,
+.badge-entry,
+[data-profile-level] {
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.author-identity[data-author-badges],
+.badge-strip,
+.badge-preview,
+.badge-choice__line,
+[data-profile-level] {
+  display: inline-flex;
+}
+[data-profile-level]:empty {
+  display: none;
+}
+.author-identity[data-author-badges] {
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.badge-strip {
+  gap: 4px;
+}
+.insignia {
+  --tone: #605449;
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  height: 22px;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+  background: color-mix(in srgb, var(--tone) 6%, var(--surface));
+  border-radius: var(--r-pill);
+  color: var(--tone);
+  align-items: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.015em;
+}
+.insignia svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.insignia[data-tier='1'] {
+  --tone: #425c84;
+}
+.insignia[data-tier='2'] {
+  --tone: #615080;
+}
+.insignia[data-tier='3'] {
+  --tone: #914119;
+}
+:root[data-theme='dark'] .insignia[data-tier='0'] {
+  --tone: #cfc4b4;
+}
+:root[data-theme='dark'] .insignia[data-tier='1'] {
+  --tone: #a7c5f3;
+}
+:root[data-theme='dark'] .insignia[data-tier='2'] {
+  --tone: #c7b6eb;
+}
+:root[data-theme='dark'] .insignia[data-tier='3'] {
+  --tone: #ffae70;
+}
+.badge-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-block: 1px solid var(--rule);
+  padding: 22px 0;
+  margin: 24px 0 36px;
+}
+.badge-entry h2 {
+  font: 500 1.42rem/1.5 var(--serif);
+}
+.badge-entry p,
+.badge-tray p,
+.badge-feedback {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.badge-tray {
+  padding: 12px 22px 0;
+}
+.badge-tray__line {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+  min-height: 34px;
+}
+.badge-preview {
+  gap: 4px;
+}
+.badge-preview button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.badge-preview button:hover .insignia {
+  text-decoration: line-through;
+}
+.badge-filters {
+  display: flex;
+  gap: 22px;
+  margin-top: 8px;
+}
+.badge-filters button {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  min-height: 40px;
+  border-bottom: 2px solid transparent;
+}
+.badge-filters button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--blue);
+}
+.badge-manager .panel__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+  height: min(50dvh, 460px);
+  padding: 16px 22px;
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+}
+.badge-choice {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  text-align: left;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 400 var(--fs-xs)/1.5 var(--sans);
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-1);
+  transition:
+    border-color var(--dur-2),
+    background-color var(--dur-2);
+}
+.badge-choice small {
+  color: var(--ink-3);
+  font-size: var(--fs-label);
+}
+.badge-choice__line {
+  gap: 9px;
+}
+.badge-choice b {
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.badge-choice[data-state='locked'] {
+  background: transparent;
+}
+button.badge-choice:hover {
+  border-color: var(--ink-3);
+}
+.badge-choice[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 6%, var(--surface));
+}
+.badge-feedback {
+  margin-right: auto;
+  flex: 1;
+}
+@media (max-width: 580px) {
+  .badge-manager .panel__body {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .badge-tray {
+    padding: 10px 14px 0;
+  }
+  .badge-filters {
+    gap: 16px;
+  }
+  .badge-tray__line {
+    gap: 0 4px;
+  }
+  .badge-choice {
+    padding: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .badge-manager .panel__head,
+  .badge-manager .panel__foot {
+    padding-block: 4px;
+  }
+  .badge-tray p {
+    display: none;
+  }
+  .badge-manager.panel {
+    max-height: 98dvh;
+  }
+}

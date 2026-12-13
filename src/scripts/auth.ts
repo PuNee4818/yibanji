@@ -1,6 +1,7 @@
 import { supabase, friendlyError, rpc, getCurrentUser } from '../lib/supabase';
 import { announce } from './site';
-import { levelBadge, type Growth } from '../lib/growth';
+import { levelBadge } from '../lib/badges';
+import type { Growth } from '../lib/growth';
 import { safeLocalPath } from '../lib/navigation';
 
 interface HeaderIdentity {
@@ -135,7 +136,13 @@ document.addEventListener('growth-updated', (event) => {
       /* Optional display cache. */
     }
 });
-supabase.auth.onAuthStateChange((event) => {
+let activeLogin: string | undefined;
+supabase.auth.onAuthStateChange((event,session) => {
+  const login = session?.user.last_sign_in_at;
+  if (event === 'SIGNED_IN' && login && login !== activeLogin) {
+    document.dispatchEvent(new Event('reader-signed-in'));
+  }
+  activeLogin = login;
   if (event !== 'INITIAL_SESSION' && event !== 'TOKEN_REFRESHED')
     setTimeout(refreshPresentation, 0);
 });

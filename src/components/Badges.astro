@@ -1,0 +1,12 @@
+---
+import { badgeHTML, displayed, type Identity } from '../lib/badges';
+interface Props {
+  row: Identity;
+}
+const { row } = Astro.props;
+const ids = displayed(row);
+---
+
+{ids.length > 0 && (
+  <span class="badge-strip" set:html={ids.map((id) => badgeHTML(id, row.level ?? 1)).join('')} />
+)}

@@ -1,13 +1,14 @@
 ---
-import AuthorBadge from '../../components/AuthorBadge.astro';
+import Badges from '../../components/Badges.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { book } from '../../lib/book';
 import LevelGallery from '../../components/LevelGallery.astro';
+import BadgeManager from '../../components/BadgeManager.astro';
 import ProfileEditor from '../../components/ProfileEditor.astro';
 import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import { supabase } from '../../lib/supabase';
-import { normalizedLevel, levelNames, levelDescriptions } from '../../lib/growth';
+import { normalizedLevel } from '../../lib/growth';
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 const { data: profile, error } = await supabase
@@ -37,7 +38,9 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
     >
       <div class="profile-preview-notice" data-profile-preview-notice hidden role="status">
         <span>正在预览他人看到的主页。预览中的关注与互动不可用。</span>
-        <button type="button" data-profile-preview-exit>返回我的视角</button>
+        <button type="button" data-profile-preview-exit>
+          返回我的视角
+        </button>
       </div>
 
       <header class="profile-hero">
@@ -46,28 +49,25 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
         </div>
         <div class="profile-identity">
           <p class="profile-handle">
-            书友 / <span data-profile-handle title={profile.username}>@{profile.username}</span>
+            书友 /{' '}
+            <span data-profile-handle title={profile.username}>
+              @{profile.username}
+            </span>
           </p>
           <div class="profile-name">
             <h1 data-profile-display-name>{profile.display_name}</h1>
             <span data-profile-level>
-              {level && (
-                <span
-                  class="level-badge"
-                  data-level={level}
-                  aria-label={'等级 ' + level + '，' + levelNames[level - 1]}
-                  title={levelDescriptions[level - 1]}
-                >
-                  {['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ'][level - 1]} {levelNames[level - 1]}
-                </span>
-              )}
+              <Badges row={{ ...profile, level }} />
             </span>
-            {profile.author_verified && <AuthorBadge />}
           </div>
-          <p class="profile-bio" data-profile-bio-text>{profile.bio || '还没有填写简介。'}</p>
+          <p class="profile-bio" data-profile-bio-text>
+            {profile.bio || '还没有填写简介。'}
+          </p>
           <p class="profile-joined">
             加入于{' '}
-            {new Date(profile.created_at).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' })}
+            {new Date(profile.created_at).toLocaleDateString('zh-CN', {
+              timeZone: 'Asia/Shanghai',
+            })}
           </p>
         </div>
         <div class="profile-owner-actions" data-profile-owner hidden>
@@ -75,7 +75,12 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
             <Icon name="note" size={15} />
             编辑资料
           </button>
-          <button class="btn btn--quiet" data-profile-preview aria-pressed="false">预览他人视角</button>
+          <button class="btn btn--line btn--sm" data-manage-badges>
+            <Icon name="tag" size={15} /> 管理徽标
+          </button>
+          <button class="btn btn--quiet" data-profile-preview aria-pressed="false">
+            预览他人视角
+          </button>
         </div>
         <div class="profile-public-actions" data-profile-public-actions hidden>
           <button
@@ -86,7 +91,9 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
           >
             关注
           </button>
-          <button class="btn btn--quiet" data-report-profile={profile.id}>举报用户</button>
+          <button class="btn btn--quiet" data-report-profile={profile.id}>
+            举报用户
+          </button>
         </div>
       </header>
 
@@ -109,11 +116,15 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
             <span>我的墨迹与成长</span>
             <small>查看等级与成长记录 · 仅自己可见</small>
           </summary>
-          <div id="profile-growth" aria-live="polite">正在加载墨迹记录…</div>
+          <div id="profile-growth" aria-live="polite">
+            正在加载墨迹记录…
+          </div>
           <LevelGallery />
           <a class="action action--sm" href="/me/rewards/">
             查看奖励与任务
-            <span class="action__arrow" aria-hidden="true">→</span>
+            <span class="action__arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </details>
       </section>
@@ -135,16 +146,26 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
           <h2 class="section-bar__title">留在这里的文字</h2>
           <a class="action action--sm" href="/me/writing/" data-profile-write hidden>
             我的创作
-            <span class="action__arrow" aria-hidden="true">→</span>
+            <span class="action__arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </div>
         <nav class="seg seg--line account-tabs" aria-label="个人活动类型">
-          <a href="?stream=works" data-profile-stream="works">作品</a>
-          <a href="?stream=posts" data-profile-stream="posts" aria-current="page">帖子</a>
-          <a href="?stream=comments" data-profile-stream="comments">评论</a>
+          <a href="?stream=works" data-profile-stream="works">
+            作品
+          </a>
+          <a href="?stream=posts" data-profile-stream="posts" aria-current="page">
+            帖子
+          </a>
+          <a href="?stream=comments" data-profile-stream="comments">
+            评论
+          </a>
         </nav>
         <div data-profile-activity>正在加载公开活动…</div>
-        <button class="btn btn--line btn--sm account-more" data-profile-more hidden>查看更多活动</button>
+        <button class="btn btn--line btn--sm account-more" data-profile-more hidden>
+          查看更多活动
+        </button>
       </section>
 
       <ProfileEditor />
@@ -155,7 +176,9 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
         aria-labelledby="profile-relations-title"
       >
         <div class="panel__head">
-          <h2 class="panel__title" id="profile-relations-title">关注与粉丝</h2>
+          <h2 class="panel__title" id="profile-relations-title">
+            关注与粉丝
+          </h2>
           <form method="dialog">
             <button class="panel__close" aria-label="关闭关注与粉丝">
               <Icon name="close" size={16} />
@@ -163,12 +186,18 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
           </form>
         </div>
         <div class="profile-relations-tabs" aria-label="关系类型">
-          <button type="button" data-relations-tab="following" aria-pressed="true">关注</button>
-          <button type="button" data-relations-tab="followers" aria-pressed="false">粉丝</button>
+          <button type="button" data-relations-tab="following" aria-pressed="true">
+            关注
+          </button>
+          <button type="button" data-relations-tab="followers" aria-pressed="false">
+            粉丝
+          </button>
         </div>
         <div class="panel__body" data-relations-list aria-live="polite"></div>
         <div class="panel__foot">
-          <button class="btn btn--line btn--sm" data-relations-more hidden>查看更多书友</button>
+          <button class="btn btn--line btn--sm" data-relations-more hidden>
+            查看更多书友
+          </button>
         </div>
       </dialog>
     </section>
@@ -179,10 +208,13 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
       <p>{error ? '请稍后重试。' : '用户名可能写错了，或者主页已经搬走。'}</p>
       <a class="btn btn--line" href="/community/">
         回到社区
-        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="btn__arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </section>
   )}
+  <BadgeManager />
   <script>
     import '../../scripts/profile';
   </script>

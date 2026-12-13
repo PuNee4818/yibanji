@@ -7,7 +7,8 @@ import type { Discussion } from '../lib/discussion';
 import { setupRelations } from './profile-relations';
 import { setupProfileEditor } from './profile-editor';
 import { announce } from './site';
-import { levelBadge, type Growth } from '../lib/growth';
+import { levelBadge, appendBadges, type Identity } from '../lib/badges';
+import type { Growth } from '../lib/growth';
 const profile = document.querySelector<HTMLElement>('[data-profile-id]');
 if (profile) {
   const id = profile.dataset.profileId!;
@@ -27,9 +28,18 @@ if (profile) {
   document.addEventListener('growth-updated', (event) => {
     if (!owner) return;
     const progress = (event as CustomEvent<Growth>).detail.progress;
-    profile!.querySelector('[data-profile-level]')!.replaceChildren(levelBadge(progress.level));
+    profile!
+      .querySelector('[data-profile-level] .level-badge')
+      ?.replaceWith(levelBadge(progress.level));
     growthLoaded = false;
     if (!preview && growthPanel.open) void loadGrowth();
+  });
+  document.addEventListener('badges-saved', (event) => {
+    if (!owner) return;
+    const target = profile!.querySelector('[data-profile-level]')!;
+    target.replaceChildren();
+    appendBadges(target, (event as CustomEvent<Identity>).detail);
+    void render();
   });
   function displayMode() {
     ownerActions.hidden = !owner || preview;
@@ -205,21 +215,9 @@ if (profile) {
     try {
       const data = await rpc<{
         progress: { exp: number; level: number };
-        featured: string | null;
-        badges: { id: string; name: string; description: string }[];
       }>('profile_community', { p_user: id, p_page: 0 });
       const growth = document.querySelector('#profile-growth')!;
       growth.replaceChildren(growthCard(data.progress));
-      const wall = document.createElement('div');
-      wall.className = 'badge-wall';
-      for (const b of data.badges) {
-        const span = document.createElement('span');
-        span.title = b.description;
-        span.className = 'badge';
-        span.textContent = (b.id === data.featured ? '★ ' : '') + b.name;
-        wall.append(span);
-      }
-      growth.append(wall);
     } catch {
       growthLoaded = false;
       const growth = document.querySelector('#profile-growth')!;

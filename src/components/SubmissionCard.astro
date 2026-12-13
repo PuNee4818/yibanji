@@ -1,7 +1,12 @@
 ---
-import AuthorBadge from './AuthorBadge.astro';
-import { levelNames, normalizedLevel } from '../lib/growth';
-import { submissionGenres, submissionUrl, isVerse, formatDate, type Submission } from '../lib/submissions';
+import Badges from './Badges.astro';
+import {
+  submissionGenres,
+  submissionUrl,
+  isVerse,
+  formatDate,
+  type Submission,
+} from '../lib/submissions';
 interface Props {
   item: Submission;
 }
@@ -10,11 +15,16 @@ const minutes = Math.max(1, Math.ceil(item.word_count / 450));
 const date = formatDate(item.published_at);
 ---
 
-<article class:list={['work-row', 'submission-card', { 'work-row--verse': isVerse(item.genre) }]} data-submission-id={item.id}>
+<article
+  class:list={['work-row', 'submission-card', { 'work-row--verse': isVerse(item.genre) }]}
+  data-submission-id={item.id}
+>
   <div class="work-row__main">
     <p class="work-row__meta">
       <span class="label">{submissionGenres[item.genre] || '作品'}</span>
-      <span class="label">{item.word_count.toLocaleString()} 字 · 约 {minutes} 分钟</span>
+      <span class="label">
+        {item.word_count.toLocaleString()} 字 · 约 {minutes} 分钟
+      </span>
     </p>
     <h2 class="work-row__title">
       <a href={submissionUrl(item.id)}>{item.title}</a>
@@ -33,13 +43,10 @@ const date = formatDate(item.published_at);
       <a class="work-row__author" href={'/u/' + encodeURIComponent(item.username) + '/'}>
         {item.display_name}
       </a>
-      {item.level && (
-        <span class="level-badge" data-level={normalizedLevel(item.level)}>
-          {levelNames[normalizedLevel(item.level) - 1]}
-        </span>
-      )}
-      {item.author_verified && <AuthorBadge />}
+      <Badges row={item} />
     </div>
-    <span class="work-row__stats">{date} · {item.like_count} 喜欢</span>
+    <span class="work-row__stats">
+      {date} · {item.like_count} 喜欢
+    </span>
   </div>
 </article>

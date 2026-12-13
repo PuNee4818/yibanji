@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog class="panel badge-manager" aria-labelledby="badge-title">
+  <div class="panel__head">
+    <h2 id="badge-title" class="panel__title">
+      管理徽标
+    </h2>
+    <button type="button" class="panel__close" aria-label="关闭徽标面板" data-dialog-close>
+      <Icon name="close" size={20} />
+    </button>
+  </div>
+  <div class="badge-tray">
+    <div class="badge-tray__line">
+      <span class="badge-preview" aria-live="polite"></span>
+      <span data-badge-count></span>
+    </div>
+    <p data-badge-hint>按点选顺序展示在主页和署名旁，再点一次即可取下。</p>
+    <div class="badge-filters" role="group" aria-label="筛选徽标">
+      <button data-filter="all" aria-pressed="true">
+        全部
+      </button>
+      <button data-filter="owned" aria-pressed="false">
+        已获得
+      </button>
+      <button data-filter="locked" aria-pressed="false">
+        待解锁
+      </button>
+    </div>
+  </div>
+  <div class="panel__body" id="achievement-wall"></div>
+  <div class="panel__foot">
+    <span class="badge-feedback" role="status"></span>
+    <button class="btn btn--line btn--sm" data-badge-retry hidden>
+      重试
+    </button>
+    <button class="btn btn--primary btn--sm" data-badge-save disabled>
+      保存展示
+    </button>
+    <a class="btn btn--primary btn--sm" href="/auth/?next=/me/rewards/" data-badge-login hidden>
+      登录后设置
+    </a>
+  </div>
+</dialog>
+<script>
+  import '../scripts/badge-manager';
+</script>

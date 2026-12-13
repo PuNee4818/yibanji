@@ -1,5 +1,4 @@
-import { authorBadge } from '../lib/author';
-import { levelBadge } from '../lib/growth';
+import { appendBadges } from '../lib/badges';
 import { rpc } from '../lib/supabase';
 import { announce } from './site';
 import { discussionUrl, type Discussion } from '../lib/discussion';
@@ -38,8 +37,8 @@ export function discussionCard(
           : new Date(item.created_at).toLocaleDateString('zh-CN');
   const byline = document.createElement('div');
   byline.className = 'discussion-byline';
-  byline.append(author, levelBadge(item.level ?? 1));
-  if (item.author_verified) byline.append(authorBadge());
+  byline.append(author);
+  appendBadges(byline, item);
   meta.append(byline, time);
   card.append(meta);
   const kind = document.createElement('p');

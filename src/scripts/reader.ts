@@ -9,7 +9,8 @@ if (reader) {
   const prose = reader.querySelector<HTMLElement>('.prose')!;
   const bar = document.querySelector<HTMLElement>('[data-reading-progress]')!;
   const toc = document.querySelector<HTMLDetailsElement>('.toc-tree');
-  const small = matchMedia('(max-width:800px)');
+  const small = matchMedia('(max-width:1080px)');
+  let lastScroll = scrollY;
   const headings = Array.from(prose.querySelectorAll<HTMLElement>('h2[id]'));
   const sectionLinks = Array.from(toc?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? []);
   const highlightTocEntry = () => {
@@ -40,6 +41,10 @@ if (reader) {
   function progress() {
     frame = 0;
     const rect = prose.getBoundingClientRect();
+    if (Math.abs(scrollY - lastScroll) > 12 || scrollY < 40) {
+      document.body.classList.toggle('reading-down', small.matches && scrollY > lastScroll && rect.top < 80 && rect.bottom > innerHeight);
+      lastScroll = scrollY;
+    }
     const fraction = Math.max(0, Math.min(1, (innerHeight - rect.top) / Math.max(1, rect.height)));
     bar.style.transform = 'scaleX(' + fraction + ')';
     let current: Element | undefined;

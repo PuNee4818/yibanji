@@ -23,7 +23,7 @@ function apply() {
   );
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', dark ? '#10192b' : '#f7f3ea');
+    ?.setAttribute('content', dark ? '#151413' : '#f7f0df');
   document
     .querySelector('#theme-toggle')
     ?.setAttribute('aria-label', dark ? '切换到日间模式' : '切换到夜间模式');

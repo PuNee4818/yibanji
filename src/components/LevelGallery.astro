@@ -1,24 +1,25 @@
 ---
+import Badges from './Badges.astro';
 import { levelNames, levelThresholds, levelDescriptions } from '../lib/growth';
 ---
 
 <section class="level-gallery" aria-labelledby="level-gallery-title">
   <div class="section-bar">
     <span class="label">等级</span>
-    <h2 id="level-gallery-title" class="section-bar__title">从初识，到常来</h2>
+    <h2 id="level-gallery-title" class="section-bar__title">
+      从初识，到常来
+    </h2>
     <span class="label">点选预览</span>
   </div>
   <div class="level-choices" aria-label="预览等级">
-    {levelNames.map((name, index) => (
+    {levelNames.map((_, index) => (
       <button
         type="button"
         class="level-choice"
         data-level-preview={index + 1}
         aria-pressed={index === 0 ? 'true' : 'false'}
       >
-        <span class="level-badge" data-level={index + 1}>
-          {['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ'][index]} {name}
-        </span>
+        <Badges row={{ level: index + 1 }} />
         <small>{levelThresholds[index]} 墨迹起</small>
       </button>
     ))}
@@ -28,7 +29,7 @@ import { levelNames, levelThresholds, levelDescriptions } from '../lib/growth';
     <div class="level-example__line">
       <span>一位书友</span>
       <span data-level-example>
-        <span class="level-badge" data-level="1">Ⅰ 初识</span>
+        <Badges row={{ level: 1 }} />
       </span>
     </div>
     <p data-level-description>{levelDescriptions[0]}</p>
@@ -36,7 +37,8 @@ import { levelNames, levelThresholds, levelDescriptions } from '../lib/growth';
   </div>
 </section>
 <script>
-  import { levelBadge, levelDescriptions } from '../lib/growth';
+  import { levelBadge } from '../lib/badges';
+  import { levelDescriptions } from '../lib/growth';
   document.querySelectorAll<HTMLElement>('.level-gallery').forEach((gallery) => {
     gallery.querySelectorAll<HTMLButtonElement>('[data-level-preview]').forEach((button) => {
       button.addEventListener('click', () => {

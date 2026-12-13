@@ -1,6 +1,5 @@
 import { rpc, getCurrentUser } from '../lib/supabase';
-import { authorBadge } from '../lib/author';
-import { levelBadge } from '../lib/growth';
+import { appendBadges } from '../lib/badges';
 import { submissionUrl, type Submission } from '../lib/submissions';
 import { submissionCard, emptySubmissions, el, link } from './submission-ui';
 const form = document.querySelector<HTMLFormElement>('#submission-filters')!;
@@ -190,8 +189,7 @@ async function highlights() {
       identity.append(
         link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/', 'spotlight__author'),
       );
-      if (item.level) identity.append(levelBadge(item.level));
-      if (item.author_verified) identity.append(authorBadge());
+      appendBadges(identity, item);
       const title = el('h3', '', 'spotlight__title');
       title.append(link(item.title, submissionUrl(item.id)));
       const stats = [

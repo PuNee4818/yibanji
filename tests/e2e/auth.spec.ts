@@ -28,11 +28,10 @@ test('real login, profile edit, public profile and logout', async ({ page }) => 
     await page.goto('/me/rewards/');
     await expectLive(page.locator('#reward-summary')).toContainText('1 枚臭鸡蛋');
     await expectLive(page.locator('#ledger-list')).toContainText('每日签到');
-    const badge = page
-      .locator('.task-card')
-      .filter({ has: page.getByRole('heading', { name: '初次赴约', exact: true }) });
-    await badge.getByRole('button', { name: '展示这枚勋章' }).click();
-    await expectLive(badge.getByRole('button', { name: '正在展示 · 取消' })).toBeVisible();
+    await page.locator('[data-manage-badges]').click();
+    await page.locator('[data-choice="first_checkin"]').click();
+    await page.locator('[data-badge-save]').click();
+    await expectLive(page.locator('.badge-manager')).not.toBeVisible();
     await page.goto('/notifications/');
     await expectLive(page.locator('#notification-list')).toContainText('初次赴约');
     await page.getByRole('button', { name: '全部标为已读' }).click();
@@ -43,7 +42,7 @@ test('real login, profile edit, public profile and logout', async ({ page }) => 
     ).toBeVisible();
     await expectLive(page.locator('#main')).not.toContainText(user.email);
     await page.locator('.profile-growth-panel summary').click();
-    await expectLive(page.locator('.badge-wall')).toContainText('★ 初次赴约');
+    await expectLive(page.locator('[data-profile-level]')).toContainText('初次赴约');
     await page.locator('.user-menu summary').click();
     await page.getByRole('button', { name: '退出登录' }).click();
     await expectLive(page).toHaveURL(/\/$/);
