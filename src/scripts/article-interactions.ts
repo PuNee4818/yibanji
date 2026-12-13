@@ -22,8 +22,13 @@ if (root) {
   const dialog = root.querySelector<HTMLDialogElement>('#egg-dialog')!;
   const form = root.querySelector<HTMLFormElement>('#egg-form')!;
   const localMarked = parseBookmarks(readStorage('yb_favs')).includes(id);
-  bookmark.setAttribute('aria-pressed', String(localMarked));
-  bookmark.querySelector('[data-action-label]')!.textContent = localMarked ? '已收藏' : '收藏';
+  function showBookmark(marked: boolean) {
+    const label = marked ? '已收藏' : '收藏';
+    bookmark.setAttribute('aria-pressed', String(marked));
+    bookmark.setAttribute('aria-label', label);
+    bookmark.querySelector('[data-action-label]')!.textContent = label;
+  }
+  showBookmark(localMarked);
   const user = await getCurrentUser();
   let context: Context | undefined;
   async function refresh() {
@@ -32,8 +37,7 @@ if (root) {
     like.setAttribute('aria-pressed', String(context.liked));
     like.querySelector('[data-action-label]')!.textContent = context.liked ? '已点赞' : '点赞';
     const marked = user ? context.bookmarked : parseBookmarks(readStorage('yb_favs')).includes(id);
-    bookmark.setAttribute('aria-pressed', String(marked));
-    bookmark.querySelector('[data-action-label]')!.textContent = marked ? '已收藏' : '收藏';
+    showBookmark(marked);
     const stats = root!.querySelector('[data-article-stats]')!;
     stats.replaceChildren();
     if (s) {
@@ -79,8 +83,7 @@ if (root) {
         announce('此浏览器无法保存收藏。');
         return;
       }
-      button.setAttribute('aria-pressed', String(!marked));
-      button.querySelector('[data-action-label]')!.textContent = marked ? '收藏' : '已收藏';
+      showBookmark(!marked);
       announce(marked ? '已移除书签。' : '书签已夹好。');
       document.dispatchEvent(new Event('bookmarks-changed'));
       return;

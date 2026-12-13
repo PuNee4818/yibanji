@@ -31,7 +31,7 @@ const posts = stream === 'posts';
     <section class="community-feed" data-community-stream={stream} aria-label={posts ? '讨论' : '文章评论'}>
       <div id="compose" class="composer">
         <a
-          class="composer__guest"
+          class="composer__guest guest-compose"
           data-guest-only
           href={'/auth/?next=' + encodeURIComponent('/community/new/')}
         >
@@ -39,7 +39,7 @@ const posts = stream === 'posts';
           <span class="composer__hint">想说什么？登录后可以发帖</span>
           <span class="composer__go">登录参与</span>
         </a>
-        <a class="composer__entry" href="/community/new/" data-auth-only hidden>
+        <a class="composer__entry compose-entry" href="/community/new/" data-auth-only hidden>
           <span class="composer__glyph" aria-hidden="true"><Icon name="pen" size={16} /></span>
           <span class="composer__hint">写点什么…</span>
           <span class="btn btn--primary btn--sm">发帖</span>

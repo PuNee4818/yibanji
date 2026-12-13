@@ -2,17 +2,68 @@ import { rpc, getCurrentUser } from '../lib/supabase';
 import { listLocalWriting } from '../lib/writing-storage';
 import { submissionUrl, type Submission, type WritingDraft } from '../lib/submissions';
 import { el, link } from './submission-ui';
-const latest = document.querySelector<HTMLElement>('[data-home-submissions]')!;
-void rpc<Submission[]>('submission_feed')
-  .then((rows) => {
-    for (const row of rows.slice(0, 3))
-      latest.append(link(row.title + ' · ' + row.display_name, submissionUrl(row.id)));
-    if (rows.length) {
-      latest.prepend(el('span', '最近发表', 'label'));
-      latest.hidden = false;
-    }
-  })
-  .catch(() => {});
+import { discussionUrl, type Discussion } from '../lib/discussion';
+
+function feedLink(title: string, author: string, href: string) {
+  const a = link('', href);
+  a.append(el('span', title), el('small', author));
+  return a;
+}
+
+async function loadRecent(
+  target: HTMLElement,
+  name: string,
+  empty: string,
+  fetchLinks: () => Promise<HTMLAnchorElement[]>,
+) {
+  target.setAttribute('aria-busy', 'true');
+  try {
+    const links = await fetchLinks();
+    target.replaceChildren(...links);
+    if (!links.length) target.textContent = empty;
+  } catch {
+    const message = el('p', name + '暂时无法加载。', 'recent-error');
+    const retry = el('button', '重试', 'link-btn');
+    retry.type = 'button';
+    retry.onclick = () => {
+      retry.disabled = true;
+      retry.textContent = '正在加载…';
+      void loadRecent(target, name, empty, fetchLinks);
+    };
+    message.append(retry);
+    target.replaceChildren(message);
+  } finally {
+    target.setAttribute('aria-busy', 'false');
+  }
+}
+
+void loadRecent(
+  document.querySelector('[data-home-submissions]')!,
+  '来稿',
+  '还没有新来稿。',
+  async () => {
+    const rows = await rpc<Submission[]>('submission_feed');
+    return rows
+      .slice(0, 3)
+      .map((row) => feedLink(row.title, row.display_name, submissionUrl(row.id)));
+  },
+);
+void loadRecent(
+  document.querySelector('[data-recent-discussions]')!,
+  '最近讨论',
+  '还没有新的讨论，读完一篇来聊两句吧。',
+  async () => {
+    const rows = await rpc<Discussion[]>('community_topics', {
+      p_stream: 'posts',
+      p_tab: 'latest',
+      p_page: 0,
+    });
+    return rows
+      .slice(0, 3)
+      .map((row) => feedLink(row.title || row.content, row.display_name, discussionUrl(row)));
+  },
+);
+
 void getCurrentUser().then(async (user) => {
   const local = listLocalWriting(user?.id || 'guest').filter(
     (row) => row.dirty || !row.draft.revision,

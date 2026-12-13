@@ -10,7 +10,7 @@ import Icon from './Icon.astro';
     <span class="account__chev"><Icon name="chevron" size={13} /></span>
   </summary>
 
-  <div class="account__panel">
+  <nav class="account__panel" aria-label="个人菜单">
     <p class="account__label menu-caption">我的书房</p>
     <p class="meta" data-auth-pending>正在确认登录状态…</p>
     <button type="button" class="link-btn" data-auth-retry hidden>重新确认</button>
@@ -52,5 +52,5 @@ import Icon from './Icon.astro';
         <button class="account__row" data-signout type="button">退出登录</button>
       </div>
     </div>
-  </div>
+  </nav>
 </details>

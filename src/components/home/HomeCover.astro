@@ -1,54 +1,53 @@
 ---
-import { book } from '../../lib/book';
+import { articleUrl, book } from '../../lib/book';
 import CoverPlate from './CoverPlate.astro';
+import Icon from '../Icon.astro';
 
-const authors = new Set(book.articles.map((article) => article.author));
+const paths = book.articles.map((article) => articleUrl(article, article.chapters?.[0]?.index));
+const chapters = [
+  ['preface', '卷首语'],
+  ['selections', '篇目选读'],
+  ['volumes', '九卷目录'],
+  ['notes', '文集之外'],
+];
 ---
 
-<section class="cover" id="cover" data-scene="cover">
-  <div class="shell">
-    <div class="cover__meta">
-      <span class="label">一班文集</span>
-      <span class="label">二〇二六 · 第九卷</span>
-      <span class="label cover__meta-end">
-        {book.categories.length} 卷 · {book.articles.length} 篇 · {authors.size} 人
-      </span>
-      <a class="cover__scroll" href="#preface">
-        <span class="label">向下</span>
-        <span class="cover__scroll-line" aria-hidden="true"></span>
-      </a>
-    </div>
-
-    <div class="cover__stage">
-      <h1 class="cover__title">一班集</h1>
-      <div class="cover__side">
-        <p class="cover__lede">一个班写下的散文、诗歌与小说，收成九卷。</p>
+<section class="cover" id="cover" aria-labelledby="masthead">
+  <div class="cover__stage">
+    <CoverPlate />
+    <div class="shell">
+      <div class="cover__copy">
+        <p class="kicker">管道局中学 · 二〇二一级一班</p>
+        <div class="cover__name">
+          <h1 id="masthead">一班集</h1>
+          <span aria-hidden="true" class="cover__seal">
+            文集
+          </span>
+        </div>
+        <p class="cover__lede">同一间教室，写下不同的世界。</p>
         <div class="cover__actions">
-          <a class="btn btn--primary" href="/catalog/">
-            翻阅目录
-            <span class="btn__arrow" aria-hidden="true">→</span>
+          <a class="read-link" href="/catalog/">
+            翻阅文集 <Icon name="arrow" size={19} />
           </a>
-          <a class="action action--sm" href="/articles/preface2/">
-            从卷首读起
-            <span class="action__arrow" aria-hidden="true">→</span>
+          <a class="shuffle" data-random={JSON.stringify(paths)}>
+            <Icon name="shuffle" size={18} />
+            随机一篇
           </a>
         </div>
+        <div class="resume" data-continue-reading hidden></div>
       </div>
-    </div>
-
-    <figure class="cover__plate" data-reveal="wipe">
-      <div class="cover__art-frame">
-        <CoverPlate />
-      </div>
-      <figcaption class="cover__caption">
-        <span>封面 · 山脊上的日轮</span>
-        <span class="folio">PLATE 01</span>
-      </figcaption>
-    </figure>
-
-    <div class="cover__dedication">
-      <span class="label">题献</span>
-      <p>此书献给中国石油天然气管道局中学<br />高中部二〇二一级一班全体师生</p>
     </div>
   </div>
+  <nav class="shell issue-index" aria-label="首页章节">
+    <a class="issue-index__start" href="#preface">
+      <Icon name="arrow" size={19} />
+      向下翻阅
+    </a>
+    {chapters.map(([id, title], index) => (
+      <a href={'#' + id}>
+        <small>0{index + 1}</small>
+        {title}
+      </a>
+    ))}
+  </nav>
 </section>

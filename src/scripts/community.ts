@@ -211,34 +211,6 @@ async function initializeCommunity() {
       highlights.append(note);
     }
   }
-  const recent = document.querySelector('[data-recent-discussions]');
-  if (recent) {
-    try {
-      const rows = await rpc<Discussion[]>('community_topics', {
-        p_stream: 'posts',
-        p_tab: 'latest',
-        p_page: 0,
-      });
-      recent.replaceChildren();
-      recent.setAttribute('aria-busy', 'false');
-      for (const row of rows.slice(0, 3))
-        recent.append(discussionCard(row, user?.id, async () => location.reload()));
-      if (!rows.length) recent.textContent = '还没有新的讨论，读完一篇来聊两句吧。';
-    } catch {
-      recent.replaceChildren();
-      recent.setAttribute('aria-busy', 'false');
-      const note = document.createElement('p');
-      note.className = 'recent-error';
-      note.textContent = '最近讨论暂时无法加载。';
-      const retry = document.createElement('button');
-      retry.type = 'button';
-      retry.className = 'link-btn';
-      retry.textContent = '重试';
-      retry.addEventListener('click', () => location.reload());
-      note.append(retry);
-      recent.append(note);
-    }
-  }
   const post = document.querySelector<HTMLElement>('[data-post-id]');
   if (post) {
     const id = post.dataset.postId!;
@@ -266,10 +238,8 @@ async function initializeCommunity() {
     if (user) void rpc('visit_community', { p_post: id }).catch(() => {});
   }
 }
-// This module is also used on the homepage. A slow discussion request must not
-// hold up its sibling modules (continue reading, bookmarks, and navigation).
 void initializeCommunity().catch(() => {
-  document.querySelectorAll('[data-feed-description],[data-recent-discussions]').forEach((node) => {
+  document.querySelectorAll('[data-feed-description]').forEach((node) => {
     node.textContent = '讨论暂时无法加载，请刷新重试。';
   });
 });

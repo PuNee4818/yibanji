@@ -4,12 +4,13 @@
 }
 
 .account > summary {
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--rule);
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--blue) 44%, transparent);
   border-radius: var(--r-pill);
   color: var(--ink-2);
   font-size: var(--fs-xs);

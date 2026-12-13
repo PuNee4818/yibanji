@@ -4,9 +4,9 @@ const groups = [
     key: 'theme',
     label: '外观',
     options: [
-      { value: 'light', label: '日' },
-      { value: 'dark', label: '夜' },
-      { value: 'system', label: '系统' },
+      { value: 'light', label: '日间模式' },
+      { value: 'dark', label: '夜间模式' },
+      { value: 'system', label: '跟随系统' },
     ],
   },
   {
@@ -20,12 +20,11 @@ const groups = [
   },
   {
     key: 'size',
-    label: '字号',
-    options: [
-      { value: '17', label: '小' },
-      { value: '19', label: '标准' },
-      { value: '22', label: '大' },
-    ],
+    label: '正文字号',
+    options: Array.from({ length: 9 }, (_, i) => ({
+      value: String(i + 16),
+      label: i + 16 + ' px',
+    })),
   },
   {
     key: 'line',
@@ -69,19 +68,31 @@ const groups = [
   {groups.map((group) => (
     <div class="settings__row">
       <span class="settings__label">{group.label}</span>
-      <div class="seg seg--mini" role="group" aria-label={group.label}>
-        {group.options.map((option) => (
-          <button
-            type="button"
-            data-preference-set={group.key}
-            data-value={option.value}
-            aria-pressed="false"
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      {group.key === 'size' || group.key === 'theme' ? (
+        <div class="select-wrap">
+          <select class="select" aria-label={group.label} data-preference={group.key}>
+            {group.options.map((option) => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <div class="seg seg--mini" role="group" aria-label={group.label}>
+          {group.options.map((option) => (
+            <button
+              type="button"
+              data-preference-set={group.key}
+              data-value={option.value}
+              aria-pressed="false"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   ))}
-  <button type="button" class="settings__reset" data-reset-preferences>恢复默认</button>
+  <button type="button" class="settings__reset" data-reset-preferences>
+    恢复默认
+  </button>
 </div>

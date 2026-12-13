@@ -391,6 +391,7 @@
 }
 
 /* —— 右侧工具条 —— */
+.reader-actions { align-self: stretch; }
 .reader-rail {
   position: sticky;
   top: calc(var(--header-h) + 26px);
@@ -524,6 +525,8 @@
   right: 0;
   bottom: calc(100% + 12px);
   width: min(336px, calc(100vw - 32px));
+  max-height: calc(100dvh - 144px);
+  overflow: auto;
   padding: 16px;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -561,6 +564,13 @@
   font-size: var(--fs-label);
   letter-spacing: 0.1em;
   color: var(--ink-3);
+}
+
+.settings__row .select-wrap { width: min(100%, 146px); }
+.settings__row .select {
+  min-height: 36px;
+  padding-block: 6px;
+  font-size: var(--fs-xs);
 }
 
 .settings__row .seg--mini {
@@ -601,6 +611,9 @@
 }
 
 /* —— 沉浸阅读 —— */
+body.focus-reading .reader-options {
+  bottom: 82px;
+}
 .focus-controls {
   position: fixed;
   left: 50%;
@@ -653,7 +666,8 @@
 body.focus-reading .site-header,
 body.focus-reading .site-footer,
 body.focus-reading .reader-toc,
-body.focus-reading .reader-rail {
+body.focus-reading .reader-rail,
+body.focus-reading .settings-trigger {
   display: none;
 }
 
@@ -760,8 +774,5 @@ body.focus-reading .related {
     border-top: 1px solid var(--rule);
     padding-left: 0;
     text-align: left;
-  }
-  .prose {
-    font-size: calc(var(--reading-size) - 1px);
   }
 }

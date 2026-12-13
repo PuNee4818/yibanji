@@ -21,7 +21,7 @@
     opacity var(--dur-3) var(--ease-out);
 }
 
-#status.is-visible {
+#status:not(:empty) {
   transform: none;
   opacity: 1;
 }

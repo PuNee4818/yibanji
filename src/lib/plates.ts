@@ -111,7 +111,7 @@ const plates: Record<PlateName, string> = {
       <path d="M96 668h608M96 700h430M96 732h520"/>
     </g>`,
 
-  /* 剑道：一线 */
+  /* 剪刀：一线 */
   ladder: `${sky}
     <g stroke="${ink}" stroke-width="2">
       <path d="M180 680 620 120M300 700 700 210"/>
@@ -152,6 +152,6 @@ export const volumePlates: Record<string, PlateName> = {
   志异: 'maze',
   迷梦: 'orbit',
   天外: 'eclipse',
-  剑道: 'ladder',
+  剪刀: 'ladder',
   卷末: 'arc',
 };

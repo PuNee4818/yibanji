@@ -109,31 +109,31 @@ test('hero settles without a reset and static navigation warms HTML without read
   await page.goto('/');
   await page.waitForFunction(() =>
     document
-      .querySelector('.art-leaf')!
+      .querySelector('.cover__copy')!
       .getAnimations()
       .every((a) => a.playState === 'finished'),
   );
-  const bounds = await page.locator('.art-leaf').evaluate((el) => {
+  const bounds = await page.locator('.cover__copy').evaluate((el) => {
     const before = el.getBoundingClientRect();
-    (el as SVGElement).style.animation = 'none';
+    (el as HTMLElement).style.animation = 'none';
     const after = el.getBoundingClientRect();
     return Math.abs(before.x - after.x) + Math.abs(before.y - after.y);
   });
   expect(bounds).toBeLessThan(0.1);
-  const catalog = page.locator('.hero-copy a[href="/catalog/"]');
+  const catalog = page.locator('.cover__copy a[href="/catalog/"]');
   await catalog.focus();
   await expect(page.locator('link[rel="prefetch"][href$="/catalog/"]')).toHaveCount(1);
   expect(views).toEqual([]);
   await catalog.click();
   await expect(page).toHaveURL(/\/catalog\/$/);
   await page.goBack();
-  await expect(page.locator('.hero-copy')).toBeVisible();
+  await expect(page.locator('.cover__copy')).toBeVisible();
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto('/articles/a16/');
   expect(
-    await page.locator('.article-actions').evaluate((el) => el.scrollWidth <= el.clientWidth),
+    await page.locator('.reader-rail').evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
   await expect(
-    page.locator('.article-actions button,[data-pdf-open],.article-actions > a'),
+    page.locator('.reader-rail .rail-btn, .reader-options .settings-trigger'),
   ).toHaveCount(7);
 });

@@ -71,6 +71,7 @@
 }
 
 .volume-block {
+  scroll-margin-top: calc(var(--header-h) + 16px);
   margin-bottom: clamp(40px, 5vw, 72px);
 }
 

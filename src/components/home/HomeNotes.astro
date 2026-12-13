@@ -1,50 +1,63 @@
 ---
+import Icon from '../Icon.astro';
+import { book } from '../../lib/book';
 ---
 
-<section class="notes band--ink" id="notes" data-scene="notes">
-  <div class="shell notes__grid">
-    <div class="notes__lead">
-      <span class="label label--inverse">04 / 文集之外</span>
-      <h2 class="notes__title">读过之后，<br />写点什么。</h2>
-      <p class="notes__lede">自由投稿不设审稿。写下的字，会直接出现在这里。</p>
+<section class="notes" id="notes" aria-labelledby="notes-title">
+  <div class="shell spread notes__grid">
+    <div class="notes__lead" data-reveal>
+      <h2 class="kicker" id="notes-title">
+        文集之外
+      </h2>
+      <p class="notes__title">
+        读完了，
+        <br />
+        也来写一篇。
+      </p>
       <div class="notes__actions">
-        <a class="btn btn--primary" href="/write/">
-          开始写作
-          <span class="btn__arrow" aria-hidden="true">→</span>
+        <a class="read-link" href="/write/">
+          开始写作 <Icon name="pen" size={17} />
         </a>
         <a class="action" href="/submissions/">
-          浏览来稿
-          <span class="action__arrow" aria-hidden="true">→</span>
+          浏览来稿 <Icon class="action__arrow" name="arrow" size={17} />
         </a>
       </div>
-      <div class="notes__resume" data-continue-reading hidden></div>
+      <a class="notes__draft link" data-home-writing-resume hidden>
+        继续未完成的草稿 →
+      </a>
     </div>
 
     <div class="notes__stream">
-      <section class="notes__block" aria-labelledby="latest-writing">
+      <section aria-labelledby="latest-writing">
         <header class="notes__head">
           <h3 id="latest-writing">最近发表</h3>
-          <a class="action action--sm" href="/submissions/">全部</a>
+          <a class="action action--sm" href="/submissions/">
+            全部来稿
+          </a>
         </header>
-        <div class="notes__list" data-home-submissions></div>
-        <a class="notes__draft" data-home-writing-resume hidden>继续未完成的草稿 →</a>
+        <div class="notes__list" data-home-submissions aria-busy="true">
+          <span class="skeleton"></span>
+        </div>
       </section>
-
-      <section class="notes__block" aria-labelledby="latest-talk">
+      <section aria-labelledby="latest-talk">
         <header class="notes__head">
           <h3 id="latest-talk">最近讨论</h3>
-          <a class="action action--sm" href="/community/">进入社区</a>
+          <a class="action action--sm" href="/community/">
+            进入社区
+          </a>
         </header>
-        <div class="recent-grid" data-recent-discussions aria-busy="true">
-          <div class="skeleton"></div>
-          <div class="skeleton"></div>
+        <div class="notes__list" data-recent-discussions aria-busy="true">
+          {Array.from({ length: 3 }, () => (
+            <div class="skeleton"></div>
+          ))}
         </div>
       </section>
     </div>
   </div>
-
   <div class="shell notes__base">
-    <span class="label label--inverse">一班集 · 二〇二六</span>
-    <span class="label label--inverse">读，或者写</span>
+    <p>{book.dedication.join('')}</p>
+    <a href="#cover" class="action">
+      回到封面 <Icon name="arrow-up" size={16} />
+    </a>
   </div>
 </section>

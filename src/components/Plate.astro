@@ -13,7 +13,8 @@ const { name, ratio = 'square', alt, class: className, index } = Astro.props;
 
 <figure
   class:list={['plate', `plate--${ratio}`, className]}
-  role="img"
+  role={alt ? 'img' : undefined}
+  aria-hidden={!alt}
   aria-label={alt}
 >
   <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={plate(name)} />

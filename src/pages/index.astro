@@ -5,50 +5,31 @@ import HomePreface from '../components/home/HomePreface.astro';
 import HomeSelected from '../components/home/HomeSelected.astro';
 import HomeVolumes from '../components/home/HomeVolumes.astro';
 import HomeNotes from '../components/home/HomeNotes.astro';
-
-const acts = [
-  { id: 'cover', label: '封面' },
-  { id: 'preface', label: '卷首' },
-  { id: 'selections', label: '选读' },
-  { id: 'volumes', label: '九卷' },
-  { id: 'notes', label: '之外' },
-];
 ---
 
 <Layout description="一班同学的文集：散文、诗歌与小说，共九卷五十四篇。">
   <div class="home">
     <HomeCover />
+    <section class="bookmarks shell" data-home-bookmarks hidden>
+      <h2 class="label">
+        收藏<span data-home-bookmark-count></span>
+      </h2>
+      <div class="bookmarks__list" data-home-bookmark-list></div>
+      <a class="action action--sm" href="/me/bookmarks/">
+        全部收藏
+        <span class="action__arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </section>
     <HomePreface />
     <HomeSelected />
-
-    <section class="bookmarks" data-home-bookmarks hidden>
-      <div class="shell bookmarks__row">
-        <span class="label">收藏 <span data-home-bookmark-count></span></span>
-        <div class="bookmarks__list" data-home-bookmark-list></div>
-        <a class="action action--sm" href="/me/bookmarks/">
-          全部收藏
-          <span class="action__arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
     <HomeVolumes />
     <HomeNotes />
   </div>
-
-  <nav class="acts" aria-label="首页章节" data-acts>
-    {acts.map(({ id, label }) => (
-      <a href={`#${id}`} data-act={id} aria-current={id === 'cover' ? 'true' : undefined}>
-        <span class="acts__dot" aria-hidden="true"></span>
-        <span class="acts__label">{label}</span>
-      </a>
-    ))}
-  </nav>
-
   <script>
+    import '../scripts/home-motion';
     import '../scripts/home';
     import '../scripts/home-writing';
-    import '../scripts/community';
-    import '../scripts/home-motion';
   </script>
 </Layout>

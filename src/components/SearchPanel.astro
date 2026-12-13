@@ -22,6 +22,7 @@ const prefix = full ? 'search' : 'quick';
         autocomplete="off"
         placeholder="篇名、作者，或记得的一句话"
       />
+      {full && <button class="btn btn--primary btn--sm" type="submit">搜索</button>}
     </div>
     <div class="search-scope">
       <label class="search-scope__item">
