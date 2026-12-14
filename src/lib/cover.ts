@@ -9,6 +9,26 @@ const lower = [
   695,
 ];
 
+export const lineWidth = 0.66;
+
+// Sample the same two cubic outlines as the static print. Every intermediate
+// curve is a linear interpolation between corresponding points on these edges.
+export function section(t: number) {
+  const segment = Math.min(2, Math.floor(t));
+  const u = t - segment;
+  const v = 1 - u;
+  const cubic = (points: number[], axis: number) => {
+    const i = segment * 6 + axis;
+    return (
+      v ** 3 * points[i]! +
+      3 * v * v * u * points[i + 2]! +
+      3 * v * u * u * points[i + 4]! +
+      u ** 3 * points[i + 6]!
+    );
+  };
+  return [cubic(upper, 0), cubic(upper, 1), cubic(lower, 0), cubic(lower, 1)];
+}
+
 function edge(t: number) {
   return upper.map((v, i) => Math.round((v + (lower[i]! - v) * t) * 100) / 100);
 }

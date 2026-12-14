@@ -13,24 +13,17 @@
 @import './ui/dialog.css' layer(components);
 @import './ui/disclosure.css' layer(components);
 @import './ui/feedback.css' layer(components);
-@import './ui/plate.css' layer(components);
 
 @import './site/header.css' layer(layout);
 @import './site/chrome.css' layer(layout);
 @import './site/search.css' layer(components);
 
-@import './pages/home.css' layer(pages);
-@import './pages/catalog.css' layer(pages);
-@import './pages/reader.css' layer(pages);
 @import './pages/community.css' layer(pages);
 @import './pages/submissions.css' layer(pages);
-@import './pages/write.css' layer(pages);
 @import './pages/account.css' layer(pages);
 @import './pages/rewards.css' layer(pages);
-@import './pages/library.css' layer(pages);
 @import './pages/search.css' layer(pages);
 @import './pages/misc.css' layer(pages);
-@import './pages/pdf.css' layer(pages);
 
 @layer base {
   /* 无脚本时也保证内容可见；脚本会加上 .js 再启用入场动画 */

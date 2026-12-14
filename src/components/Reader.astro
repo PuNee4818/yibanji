@@ -5,6 +5,8 @@ import AuthorLink from './AuthorLink.astro';
 import Icon from './Icon.astro';
 import ReaderFrame from './ReaderFrame.astro';
 import Discussion from './Discussion.astro';
+import { illustrations } from '../lib/illustrations';
+import ArticlePlate from './ArticlePlate.astro';
 import Prose from './Prose.astro';
 
 interface Props {
@@ -12,6 +14,7 @@ interface Props {
   chapter?: Chapter;
 }
 const { article, chapter } = Astro.props;
+const art = !chapter || chapter.index === 1 ? illustrations.get(article.id) : undefined;
 const headings = sections(article);
 const category = book.categories.find((c) => c.name === article.category)!;
 const siblings = book.articles.filter((a) => a.category === article.category);
@@ -115,21 +118,26 @@ const words = chapter ? chapter.body.join('').length : article.chars;
     )}
   </nav>
 
-  <header class="article-head">
-    <p class="label">
-      {genreNames[genreOf(article)]}
-      {chapter && ` · 第 ${chapter.index} 章 / 共 ${article.chapters!.length} 章`}
-    </p>
-    <h1>{chapter?.title ?? article.title}</h1>
-    {article.subtitle && <p class="article-subtitle">{article.subtitle}</p>}
-    <div class="article-byline">
-      <AuthorLink name={article.author} badges />
-      <span class="reading-stats">
-        <span>{words.toLocaleString()} 字</span>
-        <span aria-hidden="true">·</span>
-        <span>约 {readingMinutes(words)} 分钟</span>
-      </span>
+  <header class:list={['article-head', { 'article-head--illustrated': art }]}>
+    <div class="article-head__copy">
+      <p class="label">
+        {genreNames[genreOf(article)]}
+        {chapter && ` · 第 ${chapter.index} 章 / 共 ${article.chapters!.length} 章`}
+      </p>
+      <h1 class:list={{ 'article-title--long': (chapter?.title ?? article.title).length > 6 }}>
+        {chapter?.title ?? article.title}
+      </h1>
+      {article.subtitle && <p class="article-subtitle">{article.subtitle}</p>}
+      <div class="article-byline">
+        <AuthorLink name={article.author} badges />
+        <span class="reading-stats">
+          <span>{words.toLocaleString()} 字</span>
+          <span aria-hidden="true">·</span>
+          <span>约 {readingMinutes(words)} 分钟</span>
+        </span>
+      </div>
     </div>
+    {art && <ArticlePlate {...art} title={article.title} />}
   </header>
 
   {!chapter && article.chapters && (

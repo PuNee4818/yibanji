@@ -2,13 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import ArticleList from '../components/ArticleList.astro';
 import Icon from '../components/Icon.astro';
-import { book } from '../lib/book';
+import { book, volumes } from '../lib/book';
 import { genreNames } from '../lib/presentation';
-
-const volumes = book.categories.map((category) => ({
-  ...category,
-  articles: book.articles.filter((article) => article.category === category.name),
-}));
 ---
 
 <Layout title="目录" description="一班集九卷目录：散文、诗歌与小说。">

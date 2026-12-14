@@ -16,8 +16,8 @@ Current checks cover:
 Run before release:
 
 ```bash
-node tools/check-content.js
-node tools/audit-typography.js
+npm run test:content
+npm run audit:typography
 ```
 
 Poetry is intentionally conservative: line-ending punctuation is not automatically inserted into modern free verse. Classical verse is only corrected when the surrounding poem clearly establishes a consistent punctuation pattern.

@@ -17,19 +17,18 @@ function collect(dir) {
   return out;
 }
 
-/** 从 global.css 的 @import 读每个文件所属的层；层不同即允许同名覆盖。 */
-function layers() {
-  const source = fs.readFileSync(path.join(directory, 'global.css'), 'utf8');
-  const map = new Map();
-  for (const [, file, layer] of source.matchAll(/@import\s+'\.\/(.+?)'\s+layer\((\w+)\)/g))
-    map.set(file, layer);
-  return map;
+// Read layer declarations from both the shared sheet and route bundles.
+const styles = collect('');
+const layerOf = new Map();
+for (const file of ['global.css', ...styles]) {
+  const css = fs.readFileSync(path.join(directory, file), 'utf8');
+  for (const [, target, layer] of css.matchAll(/@import\s+['"](.+?)['"]\s+layer\((\w+)\)/g)) {
+    layerOf.set(path.posix.join(path.posix.dirname(file), target), layer);
+  }
 }
-
-const layerOf = layers();
 const crossFile = new Map();
 
-for (const file of collect('')) {
+for (const file of styles) {
   const css = fs.readFileSync(path.join(directory, file), 'utf8');
   const root = postcss.parse(css, { from: file });
   const fileLayer = layerOf.get(file) ?? '(none)';
@@ -38,12 +37,14 @@ for (const file of collect('')) {
     if (rule.parent.type === 'atrule' && /keyframes$/.test(rule.parent.name)) return;
     rules++;
     const parents = [];
+    let layer = fileLayer;
     let parent = rule.parent;
     while (parent && parent.type !== 'root') {
-      if (parent.type === 'atrule') parents.unshift('@' + parent.name + ' ' + parent.params);
+      if (parent.type === 'atrule' && parent.name === 'layer') layer = parent.params;
+      else if (parent.type === 'atrule') parents.unshift('@' + parent.name + ' ' + parent.params);
       parent = parent.parent;
     }
-    const scope = fileLayer + (parents.length ? ' / ' + parents.join(' / ') : '');
+    const scope = layer + (parents.length ? ' / ' + parents.join(' / ') : '');
     // A shared base group followed by disjoint properties is not an override.
     // Detect repeated blocks and repeated selector/property pairs instead.
     const blockKey = scope + ' :: ' + rule.selector;

@@ -10,7 +10,7 @@
 - [Bridget Riley《Fall》，Tate](https://shop.tate.org.uk/bridget-riley-fall-unframed-print/14097.html) 提供了用线距和弯曲表现运动的参考。首屏保留宽阔留白，墨线从左向右穿过整屏，窄屏则排在主操作下方。
 - [Eye 杂志对 Alvin Lustig 封面设计的回顾](https://www.eyemagazine.com/feature/article/born-modern) 提供了用抽象符号概括文学主题的思路。这里选取「不同笔迹汇成一卷」作为母题。
 
-[五十四道墨线](../src/lib/cover.ts) 与 [前后景](../src/components/home/CoverPlate.astro) 以 SVG 绘制。[交互脚本](../src/scripts/cover-motion.ts) 按整页视口计算鼠标位置，跨越封面边界时保留指针状态。墨线在构建时一次生成，前后两层分别用九条色带模拟虚焦。移动鼠标和滚动页面时只变换图层，避免逐帧更新路径。封面离开视口时停止逐帧绘制。日间以米黄纸和炭墨为主，夜间用近黑暖灰和杏橙，阅读正文单独降低亮度。
+[五十四道墨线](../src/lib/cover.ts) 共用两条贝塞尔轮廓。[动态墨线](../src/scripts/home/cover-ink.ts) 将轮廓采样一次，交给 WebGL 2 按指针距离、移动方向和线条所在位置计算起伏与疏密。没有硬件加速时保留 SVG 原稿。[前后景](../src/components/home/CoverPlate.astro) 各用九条色带模拟虚焦，前景先跟随指针，远景稍慢反向移动。[交互脚本](../src/scripts/home/cover-motion.ts) 按整页视口计算鼠标位置，跨越封面边界时保留指针状态。封面离开视口时停止逐帧绘制。日间以米黄纸和炭墨为主，夜间用近黑暖灰和杏橙，阅读正文单独降低亮度。
 
 ## 篇目选读
 
@@ -35,3 +35,4 @@
 - 上线前先应用 [数据库迁移](../supabase/migrations/20261213000100_profile_badges.sql)，再发布前端。迁移会保留旧版已选成就，为已有活动补记八项新成就的进度，补记不重复推送消息。
 - `display_badges` 为 NULL 时自动显示等级和已有认证，空数组表示明确隐藏全部。只有账号本人可以调用 `save_badges` 保存自己的选择。服务端检查数量、重复项、认证和成就归属。撤销认证会同步摘下对应徽标。
 - [浏览器回归](../tests/e2e/badges.spec.ts) 检查署名对齐、空选择和试戴。[账号回归](../tests/e2e/auth.spec.ts) 与 [权限回归](../tests/integration/security.test.mjs) 需要配置测试数据库。
+- [徽标读取与保存](../src/lib/badge-collection.ts) 仅在数据库明确报告缺少 my_badges 函数时，使用旧版个人成就和 select_achievement。旧版支持一枚成就，等级和认证固定。权限错误、断网或超时只展示图鉴和重试入口，不推断拥有状态，不执行写入。

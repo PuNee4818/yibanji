@@ -48,6 +48,8 @@ const catalog = new Map<string, Mark>([
   ['read365', ['岁岁开卷', 3, 'star']],
 ]);
 
+export const badgeIds = Array.from(catalog.keys());
+
 export function badgeInfo(id: string, value = 1) {
   const i = normalizedLevel(value) - 1;
   const mark: Mark | undefined =

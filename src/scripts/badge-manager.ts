@@ -1,20 +1,21 @@
-import { badgeInfo, badgeLimit, displayed, makeBadge, tiers, type Identity } from '../lib/badges';
-import { getCurrentUser, rpc } from '../lib/supabase';
+import {
+  badgeIds,
+  badgeInfo,
+  badgeLimit,
+  displayed,
+  makeBadge,
+  tiers,
+  type Identity,
+} from '../lib/badges';
+import {
+  loadCollection,
+  saveCollection,
+  type Collection,
+  type Achievement,
+} from '../lib/badge-collection';
+import { getCurrentUser } from '../lib/supabase';
 import { announce } from './site';
 
-interface Achievement {
-  id: string;
-  description: string;
-  target: number;
-  progress: number;
-  unlocked_at: string | null;
-  reward_eggs: number;
-  reward_exp: number;
-}
-interface Collection extends Identity {
-  level: number;
-  achievements: Achievement[];
-}
 interface Choice {
   id: string;
   description: string;
@@ -59,6 +60,15 @@ let collection: Collection | null = null;
 let selected: string[] = [];
 let saving = false;
 let request = 0;
+let loading: AbortController | undefined;
+const hint = panel.querySelector<HTMLElement>('[data-badge-hint]')!;
+const tabs = panel.querySelector<HTMLElement>('.badge-filters')!;
+const tray = panel.querySelector<HTMLElement>('.badge-tray__line')!;
+const pinned = (id: string) => collection?.legacy && (id === 'level' || id === 'verified');
+panel.addEventListener('close', () => {
+  request++;
+  loading?.abort();
+});
 
 function filter(value: string) {
   filters.forEach((button) =>
@@ -75,6 +85,10 @@ function update() {
   preview.replaceChildren();
   if (!selected.length) preview.textContent = '不展示徽标';
   for (const id of selected) {
+    if (pinned(id)) {
+      preview.append(makeBadge(id, collection?.level));
+      continue;
+    }
     const button = document.createElement('button');
     button.append(makeBadge(id, collection?.level));
     button.setAttribute('aria-label', '取下' + button.textContent);
@@ -87,18 +101,21 @@ function update() {
     });
     preview.append(button);
   }
-  panel.querySelector('[data-badge-count]')!.textContent = selected.length + ' / ' + badgeLimit;
+  const limit = collection?.legacy ? 2 + Number(!!collection.author_verified) : badgeLimit;
+  panel.querySelector('[data-badge-count]')!.textContent = selected.length + ' / ' + limit;
   wall.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((button) => {
     const active = selected.includes(button.dataset.choice!);
     button.setAttribute('aria-pressed', String(active));
     button.querySelector('b')!.textContent = active ? '✓' : '＋';
   });
   save.disabled = !collection || selected.join() === displayed(collection).join();
-  message.textContent = selected.length === badgeLimit ? '已满，取下一枚即可更换。' : '';
+  message.textContent =
+    !collection?.legacy && selected.length === badgeLimit ? '已满，取下一枚即可更换。' : '';
 }
 function toggle(id: string) {
   if (saving) return;
   if (selected.includes(id)) selected = selected.filter((item) => item !== id);
+  else if (collection?.legacy) selected = [...selected.filter(pinned), id];
   else if (selected.length < badgeLimit) selected.push(id);
   else {
     message.textContent = '最多展示三枚，请先取下一枚。';
@@ -116,7 +133,8 @@ function renderChoices(choices: Choice[], level: number) {
   for (const choice of choices.sort((a, b) => Number(b.owned) - Number(a.owned))) {
     const info = badgeInfo(choice.id, level);
     if (!info) continue;
-    const card = document.createElement(choice.owned ? 'button' : 'div');
+    const selectable = choice.owned && !pinned(choice.id);
+    const card = document.createElement(selectable ? 'button' : 'div');
     card.className = 'badge-choice';
     card.dataset.state = choice.owned ? 'owned' : 'locked';
     const line = document.createElement('span');
@@ -125,7 +143,7 @@ function renderChoices(choices: Choice[], level: number) {
     tier.textContent = tiers[info.tier];
     tier.title = '稀有度由低至高 · ' + tiers.join(' / ');
     line.append(makeBadge(choice.id, level), tier);
-    if (choice.owned) {
+    if (selectable) {
       card.dataset.choice = choice.id;
       const mark = document.createElement('b');
       mark.setAttribute('aria-hidden', 'true');
@@ -148,6 +166,12 @@ function renderChoices(choices: Choice[], level: number) {
 async function open() {
   if (saving) return;
   const version = ++request;
+  loading?.abort();
+  loading = new AbortController();
+  const signal = AbortSignal.any([loading.signal, AbortSignal.timeout(9000)]);
+  tabs.hidden = tray.hidden = true;
+  panel.querySelector('#badge-title')!.textContent = '管理徽标';
+  hint.textContent = '';
   collection = null;
   save.disabled = true;
   save.hidden = login.hidden = retry.hidden = true;
@@ -158,28 +182,47 @@ async function open() {
   if (!panel.open) panel.showModal();
   try {
     const user = await getCurrentUser();
-    const data = user ? await rpc<Collection>('my_badges') : null;
+    const data = user ? await loadCollection(user.id, signal) : null;
     if (version !== request || !panel.open) return;
-    if (user && !data) throw new Error('missing profile');
+    tabs.hidden = tray.hidden = false;
     collection = data;
     const level = data?.level ?? 1;
     login.hidden = !!user;
     save.hidden = !user;
     panel.querySelector('#badge-title')!.textContent = user ? '管理徽标' : '试戴徽标';
-    panel.querySelector('[data-badge-hint]')!.textContent = user
-      ? '按点选顺序展示在主页和署名旁，再点一次即可取下。'
-      : '示例收藏，仅供试戴。登录后可管理自己的徽标。';
+    hint.textContent = data?.legacy
+      ? '当前服务仅支持一枚成就徽标。等级与认证固定展示，点选可替换成就。'
+      : user
+        ? '按点选顺序展示在主页和署名旁，再点一次即可取下。'
+        : '示例收藏，仅供试戴。登录后可管理自己的徽标。';
     const options: Choice[] = [
       { id: 'level', description: '等级随墨迹自动更新', owned: true },
-      { id: 'member', description: '加入一班集', owned: true },
+      ...(data?.legacy ? [] : [{ id: 'member', description: '加入一班集', owned: true }]),
       { id: 'verified', description: '由一班集确认作者身份', owned: !!data?.author_verified },
       ...(data ? data.achievements.map(achievement) : samples),
     ];
     selected = displayed(data ?? { level });
     renderChoices(options, level);
-  } catch {
-    if (version !== request) return;
-    wall.textContent = '暂时无法读取你的徽标。';
+  } catch (error) {
+    if (version !== request || !panel.open) return;
+    collection = null;
+    save.hidden = tabs.hidden = tray.hidden = true;
+    hint.textContent = '以下仅为徽标图鉴，重新连接后可查看获得进度和设置展示。';
+    wall.replaceChildren();
+    for (const id of badgeIds) {
+      const item = document.createElement('div');
+      item.className = 'badge-choice';
+      const label = document.createElement('small');
+      label.textContent = tiers[badgeInfo(id)!.tier];
+      item.append(makeBadge(id), label);
+      wall.append(item);
+    }
+    message.textContent = signal.aborted
+      ? '连接超时，请重试。'
+      : error instanceof Error
+        ? error.message
+        : '连接失败，请重试。';
+    login.hidden = !message.textContent.includes('登录');
     retry.hidden = false;
   }
 }
@@ -190,7 +233,7 @@ save.addEventListener('click', async () => {
   close.disabled = true;
   message.textContent = '正在保存…';
   try {
-    const ids = await rpc<string[]>('save_badges', { p_badges: selected });
+    const ids = await saveCollection(collection, selected);
     document.dispatchEvent(
       new CustomEvent<Identity>('badges-saved', {
         detail: {

@@ -1,7 +1,6 @@
-import { submissionGenres, submissionUrl, type Submission } from '../lib/submissions';
-import { searchHits, type SearchArticle } from '../lib/search';
+import { searchHits, type SearchArticle, type Result } from '../lib/search';
 import { parseBookmarks, readStorage, writeStorage } from '../lib/storage';
-import { discussionUrl, type Discussion } from '../lib/discussion';
+import { genreNames, type Genre } from '../lib/presentation';
 let accountBookmarks: string[] | null = null;
 let bookmarkRequest: Promise<void> | undefined;
 function loadBookmarks() {
@@ -36,21 +35,6 @@ function index() {
       throw e;
     }));
 }
-interface Result {
-  key: string;
-  title: string;
-  meta: string;
-  text: string;
-  href: string;
-  preview: string[];
-  articleId?: string;
-}
-const genres: Record<string, string> = {
-  poetry: '诗歌',
-  essay: '散文',
-  story: '短篇小说',
-  novel: '长篇小说',
-};
 function highlight(el: Element, text: string, query: string) {
   const words = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   let position = 0;
@@ -83,9 +67,6 @@ function recentQueries(): string[] {
   } catch {
     return [];
   }
-}
-function pattern(query: string) {
-  return '%' + query.replace(/[\\%_]/g, (c) => '\\' + c) + '%';
 }
 document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) => {
   const form = panel.querySelector<HTMLFormElement>('form')!;
@@ -268,7 +249,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
             ' · ' +
             h.article.category +
             ' · ' +
-            genres[h.article.genre ?? 'essay'] +
+            genreNames[(h.article.genre ?? 'essay') as Genre] +
             ' · ' +
             h.label,
           text: h.snippet,
@@ -285,120 +266,22 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
         if (current()) errors.push('文集暂时无法加载，请重试');
       }
     }
+
     if (source.value !== 'works') {
       try {
-        const { supabase } = await import('../lib/supabase');
+        const { searchRemote } = await import('../lib/search-remote');
         if (!current()) return;
-        const pending: Promise<void>[] = [];
-        const start = remotePage * 20;
-        if (['all', 'submissions'].includes(source.value))
-          pending.push(
-            (async () => {
-              const { data, error } = await supabase
-                .rpc('submission_feed', {
-                  p_query: query,
-                  p_genre: genre.value,
-                  p_page: remotePage,
-                })
-                .abortSignal(signal);
-              if (error) throw new Error('投稿作品暂时不可用');
-              if (!current()) return;
-              remoteMore ||= data.length === 20;
-              for (const row of data as Submission[])
-                results.push({
-                  key: 'submission:' + row.id,
-                  title: row.title,
-                  meta: '投稿 · ' + row.display_name + ' · ' + submissionGenres[row.genre],
-                  text: row.summary,
-                  href: submissionUrl(row.id),
-                  preview: [row.summary],
-                });
-            })(),
-          );
-        if (['all', 'community'].includes(source.value))
-          pending.push(
-            (async () => {
-              const active = await supabase
-                .from('articles')
-                .select('id')
-                .eq('active', true)
-                .abortSignal(signal);
-              if (active.error) throw new Error('社区讨论暂时不可用');
-              const ids = active.data
-                .map((a) => String(a.id))
-                .filter((id) => /^[a-zA-Z0-9_-]+$/.test(id));
-              let req = supabase
-                .from('discussion_items')
-                .select('kind,id,target,content,display_name,username,created_at,title,topic')
-                .eq('status', 'visible')
-                .in('kind', ['article', 'post']);
-              req = ids.length
-                ? req.or('target.is.null,target.in.(' + ids.join(',') + ')')
-                : req.is('target', null);
-              for (const word of query.split(/\s+/)) req = req.ilike('search_text', pattern(word));
-              const { data, error } = await req
-                .order('created_at', { ascending: false })
-                .order('id')
-                .range(start, start + 19)
-                .abortSignal(signal);
-              if (error) throw new Error('社区讨论暂时不可用');
-              if (!current()) return;
-              remoteMore ||= data.length === 20;
-              for (const row of data) {
-                const value = row as Discussion;
-                results.push({
-                  key: row.kind + ':' + row.id,
-                  title:
-                    row.kind === 'post'
-                      ? row.title || row.display_name + '的帖子'
-                      : row.display_name + '的文章评论',
-                  meta: '社区 · ' + new Date(row.created_at).toLocaleDateString('zh-CN'),
-                  text: row.content.slice(0, 160),
-                  href: discussionUrl(value),
-                  preview: [row.content],
-                });
-              }
-            })(),
-          );
-        if (['all', 'people'].includes(source.value))
-          pending.push(
-            (async () => {
-              const output = await Promise.all(
-                ['display_name', 'username'].map((field) =>
-                  supabase
-                    .from('profiles')
-                    .select('username,display_name,bio')
-                    .ilike(field, pattern(query))
-                    .order('username')
-                    .range(start, start + 19)
-                    .abortSignal(signal),
-                ),
-              );
-              if (output.every((r) => r.error)) throw new Error('书友资料暂时不可用');
-              if (!current()) return;
-              for (const r of output) {
-                if (r.error) {
-                  errors.push('部分书友资料暂时不可用');
-                  continue;
-                }
-                remoteMore ||= r.data.length === 20;
-                for (const row of r.data)
-                  results.push({
-                    key: 'person:' + row.username,
-                    title: row.display_name,
-                    meta: '书友 · @' + row.username,
-                    text: row.bio || '这位书友还没有写下简介。',
-                    href: '/u/' + encodeURIComponent(row.username) + '/',
-                    preview: [row.bio || '这位书友还没有写下简介。'],
-                  });
-              }
-            })(),
-          );
-        const settled = await Promise.allSettled(pending);
+        const batch = await searchRemote({
+          source: source.value,
+          query,
+          genre: genre.value,
+          page: remotePage,
+          signal,
+        });
         if (!current()) return;
-        for (const item of settled)
-          if (item.status === 'rejected')
-            errors.push(item.reason instanceof Error ? item.reason.message : '部分来源暂时不可用');
+        results.push(...batch.results);
+        errors.push(...batch.errors);
+        remoteMore = batch.remoteMore;
       } catch {
         if (current()) errors.push('社区来源暂时不可用，文集仍可搜索');
       }
@@ -448,7 +331,11 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
       closePreview();
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (e.target !== input && !(e.target instanceof Element && e.target.matches('.search-result > a'))) return;
+      if (
+        e.target !== input &&
+        !(e.target instanceof Element && e.target.matches('.search-result > a'))
+      )
+        return;
       const links = [...list.querySelectorAll<HTMLAnchorElement>('.search-result > a')];
       const position = links.indexOf(document.activeElement as HTMLAnchorElement);
       const next =

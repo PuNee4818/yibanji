@@ -1,7 +1,5 @@
 ---
-import { book } from '../../lib/book';
-import { volumePlates } from '../../lib/plates';
-import Plate from '../Plate.astro';
+import { articleUrl, book, volumes } from '../../lib/book';
 import Icon from '../Icon.astro';
 ---
 
@@ -12,19 +10,53 @@ import Icon from '../Icon.astro';
       全部 {book.articles.length} 篇 <Icon name="arrow" class="action__arrow" />
     </a>
   </header>
-  <ol class="volumes__list">
-    {book.categories.map((volume, index) => (
-      <li data-reveal>
-        <a class="volume" href={'/catalog/#' + volume.id}>
-          <Plate name={volumePlates[volume.name] ?? 'field'} ratio="square" alt="" />
-          <span>
-            <small>卷{'一二三四五六七八九'[index]}</small>
-            {volume.name}
-          </span>
-          <span>{volume.articles.length} 篇</span>
-          <Icon name="arrow" size={18} />
-        </a>
-      </li>
-    ))}
-  </ol>
+  <div class="shelf" data-reveal>
+    <ol class="shelf__books" id="books">
+      {volumes.map((volume, i) => (
+        <li style={`--cut:${(100 * i) / (volumes.length - 1)}%`}>
+          <a
+            class="volume"
+            href={'/catalog/#' + volume.id}
+            aria-describedby={'preview-' + volume.id}
+          >
+            <span class="volume__face">
+              <span class="volume__number">卷{'一二三四五六七八九'[i]}</span>
+              <span class="volume__title">{volume.name}</span>
+              <span class="volume__count">{volume.articles.length} 篇</span>
+              <span class="volume__landscape" aria-hidden="true"></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="shelf__base" hidden>
+      <div class="shelf__previews">
+        {volumes.map((volume, i) => (
+          <div id={'preview-' + volume.id} class="shelf__preview" hidden={i !== 0}>
+            <a class="shelf__open" href={'/catalog/#' + volume.id}>
+              {volume.name}
+              <Icon name="arrow" size={17} />
+            </a>
+            <div class="shelf__works">
+              {volume.articles.slice(0, 3).map((work) => (
+                <a href={articleUrl(work)}>{work.title}</a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="shelf__controls">
+        <button type="button" data-turn="-1" aria-label="上一卷" aria-controls="books">
+          <Icon name="arrow-left" />
+        </button>
+        <button type="button" data-turn="1" aria-label="下一卷" aria-controls="books">
+          <Icon name="arrow" />
+        </button>
+      </div>
+    </div>
+  </div>
 </section>
+
+<script>
+  import '../../scripts/home/shelf';
+</script>

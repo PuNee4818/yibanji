@@ -16,7 +16,7 @@ test('every generated article and chapter preserves every original paragraph', a
         const doc = new DOMParser().parseFromString(html, 'text/html');
         return {
           body: Array.from(doc.querySelectorAll('.prose > p, .prose > h2')).map(p => p.textContent),
-          notes: Array.from(doc.querySelectorAll('.notes > p')).map(p => p.textContent),
+          notes: Array.from(doc.querySelectorAll('.article-notes > p')).map(p => p.textContent),
           colophon: doc.querySelector('.colophon')?.textContent ?? '',
         };
       }, await response.text());

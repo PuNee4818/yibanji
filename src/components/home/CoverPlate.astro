@@ -1,6 +1,6 @@
 ---
 import { book } from '../../lib/book';
-import { band } from '../../lib/cover';
+import { band, lineWidth } from '../../lib/cover';
 
 const count = book.articles.length;
 let offset = 0;
@@ -10,7 +10,7 @@ const volumes = book.categories.map((volume, i) => {
   return {
     fill: 'var(--print-' + i + ')',
     blur: band(first / count, offset / count),
-    lines: volume.articles.map((_, j) => band((first + j) / count, (first + j + 0.66) / count)),
+    lines: volume.articles.map((_, j) => band((first + j) / count, (first + j + lineWidth) / count)),
   };
 });
 ---
@@ -29,6 +29,7 @@ const volumes = book.categories.map((volume, i) => {
       </svg>
     </div>
     <div class="fold-ink" aria-hidden="true">
+      <canvas hidden data-volumes={volumes.map((v) => v.lines.length).join(',')}></canvas>
       <svg viewBox="-600 0 1500 660">
         {volumes.map((v) => v.lines.map((d) => <path fill={v.fill} {d} />))}
       </svg>

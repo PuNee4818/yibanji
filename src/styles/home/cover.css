@@ -1,0 +1,361 @@
+.cover__stage {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  display: grid;
+  align-items: center;
+  min-height: max(465px, 43.58vw);
+  overflow: clip;
+}
+.cover-plate {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+.cover-engraving {
+  position: relative;
+  aspect-ratio: 1500 / 660;
+  isolation: isolate;
+  --print-0: #252426;
+  --print-1: #313033;
+  --print-2: #434041;
+  --print-3: #544d4b;
+  --print-4: #72625a;
+  --print-5: #926e59;
+  --print-6: #ad7759;
+  --print-7: #cb8356;
+  --print-8: #d5905d;
+  width: 100%;
+  height: auto;
+}
+:root[data-theme='dark'] .cover-engraving {
+  --print-0: #f1dcc1;
+  --print-1: #e5cdb2;
+  --print-2: #ceb59e;
+  --print-3: #c2a086;
+  --print-4: #ac856d;
+  --print-5: #996546;
+  --print-6: #aa5634;
+  --print-7: #b94f23;
+  --print-8: #e56b37;
+}
+.fold-back,
+.fold-ink,
+.fold-front {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 62% 72%;
+}
+.cover-engraving svg {
+  width: 100%;
+  overflow: visible;
+  transform-origin: 62% 72%;
+}
+.fold-ink canvas {
+  position: absolute;
+  inset: -6% -1%;
+  width: 102%;
+  max-width: none;
+  height: 112%;
+}
+.fold-ink canvas[hidden],
+.fold-ink canvas:not([hidden]) + svg {
+  display: none;
+}
+.fold-back svg {
+  transform: translate(4.27%, -1.82%) scale(1.17, 0.83) rotate(6deg);
+  opacity: 0.16;
+  filter: blur(7px);
+}
+.fold-front svg {
+  transform: translate(-4%, 14.85%) scale(1.26, 1.12) rotate(-7deg);
+  opacity: 0.21;
+  filter: blur(13px);
+  mask-image: linear-gradient(95deg, transparent 39%, black 74%);
+}
+.cover__stage .shell {
+  width: 84%;
+}
+.cover__copy {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  padding: 22px 0 102px;
+  color: var(--ink);
+}
+.cover__name {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.11em;
+  font-size: clamp(5.3rem, 9.6vw, 11.8rem);
+  margin: 0.165em 0 0.13em -0.05em;
+}
+.cover h1 {
+  font-size: inherit;
+  line-height: 1.14;
+  letter-spacing: 0.025em;
+  -webkit-text-stroke: 0.005em;
+}
+
+.cover__lede {
+  font: 400 clamp(1.08rem, 1.56vw, 1.8rem)/1.65 var(--serif);
+  letter-spacing: 0.11em;
+}
+.cover__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 2.65vw, 44px);
+  margin-top: var(--link-offset, clamp(30px, 3vw, 54px));
+}
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--link-height, 48px);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  gap: var(--button-gap, 10px);
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    transform 0.35s var(--ease-out);
+}
+.cover .read-link {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.cover .read-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.shuffle svg,
+.issue-index svg {
+  transition: transform 0.45s var(--ease-out);
+}
+.shuffle:hover,
+.issue-index a:hover {
+  color: var(--accent-ink);
+}
+.shuffle:hover svg {
+  transform: rotate(180deg);
+}
+.resume {
+  position: absolute;
+  max-width: 25vw;
+  bottom: 62px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.84rem;
+  width: 100%;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .cover__copy:has(.resume:not([hidden])) {
+    translate: 0 -24px;
+  }
+}
+.resume strong {
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.resume a {
+  border-bottom: 1px solid currentColor;
+}
+.resume .label {
+  color: inherit;
+}
+.issue-index {
+  display: flex;
+  gap: clamp(24px, 4vw, 78px);
+  align-items: center;
+  min-height: clamp(78px, 6.6vw, 110px);
+  border-bottom: 1px solid var(--rule-2);
+}
+.issue-index a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+.issue-index a:first-child {
+  margin-right: auto;
+  color: var(--blue);
+}
+.issue-index svg {
+  transform: rotate(90deg);
+}
+.issue-index a:hover svg {
+  transform: translateY(4px) rotate(90deg);
+}
+.issue-index small {
+  color: var(--accent-ink);
+  font: 500 0.72rem/1.6 var(--sans);
+  letter-spacing: 0.09em;
+}
+
+@media (max-width: 1120px) {
+  .cover__stage .shell {
+    width: var(--column);
+  }
+  .cover__name {
+    font-size: 9.8vw;
+  }
+  .resume {
+    bottom: 70px;
+  }
+  .cover__copy {
+    padding-bottom: 110px;
+  }
+  .cover__stage {
+    min-height: max(420px, 45vw);
+  }
+  .cover__actions {
+    gap: 22px;
+  }
+}
+@media (max-width: 940px) {
+  .cover__actions {
+    gap: 18px;
+  }
+  .shuffle {
+    font-size: 0.86rem;
+  }
+  .cover__name {
+    font-size: 9.2vw;
+  }
+  .cover__lede {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+  }
+  .cover__copy {
+    padding-bottom: 112px;
+  }
+  .resume {
+    bottom: 82px;
+    max-width: 23vw;
+    gap: 6px;
+  }
+  .resume .label {
+    display: none;
+  }
+  .issue-index {
+    gap: 3vw;
+  }
+}
+@media (max-width: 760px) {
+  .cover__stage {
+    display: flex;
+    flex-direction: column-reverse;
+    min-height: 0;
+  }
+  .cover-plate {
+    position: relative;
+    inset: auto;
+    margin-top: 12px;
+    width: 166.6667%;
+    align-self: flex-end;
+  }
+  .cover__copy {
+    padding: clamp(40px, 6.5svh, 72px) 0 12px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .cover__name,
+  .cover .kicker,
+  .cover__actions {
+    justify-content: center;
+  }
+  .cover__name {
+    font-size: clamp(4.7rem, 21.6vw, 7.3rem);
+    margin: 0.22em 0 0.15em;
+  }
+
+  .cover .kicker {
+    gap: 12px;
+    letter-spacing: 0.14em;
+  }
+  .cover .kicker::before,
+  .cover .kicker::after {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .cover__actions {
+    gap: 28px;
+    margin-top: 24px;
+  }
+  .cover__lede {
+    font-size: clamp(0.98rem, 4.2vw, 1.24rem);
+  }
+  .resume {
+    position: static;
+    justify-content: center;
+    margin-top: 17px;
+    max-width: 78vw;
+  }
+  .issue-index {
+    justify-content: space-between;
+    min-height: 85px;
+    gap: 0;
+  }
+  .issue-index a {
+    flex-direction: column;
+    font-size: 0.85rem;
+    gap: 3px;
+    letter-spacing: 0.04em;
+  }
+  .issue-index .issue-index__start {
+    display: none;
+  }
+  .issue-index small {
+    font-size: 0.66rem;
+  }
+}
+@media (max-width: 365px) {
+  .cover__name {
+    font-size: 21vw;
+  }
+  .cover__actions {
+    gap: 16px;
+  }
+  .issue-index a {
+    font-size: 0.77rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold-back,
+  .fold-ink,
+  .fold-front {
+    will-change: transform;
+  }
+  .cover__copy {
+    animation: home-enter 0.84s var(--ease-out);
+  }
+  @supports (animation-timeline: view()) {
+    .cover__stage {
+      view-timeline: --cover block;
+    }
+    .cover-engraving {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-name: cover-exit;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 100%;
+      transform-origin: 65% bottom;
+    }
+  }
+}
+@keyframes cover-exit {
+  to {
+    transform: translateY(4%) scale(1.042);
+  }
+}

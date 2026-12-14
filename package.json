@@ -6,22 +6,23 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "node tools/generate-content.mjs && node tools/generate-pdfs.mjs && astro build",
-    "typecheck": "node tools/generate-content.mjs && astro check",
+    "build": "node tools/build.mjs",
+    "typecheck": "node tools/build.mjs content && astro check",
     "lint": "eslint . --max-warnings 0",
     "test": "node --test tests/unit/*.test.mjs",
-    "test:content": "node tools/check-content.cjs && node tools/content-integrity.mjs",
+    "test:content": "node tools/content-integrity.mjs",
     "test:smoke": "playwright test",
     "check": "npm run build && npm run typecheck && npm run lint && npm run audit:styles && npm test && npm run test:content && npm run test:smoke",
     "preview": "astro preview --host 127.0.0.1 --port 4321 --ignore-lock",
-    "dev": "node tools/generate-content.mjs && astro dev --host 127.0.0.1 --ignore-lock",
+    "dev": "node tools/build.mjs content && astro dev --host 127.0.0.1 --ignore-lock",
     "db:migrate": "node tools/apply-migrations.mjs",
     "test:db": "node --test --test-concurrency=1 tests/integration/*.test.mjs",
     "start": "node dist/server/entry.mjs",
     "admin": "node tools/admin.mjs",
-    "test:deploy": "node tools/build-vercel.mjs && node --test tests/deployment/*.test.mjs",
-    "build:vercel": "node tools/build-vercel.mjs",
-    "pdf": "node tools/generate-pdfs.mjs",
+    "test:deploy": "npm run build:vercel && node --test tests/deployment/*.test.mjs",
+    "build:vercel": "node tools/build.mjs vercel",
+    "pdf": "node tools/build.mjs pdf",
+    "audit:typography": "node tools/audit-typography.mjs",
     "audit:styles": "node tools/audit-styles.mjs"
   },
   "devDependencies": {
@@ -33,22 +34,22 @@
     "eslint": "^9.39.5",
     "eslint-plugin-astro": "^1.7.0",
     "globals": "^17.12.0",
-    "pdfkit": "^0.20.2",
     "postcss": "^8.5.28",
     "prettier": "^3.9.8",
     "prettier-plugin-astro": "^1.0.1",
     "supabase": "^2.117.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0",
-    "undici": "^8.10.2",
-    "vite": "^8.3.0"
+    "undici": "^8.10.2"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.6",
     "@astrojs/vercel": "^11.0.10",
     "@supabase/supabase-js": "^2.116.0",
     "astro": "^7.3.3",
-    "pdfjs-dist": "^6.3.289"
+    "pdfjs-dist": "^6.3.289",
+    "pdfkit": "^0.20.2",
+    "vite": "^8.3.0"
   },
   "type": "module",
   "overrides": {

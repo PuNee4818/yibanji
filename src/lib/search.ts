@@ -66,3 +66,13 @@ export function searchHits(articles: SearchArticle[], query: string): SearchHit[
 export function searchArticles(articles: SearchArticle[], query: string): SearchArticle[] {
   return searchHits(articles, query).map((hit) => hit.article);
 }
+
+export interface Result {
+  key: string;
+  title: string;
+  meta: string;
+  text: string;
+  href: string;
+  preview: string[];
+  articleId?: string;
+}

@@ -36,6 +36,11 @@ interface Book {
 }
 export const book: Book = raw as Book;
 export const articleById = new Map(book.articles.map((article) => [article.id, article]));
+export const volumes = book.categories.map(({ id, name, articles }) => ({
+  id,
+  name,
+  articles: articles.map((key) => articleById.get(key)!),
+}));
 export const articleUrl = (article: Pick<Article, 'id'>, chapter?: number) =>
   `/articles/${article.id}/${chapter ? `${chapter}/` : ''}`;
 export function sections(article: Article) {

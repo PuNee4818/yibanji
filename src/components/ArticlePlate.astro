@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  src: string;
+  alt: string;
+  title: string;
+}
+const { src, alt, title } = Astro.props;
+---
+
+<a class="article-plate" href={src} aria-label={'放大《' + title + '》插图'} aria-haspopup="dialog">
+  <img {src} {alt} width="1100" height="825" />
+  <span>
+    <Icon name="focus" size={18} />
+  </span>
+</a>
+<dialog class="plate-viewer" aria-label={'《' + title + '》插图'}>
+  <img {src} {alt} width="1100" height="825" />
+  <button type="button" data-dialog-close aria-label="关闭插图">
+    <Icon name="close" size={22} />
+  </button>
+</dialog>
+<script is:inline>
+  {
+    const viewer = document.querySelector('.plate-viewer');
+    if (viewer) {
+      document.querySelector('.article-plate')?.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewer.showModal();
+      });
+      viewer.addEventListener('click', (event) => {
+        if (event.target === viewer) viewer.close();
+      });
+    }
+  }
+</script>

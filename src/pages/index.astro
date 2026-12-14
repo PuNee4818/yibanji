@@ -1,4 +1,5 @@
 ---
+import '../styles/pages/home.css';
 import Layout from '../layouts/Layout.astro';
 import HomeCover from '../components/home/HomeCover.astro';
 import HomePreface from '../components/home/HomePreface.astro';
@@ -28,8 +29,8 @@ import HomeNotes from '../components/home/HomeNotes.astro';
     <HomeNotes />
   </div>
   <script>
-    import '../scripts/home-motion';
-    import '../scripts/home';
-    import '../scripts/home-writing';
+    import '../scripts/home/motion';
+    import '../scripts/home/reading';
+    import '../scripts/home/writing';
   </script>
 </Layout>

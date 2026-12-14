@@ -16,13 +16,13 @@ test('issue links, selections and all volumes work in normal document flow', asy
   await page.getByRole('button', { name: '散文', exact: true }).click();
   await expect(page.getByRole('link', { name: '阅读全文' })).toHaveAttribute(
     'href',
-    '/articles/x_gangchengdong/',
+    /^\/articles\/(x_gangchengdong|a03|postscript)\/$/,
   );
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('button', { name: '诗歌', exact: true })).toBeFocused();
   await expect(page.getByRole('link', { name: '阅读全文' })).toHaveAttribute(
     'href',
-    /^\/articles\/(a10|x_wanfangjie)\/$/,
+    /^\/articles\/(a10|a11|a12|x_wanfangjie)\/$/,
   );
   expect(await page.locator('#selections').evaluate((el) => el.clientHeight)).toBe(height);
   await expect(page.locator('.volume')).toHaveCount(9);
@@ -91,4 +91,25 @@ test('unavailable discussions can be retried without losing a selected work', as
     'aria-pressed',
     'true',
   );
+});
+
+test('shelf previews support keys, direct reading and the final volume', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#volumes');
+  const books = page.locator('.volume');
+  const active = page.locator('.shelf__preview:visible');
+  await books.first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(books.nth(1)).toBeFocused();
+  await expect(active).toContainText('管中赋');
+  await page.keyboard.press('ArrowDown');
+  await expect(active.locator('.shelf__works a').first()).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('End');
+  await expect(active).toContainText('后记');
+  await expect(page.getByRole('button', { name: '下一卷' })).toBeDisabled();
+  await page.getByRole('button', { name: '上一卷' }).click();
+  await expect(active.locator('.shelf__open')).toHaveAttribute('href', '/catalog/#c7');
+  await active.locator('.shelf__works a').first().click();
+  await expect(page.locator('h1').first()).toContainText('剪刀');
 });

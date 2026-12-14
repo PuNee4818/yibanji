@@ -1,4 +1,4 @@
-# 篇目选读 · 九幅插画
+# 篇目选读与阅读页插画
 
 这组插图用大面积的纸色、深色油墨与一处柿橙串联。每幅画都从原文中找出两种有联系的形象，让它们共享一条轮廓。例如《港城的冬》以杯沿接海岸，《失望在睡眠中的形状》把被单的褶皱画成浪尖。
 
@@ -18,7 +18,7 @@ Make a single original landscape-format 4:3 editorial print for a Chinese litera
 
 ### [《天花板》](../public/covers/tianhuaban.webp)
 
-Pure nonfigurative book-jacket abstraction on the idea of a ceiling, a system reaching a limit. No real objects at all. The upper third of the image is a huge oppressively heavy, nearly horizontal slab of dense grainy charcoal ink, cropped by the top and sides. Below, a family of fine looping drypoint oscillation curves in midnight indigo builds from the lower left, surging upwards in a single asymmetrical calligraphic current, its tallest crest abruptly compressed flat against the underside of that black mass. One fiercely orange broken, elongated paper shape is caught in the very thin gap. Echoes of the wave diminish into silence, with immense bare cream paper on the right. Abstract tension and restraint, tactile modernist graphic poetry. No diagrams, no axes, no arrows, absolutely no robot, machinery, landscape, architecture, people or recognizable figurative scene.
+Magical realism, a quiet winter morning in an industrial university town after the Silver Rain. Looking from a seventh-floor student dormitory through an old steel casement window at a dark coal train on a long slender concrete viaduct crossing the lower third. A small solitary young adult in a dark sweater, seen from behind at lower left, leans at the sill and looks up. A weathered burnt persimmon enamel mug on the coal-dusted sill. Beyond him a few angular roofs, distant chimney and cold bare branches recede into warm paper fog. One impossible, unforgettable conceit: the charcoal smoke from the little freight train sweeps upward in a large lyrical arc and spreads into a very low flat indigo cloud ceiling overhead; carved OUT OF the underside of this cloud, a clear ivory silhouette of a single modest passenger airplane seen from below, angled as if trying to climb through the paper sky. Let it read instantly as a plane formed by a gap in the ink, with no lettering. One continuous graphic gesture unites the earthly train and the unreachable dream of flight. Poignant stillness, subtle strangeness. Preserve a broad empty light middle sky. Asymmetric diagonals, tactile confident sketch, restrained detail, neither literal photographic illustration nor pure abstract shapes.
 
 ### [《港城的冬》](../public/covers/x_gangchengdong.webp)
 
@@ -51,3 +51,59 @@ A wry, tender contemporary Chinese short story about two eccentric former deskma
 ### [《剪刀》](../public/covers/a35.webp)
 
 A future equatorial sea, frozen except for two weeks each year. A strange still life cropped close, viewed side-on at water level. A slender rusty orange cable swinging in from the upper left lifts a dangling cluster of FOUR old clear glass soda bottles with crown caps from between two slabs of floating ice. The wet bottles tilt and clink together, barely touching the water, glass sketched as expressive delicate broken black lines over pale paper, a little orange sparkle in one bottle. Long thin strings of bubbles, drops and warped reflections. The lower third is a dense flat indigo sea interrupted by jagged ivory ice. No labels, no writing, no logos, no person. Sparse and fresh.
+
+## 新增十幅插画
+
+本组使用内置 imagegen，以下为共用段落和各篇的构图提示词。《管中赋》和九卷长卷均以用户提供的校园实拍为建筑参考。
+
+Make a single original landscape-format 4:3 editorial print for a Chinese literary quarterly, edge to edge. The image is the artwork itself, no framing, no mockup, no words, no type, no marks resembling a signature, no decorative border. Art direction: an understated early modernist literary jacket meets a fast observational drypoint sketch, made as a handmade three-ink silkscreen. Use bold, cut-paper silhouettes interrupted by quiet negative space and a few very finely observed physical details in loose, lively, broken, velvety charcoal-black lines. Allow the contour to drift away from its flat shape. Visible uncoated vanilla paper, granular ink with occasional pinholes, uneven overprinting and delicate patches of halftone only in shadow. Very selective color with one burnt persimmon accent. Flat graphic depth with unexpected scale. Mature, poetic, a little strange. No glossy gradients, digital 3D, generic vector, stock imagery, prettified watercolor, vintage distress overlay, cliché poster layout. Keep key details safe from small crops.
+
+### [《菩萨低眉》](../public/covers/x_pusa.webp)
+
+For a story about the guilt of witnesses. An extraordinarily restrained optical double reading: on the bottom right of a nearly empty warm sheet, two small worn dark river stones set side by side on the bare soil of a northern Chinese town, one single tiny upright burnt-orange glowing incense ember between them. The wiry thread of blue-black smoke drifts to the upper left and becomes the single sweeping downcast eyelid and eyebrow of an enormous imaginary compassionate face in profile, the cheek remaining mostly unprinted. Within the dark lashes are faint small onlookers in silhouette. No literal Buddha statue, halo, religious ornaments or text. An intimate, haunting, sorrowful drypoint.
+
+### [《君应不识我并序》](../public/covers/a11.webp)
+
+A classical Chinese poem of two people becoming strangers. From high above, a single slender black arched bridge crosses diagonally through celadon-grey river mist. On the bridge two tiny travellers in simple historical dress pass back to back, walking away; one carries a single twig of scarlet blossoms. Below, in broken ragged fragments of the ink reflection in water, their two reflections improbably face each other, close enough to almost touch hands. A large stark ivory egret banking across lower left in the foreground partially cuts across the arch. Nothing else. Vast breathing silences. A melancholy optical rhyme, meticulous etching on the bridge rail.
+
+### [《家》](../public/covers/x_jia.webp)
+
+A satirical fable of an uninvited houseguest. Half above and half below the waterline in the Arctic. A little old seagoing wooden boat with a normal domestic room as its cabin and ONE warmly glowing orange rectangular doorway sits on a broken horizontal strip of sea; a tiny incongruous gentleman in a black suit carrying a book stands politely in its doorway. Under the water the immense sweeping shape of a dark midnight-blue dolphin, many times bigger than the vessel, is revealed, its nose almost touching the keel. Make the dolphin's sweeping back curve read also like the shape of a turning book page. A few angular scraps of ivory ice. Flat bold immense inky silhouette, deliciously unsettling scale, no cute cartoon.
+
+### [《长安无恙》](../public/covers/a25.webp)
+
+Tang-dynasty Chang'an after the occupation. In a ruined government hall, a towering charcoal-black wooden apothecary-like cabinet of tiny drawers looms cropped against the LEFT and top edge. The open drawer at its heart emits a long windblown stream of pale narrow bamboo oracle slips, flickering through a shaft of morning light; towards the right those slivers transform into the roofs and crooked eaves of a tiny war-torn ancient Chinese city, spring weeds growing up through split paving. A tiny rust-orange robed scholar, back turned, stands still between the scales. Dramatic raking perspective from floor height. A metaphor for the machine producing false good tidings. No words or symbols on the slips, no dragons, no palace cliché.
+
+### [《哈姆雷特》](../public/covers/a26.webp)
+
+The title is Hamlet but the story is an eerie loop in a present-day Chinese apartment under lockdown. A charcoal sketch, side view, of a solitary youth hunched on a chair at a laptop on an ordinary desk on the far right. The light from the laptop opens out LEFT in a bold enormous ivory trapezoid, as if a projector. The cone of light contains rows of receding empty school desks, each disappearing into falling ash-grey snow. At the last little desk the same tiny hunched silhouette repeats. Dark ink blue room, a single persimmon school notebook at desk edge; a dangling wire loops back to itself. Impossible theatrical forced perspective, quiet dread. No skulls, no renaissance clothes, no typography, no legible screen.
+
+### [《帝国的夕阳》](../public/covers/a31.webp)
+
+Alternate 1880s London, empire in decline. A colossal half disintegrating bronze-orange clock FACE tilted at an oblique angle, suspended low over the Thames instead of the setting sun, its right edge fragmenting into dark tiny iron rivets and disturbed birds. Two long black clock hands with delicate detail, NO numerals. The glassy river below reflects the glowing brass in coarse vertical shards. In immediate foreground at lower left, the dark silhouette of a dockworker in a peaked cap, seen from behind, looking up. Victorian factory chimneys recede in the mist at the bottom, tiny cigar-shaped airships beyond. Dramatic scale, economical abstract geometry, a moment of hush; no ornate steampunk machinery.
+
+### [《日全食》](../public/covers/a33.webp)
+
+A human-built moon far in the future. An almost-black ink sky. In extreme close crop a gigantic imperfect circular satellite masks the light in a total eclipse; a razor-thin crescent of ivory solar corona and a tiny burnt-orange bead of light cut the dark. Just inside its curve tactile sparse panel seams, rivets and hand-etched construction lines make it read as manufactured. A TINY lone white suited astronaut seen from behind floating over it at lower left, a single trailing tether loops weightlessly across the great disc like an umbilical cord, and the narrow atmospheric curve of a pale Earth touching the lower edge. Precise minimalist negative space and majestic silence, like a hand printed 1960s speculative fiction dust jacket, absolutely not a NASA photograph.
+
+### [《孟夏痴梦》](../public/covers/a12.webp)
+
+A hot April. An extreme macro view of a delicately veined, translucent cicada wing, cropped along the left and bottom, its branching graphic veins turn into flowing midnight teal river currents. A tiny bamboo raft with a single standing boatman poles across the wing as if on water. A few floating dandelion seeds become meteors as they drift across the empty upper-right sky. One vermilion cherry blossom clinging to the raft. Alternating intricately hatched and vast flat areas, weightless midsummer reverie. No insect body, no sun.
+
+### [《后记》](../public/covers/postscript.webp)
+
+Poignant final page of a school anthology. Inside an empty northern Chinese high school classroom at dusk. Close-up of a little charcoal gecko splayed flat against the top right of a windowpane, sharply seen from beneath, each delicate toe clinging, tail curling around a patch of blank paper sky. At lower left the corner of a scratched school desk holds an open handmade exercise book. A page is lifting in a draft, its torn outer corner already a small orange paper airplane drifting away over the faint red buildings of the school beyond the glass. Barely suggested distant pairs of students. Intimate framing, large areas of unprinted ivory and one ink-dark window mullion, no writing on the pages.
+
+### [《管中赋》](../public/covers/a03.webp)
+
+Make the actual school in the reference photo the subject, using the distinctive stepped light stone entrance gate, open passage with classrooms visible through, red wings and glass stairwells as architectural reference only. Show an unexpected view of the campus: a small, foreshortened strip of gate and trees along the upper third, and beneath it a much larger dazzling, upside-down reflection in a rain puddle broken into fine ripples. A single vivid scarlet-orange carp swims through that impossible reflected gateway among ink bamboo leaves. One long bicycle shadow crosses the wet ground. Loose rhythmic broken drypoint etching against flat navy and cream planes, poetic and fresh. No school lettering, no sign or watermark.
+
+## 阅读页存稿
+
+[《夜园戏雪》](../public/covers/a09.webp)、[《一念》](../public/covers/a13.webp)、[《人工智能》](../public/covers/a34.webp) 使用原有插画，仅在阅读页展示。
+
+## 九卷书脊长卷
+
+[全景图](../public/covers/volumes.webp) 由内置 imagegen 生成，卷名和篇数由页面排版。
+
+Use the attached school photograph as architecture reference only. Paint an original very wide 3:1 panoramic, continuous endpaper illustration for nine adjacent narrow Chinese literary volumes. This is the art itself edge to edge, not a mockup; no seams, no separate panels, no borders, NO typography or lettering or signage, no logo or watermark. Unify the entire span with a spring wind carrying a long undulating cream sheet torn from a school notebook; it flows rightwards through the hand-drawn city as street, river and then cosmos. A fine art editorial woodcut with spare sweeping brush pen lines and precise drypoint etching in select places. Restrained midcentury modern Chinese silkscreen, only deep petrol indigo / near black, dusty slate, sparse burnt persimmon orange and bone ivory paper. Bold negative space, tactile hand-pulled granular ink, clean flowing silhouettes, small lyrical surprises, irregular broken contours, exciting asymmetrical contrasts of scale. No photography, no stock vector. Across the bottom two thirds ONE connected dreamscape. From left to right: leftmost a cropped large open notebook with curling pages. At about 18 percent from the LEFT place the unmistakable wide rectilinear cream stone school gate from photo, stepped square pylon to right of opening, facade fins, red school buildings, green glass corners rendered in indigo, a tree cropped by left edge; no text on gate. Tiny pairs of laughing classmates walk away to the right. Their loose pages flying up transform into swallows over a river at 38 percent. Midpoint a tiny impossible lone persimmon red door standing on rippling water. To the right an upside-down reflected city and stairs rising into an inky star field that flows toward a small eclipse and lonely crescent edge at 73 percent. Then inky waves with a slender tilted glass soda bottle floating among glints of ice. At extreme right, the vertical edge of an open classroom window with a dark little gecko silhouette clinging to it. Let the horizon blend freely with the elements, surreal but calm like a single sophisticated literary metaphor. Top fifth of the sheet is mostly unprinted warm pale paper. Make distinctive, large, legible forms with closeups and distance, not a collage of little icons. No human portraits. Wide 3:1 landscape format.
