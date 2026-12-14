@@ -5,6 +5,7 @@ test('real aggregated notifications, reporting, admin authorization, moderation 
  const save=(c,args)=>c.rpc('save_discussion',{p_key:randomUUID(),...args});
  try{
   assert.ok((await a.rpc('moderation_queue')).error);assert.ok((await client().rpc('moderation_queue')).error);
+  assert.ok((await a.rpc('admin_workspace')).error);assert.ok((await client().rpc('admin_workspace')).error);
   assert.equal((await a.rpc('account_capabilities')).data.is_admin,false);
   assert.equal((await a.auth.updateUser({data:{is_admin:true}})).error,null);assert.equal((await a.rpc('account_capabilities')).data.is_admin,false);
   sql(`update app_private.account_states set is_admin=true where user_id=${quote(um.id)}`);
@@ -28,11 +29,29 @@ test('real aggregated notifications, reporting, admin authorization, moderation 
   assert.equal((await a.from('reports').select('*').eq('id',report.data)).data.length,0);
   assert.ok((await a.rpc('moderate',{p_kind:'community_post',p_id:id,p_action:'hidden',p_reason:'越权处理不应成功。'})).error);
   assert.ok((await admin.rpc('moderation_queue')).data.some(r=>r.id===report.data));
+  const workspace=async(p_tab,p_query,p_filter='')=>{
+    const result=await admin.rpc('admin_workspace',{p_tab,p_query,p_filter});
+    assert.equal(result.error,null);
+    return result.data;
+  };
+  const users=await workspace('users',ua.id);
+  assert.equal(users.total,1);
+  assert.equal(users.rows[0].post_count,1);
+  assert.equal(users.rows[0].is_admin,false);
+  assert.equal((await workspace('pending',report.data)).rows[0].subject.user_id,ua.id);
+  const verify={p_id:ub.id,p_username:users.rows[0].username,p_verified:true,p_reason:'测试账号认证核验',p_key:randomUUID(),p_author:''};
+  assert.match((await admin.rpc('admin_verify_profile',verify)).error.message,/STALE_PROFILE/);
+  assert.equal((await admin.rpc('admin_verify_profile',{...verify,p_id:ua.id})).error,null);
+  assert.equal((await workspace('users',ua.id,'verified')).total,1);
   assert.equal((await admin.rpc('moderate',{p_kind:'community_post',p_id:id,p_action:'hidden',p_reason:'联调隐藏内容并记录处理。',p_report:report.data})).error,null);
   assert.equal((await client().from('community_posts').select('*').eq('id',id)).data.length,0);
   assert.equal((await client().from('community_post_comments').select('*').eq('post_id',id)).data.length,0);
   assert.deepEqual((await client().rpc('discussion_thread',{p_kind:'post_comment',p_target:id})).data,[]);
   assert.equal((await b.from('reports').select('status').eq('id',report.data).single()).data.status,'resolved');
+  assert.match((await admin.rpc('moderate',{p_kind:'community_post',p_id:id,p_action:'visible',p_reason:'重复处理应该回滚',p_report:report.data})).error.message,/REPORT_ALREADY_RESOLVED/);
+  assert.equal((await workspace('posts',id,'hidden')).total,1);
+  assert.equal((await workspace('resolved',report.data)).rows[0].subject.status,'hidden');
+  assert.equal((await workspace('audit',id)).total,1);
   assert.equal((await admin.rpc('moderate',{p_kind:'community_post',p_id:id,p_action:'visible',p_reason:'联调恢复内容，保留审计记录。'})).error,null);
   assert.equal((await client().from('community_posts').select('*').eq('id',id)).data.length,1);
   assert.equal((await admin.rpc('moderate',{p_kind:'profile',p_id:ub.id,p_action:'suspended',p_reason:'联调暂停账号互动权限。'})).error,null);

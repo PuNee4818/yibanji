@@ -9,11 +9,11 @@ test('catalog signatures link to verified author profiles and preserve unregiste
 }) => {
   test.setTimeout(90000);
   await page.goto('/authors/' + encodeURIComponent('王俊舾') + '/');
-  await expect(page).toHaveURL(/\/u\/wjx_xix\/\?stream=works/);
+  await expect(page).toHaveURL(/\/u\/wjx_xix\/\?stream=catalog/);
   await expect(page.locator('.profile-name .author-badge')).toHaveText('认证作者');
   await expect(page.locator('.profile-name .level-badge')).toBeVisible();
-  await expect(page.locator('.profile-catalog-works')).toContainText('收录于一班集');
-  await page.locator('.profile-catalog-works .article-list li > a').first().click();
+  await expect(page.getByRole('region', { name: '收录于一班集' })).toBeVisible();
+  await page.locator('.profile-titles li > a').first().click();
   await expect(page.locator('.article-head [data-catalog-author] a')).toHaveAttribute(
     'href',
     /\/u\/wjx_xix/,
@@ -22,7 +22,7 @@ test('catalog signatures link to verified author profiles and preserve unregiste
   await expect(page.locator('.article-head .author-badge')).toBeVisible();
   await page.goto('/authors/' + encodeURIComponent('孟祥霖') + '/');
   await expect(page.locator('h1')).toHaveText('孟祥霖');
-  await expect(page.locator('.article-list li').first()).toBeVisible();
+  await expect(page.locator('.work-list li').first()).toBeVisible();
 });
 
 test('submission shares focus, typography, guest library and discovery with catalog reader', async ({

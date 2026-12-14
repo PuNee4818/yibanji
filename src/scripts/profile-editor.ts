@@ -28,13 +28,16 @@ export function setupProfileEditor(root: HTMLElement) {
     try {
       await rpc('save_profile', { p_username: username, p_display_name: name, p_bio: bio });
       if (username !== root.dataset.profileUsername) {
-        location.replace('/u/' + encodeURIComponent(username) + '/');
+        await refreshUser(true);
+        location.replace('/u/' + encodeURIComponent(username) + '/' + location.search);
         return;
       }
       root.dataset.profileName = name;
       root.dataset.profileBio = bio;
       root.querySelector('[data-profile-display-name]')!.textContent = name;
-      root.querySelector('[data-profile-bio-text]')!.textContent = bio || '还没有填写简介。';
+      const biography = root.querySelector<HTMLElement>('[data-profile-bio-text]')!;
+      biography.hidden = !bio;
+      biography.textContent = bio;
       root.querySelector('.profile-avatar')!.textContent = Array.from(name)[0] || '读';
       document.title = name + ' · 一班集';
       dialog.close();

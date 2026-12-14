@@ -1,6 +1,8 @@
 ---
 import Badges from '../../components/Badges.astro';
-import ArticleList from '../../components/ArticleList.astro';
+import ProfileCatalog from '../../components/ProfileCatalog.astro';
+import DialogHeading from '../../components/DialogHeading.astro';
+import '../../styles/pages/profile.css';
 import { book } from '../../lib/book';
 import LevelGallery from '../../components/LevelGallery.astro';
 import BadgeManager from '../../components/BadgeManager.astro';
@@ -17,14 +19,49 @@ const { data: profile, error } = await supabase
   .eq('username', Astro.params.username ?? '')
   .maybeSingle();
 if (!profile) Astro.response.status = error ? 503 : 404;
-const [{ data: progress }, { data: authored }] = profile
+// Count public items with the anonymous server client. No private activity enters the HTML.
+const counts = { count: 'exact', head: true } as const;
+const [progress, authored, works, posts, comments] = profile
   ? await Promise.all([
       supabase.from('user_progress').select('level').eq('user_id', profile.id).maybeSingle(),
-      supabase.from('articles').select('id').eq('source', 'catalog').eq('author_id', profile.id),
+      supabase
+        .from('articles')
+        .select('id')
+        .eq('source', 'catalog')
+        .eq('active', true)
+        .eq('author_id', profile.id),
+      supabase
+        .from('submissions')
+        .select('id', counts)
+        .eq('user_id', profile.id)
+        .eq('status', 'published'),
+      supabase
+        .from('discussion_items')
+        .select('id', counts)
+        .eq('user_id', profile.id)
+        .eq('status', 'visible')
+        .eq('kind', 'post'),
+      supabase
+        .from('discussion_items')
+        .select('id', counts)
+        .eq('user_id', profile.id)
+        .eq('status', 'visible')
+        .in('kind', ['article', 'post_comment']),
     ])
-  : [{ data: null }, { data: [] }];
-const level = progress ? normalizedLevel(progress.level) : null;
-const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id === a.id));
+  : [];
+const level = progress?.data ? normalizedLevel(progress.data.level) : null;
+const catalogWorks = book.articles.filter((a) => authored?.data?.some((row) => row.id === a.id));
+const signatures = [...new Set(catalogWorks.map((a) => a.author))].join('、');
+const streams = [
+  ...(catalogWorks.length || authored?.error
+    ? [{ id: 'catalog', title: '文集', count: authored?.error ? null : catalogWorks.length }]
+    : []),
+  { id: 'works', title: catalogWorks.length ? '来稿' : '作品', count: works?.count },
+  { id: 'posts', title: '帖子', count: posts?.count },
+  { id: 'comments', title: '评论', count: comments?.count },
+];
+const first = streams.find((s) => s.count)?.id ?? 'works';
+const active = streams.find((s) => s.id === Astro.url.searchParams.get('stream'))?.id ?? first;
 ---
 
 <Layout title={profile?.display_name ?? '书友主页'}>
@@ -35,139 +72,170 @@ const catalogWorks = book.articles.filter((a) => authored?.some((row) => row.id 
       data-profile-name={profile.display_name}
       data-profile-username={profile.username}
       data-profile-bio={profile.bio || ''}
+      data-default-stream={first}
     >
       <div class="profile-preview-notice" data-profile-preview-notice hidden role="status">
-        <span>正在预览他人看到的主页。预览中的关注与互动不可用。</span>
-        <button type="button" data-profile-preview-exit>
+        <span>访客视角 · 预览时无法关注或互动</span>
+        <button class="link-btn" type="button" data-profile-preview-exit>
           返回我的视角
         </button>
       </div>
-
-      <header class="profile-hero">
-        <div class="profile-avatar" aria-hidden="true">
-          {Array.from(profile.display_name)[0] || '读'}
-        </div>
-        <div class="profile-identity">
-          <p class="profile-handle">
-            书友 /{' '}
-            <span data-profile-handle title={profile.username}>
-              @{profile.username}
-            </span>
-          </p>
-          <div class="profile-name">
-            <h1 data-profile-display-name>{profile.display_name}</h1>
-            <span data-profile-level>
-              <Badges row={{ ...profile, level }} />
-            </span>
+      <div class="profile-sidebar">
+        <header class="profile-hero">
+          <div class="profile-avatar" aria-hidden="true">
+            {Array.from(profile.display_name)[0] || '读'}
           </div>
-          <p class="profile-bio" data-profile-bio-text>
-            {profile.bio || '还没有填写简介。'}
-          </p>
-          <p class="profile-joined">
-            加入于{' '}
-            {new Date(profile.created_at).toLocaleDateString('zh-CN', {
-              timeZone: 'Asia/Shanghai',
-            })}
-          </p>
-        </div>
-        <div class="profile-owner-actions" data-profile-owner hidden>
-          <button class="btn btn--line btn--sm" data-profile-edit>
-            <Icon name="note" size={15} />
-            编辑资料
-          </button>
-          <button class="btn btn--line btn--sm" data-manage-badges>
-            <Icon name="tag" size={15} /> 管理徽标
-          </button>
-          <button class="btn btn--quiet" data-profile-preview aria-pressed="false">
-            预览他人视角
-          </button>
-        </div>
-        <div class="profile-public-actions" data-profile-public-actions hidden>
-          <button
-            class="btn btn--primary btn--sm"
-            data-follow-user={profile.id}
-            aria-pressed="false"
-            disabled
-          >
-            关注
-          </button>
-          <button class="btn btn--quiet" data-report-profile={profile.id}>
-            举报用户
-          </button>
-        </div>
-      </header>
-
-      <nav class="profile-social" aria-label="社交关系">
-        <button type="button" data-profile-relations="following">
-          <strong data-following-count>{profile.following_count}</strong>
-          <span>关注</span>
-          <Icon name="arrow" size={14} />
-        </button>
-        <button type="button" data-profile-relations="followers">
-          <strong data-follower-count>{profile.follower_count}</strong>
-          <span>粉丝</span>
-          <Icon name="arrow" size={14} />
-        </button>
-      </nav>
-
-      <section class="profile-private" data-profile-private hidden aria-label="我的成长">
-        <details class="profile-growth-panel">
+          <div class="profile-identity">
+            <div class="profile-name">
+              <h1 data-profile-display-name>{profile.display_name}</h1>
+              <span data-profile-level>
+                <Badges row={{ ...profile, level }} />
+              </span>
+            </div>
+            <p class="profile-handle" data-profile-handle>
+              @{profile.username}
+            </p>
+          </div>
+          <div class="profile-about">
+            {signatures && (
+              <p class="profile-signature">
+                <Icon name="pen" size={15} />
+                文集署名 <strong>{signatures}</strong>
+              </p>
+            )}
+            <p class="profile-bio" data-profile-bio-text hidden={!profile.bio}>
+              {profile.bio}
+            </p>
+            <p class="profile-joined">
+              <Icon name="clock" size={14} />
+              <time datetime={profile.created_at}>
+                {new Date(profile.created_at).toLocaleDateString('zh-CN', {
+                  timeZone: 'Asia/Shanghai',
+                  year: 'numeric',
+                  month: 'long',
+                })}
+                加入
+              </time>
+            </p>
+          </div>
+          <nav class="profile-social" aria-label="社交关系">
+            <button type="button" data-profile-relations="following">
+              <strong data-following-count>{profile.following_count}</strong> 关注
+            </button>
+            <button type="button" data-profile-relations="followers">
+              <strong data-follower-count>{profile.follower_count}</strong> 粉丝
+            </button>
+          </nav>
+          <div class="profile-actions">
+            <div data-profile-owner hidden>
+              <button class="btn btn--line btn--sm" data-profile-edit>
+                <Icon name="note" size={16} />
+                编辑资料
+              </button>
+            </div>
+            <div data-profile-public-actions hidden>
+              <button
+                class="btn btn--primary btn--sm"
+                data-follow-user={profile.id}
+                aria-pressed="false"
+                disabled
+              >
+                关注
+              </button>
+            </div>
+            <button
+              class="icon-btn"
+              data-profile-share
+              aria-label="复制主页链接"
+              title="复制主页链接"
+            >
+              <Icon name="share" size={18} />
+            </button>
+            <details class="profile-overflow" data-dismissable data-profile-report hidden>
+              <summary class="icon-btn" aria-label="更多主页操作">
+                •••
+              </summary>
+              <button data-report-profile={profile.id} data-panel-close>
+                举报用户
+              </button>
+            </details>
+          </div>
+        </header>
+        <details class="profile-private" data-profile-private hidden>
           <summary>
-            <span>我的墨迹与成长</span>
-            <small>查看等级与成长记录 · 仅自己可见</small>
+            我的书房 <small>仅自己可见</small>
+            <Icon name="chevron" size={14} />
           </summary>
+          <div class="profile-tools">
+            <a href="/me/writing/" data-profile-write>
+              <Icon name="pen" size={16} />
+              我的创作
+            </a>
+            <button type="button" data-manage-badges>
+              <Icon name="tag" size={16} />
+              管理徽标
+            </button>
+            <button type="button" data-open-growth>
+              <Icon name="book" size={16} />
+              墨迹与成长
+            </button>
+            <button type="button" data-profile-preview>
+              <Icon name="focus" size={16} />
+              访客预览
+            </button>
+          </div>
+        </details>
+      </div>
+
+      <section class="profile-publication" id="profile-activity" aria-label="公开内容">
+        <nav class="profile-streams" aria-label="个人活动类型">
+          {streams.map((s) => (
+            <a
+              href={'?stream=' + s.id}
+              data-profile-stream={s.id}
+              aria-current={active === s.id ? 'page' : undefined}
+            >
+              {s.title}
+              {s.count != null && <span>{s.count}</span>}
+            </a>
+          ))}
+        </nav>
+        {catalogWorks.length > 0 && (
+          <ProfileCatalog articles={catalogWorks} hidden={active !== 'catalog'} />
+        )}
+        {authored?.error && (
+          <div class="profile-catalog-works error-state" hidden={active !== 'catalog'}>
+            文集暂时无法读取。
+            <a href="?stream=catalog" class="link-btn">
+              重新加载
+            </a>
+          </div>
+        )}
+        <div data-profile-activity hidden={active === 'catalog'} aria-live="polite">
+          正在加载公开内容…
+        </div>
+        <template data-profile-empty>
+          <div class="profile-empty">
+            <Icon name="book" size={40} />
+          </div>
+        </template>
+        <button class="btn btn--line btn--sm account-more" data-profile-more hidden>
+          查看更多
+        </button>
+      </section>
+
+      <dialog id="profile-growth-dialog" class="panel" aria-labelledby="growth-title">
+        <DialogHeading id="growth-title" title="我的墨迹与成长" closeLabel="关闭成长记录" />
+        <div class="panel__body">
           <div id="profile-growth" aria-live="polite">
             正在加载墨迹记录…
           </div>
           <LevelGallery />
-          <a class="action action--sm" href="/me/rewards/">
-            查看奖励与任务
-            <span class="action__arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-        </details>
-      </section>
-
-      {catalogWorks.length > 0 && (
-        <section class="profile-catalog-works">
-          <div class="section-bar">
-            <span class="label">文集</span>
-            <h2 class="section-bar__title">收录于一班集</h2>
-            <span class="label">{catalogWorks.length} 篇</span>
-          </div>
-          <ArticleList articles={catalogWorks} />
-        </section>
-      )}
-
-      <section class="profile-publication" id="profile-activity">
-        <div class="section-bar">
-          <span class="label">活动</span>
-          <h2 class="section-bar__title">留在这里的文字</h2>
-          <a class="action action--sm" href="/me/writing/" data-profile-write hidden>
-            我的创作
-            <span class="action__arrow" aria-hidden="true">
-              →
-            </span>
+          <a class="link-btn" href="/me/rewards/">
+            查看奖励与任务 →
           </a>
         </div>
-        <nav class="seg seg--line account-tabs" aria-label="个人活动类型">
-          <a href="?stream=works" data-profile-stream="works">
-            作品
-          </a>
-          <a href="?stream=posts" data-profile-stream="posts" aria-current="page">
-            帖子
-          </a>
-          <a href="?stream=comments" data-profile-stream="comments">
-            评论
-          </a>
-        </nav>
-        <div data-profile-activity>正在加载公开活动…</div>
-        <button class="btn btn--line btn--sm account-more" data-profile-more hidden>
-          查看更多活动
-        </button>
-      </section>
-
+      </dialog>
       <ProfileEditor />
 
       <dialog

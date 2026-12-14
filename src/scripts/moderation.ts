@@ -1,203 +1,247 @@
-import { rpc } from '../lib/supabase';
+import { getCurrentUser, supabase } from '../lib/supabase';
 import { announce } from './site';
-interface Entry {
-  id: string;
-  username?: string;
-  display_name?: string;
-  is_admin?: boolean;
-  kind?: string;
-  content?: string;
-  target_content?: string;
-  status: string;
-  target_kind?: string;
-  target_id?: string;
-  reason?: string;
-  resolution?: string;
+import {
+  select,
+  el,
+  dateTime,
+  filters,
+  hints,
+  label,
+  tabs,
+  type Query,
+  type Tab,
+  type Entry,
+} from './admin/model';
+import { loadRecords, AccessDenied, checkError } from './admin/data';
+import { detail, listRecords } from './admin/records';
+import { prepareDecision, clearDecision } from './admin/decision';
+
+const panel = select('#admin-panel');
+const gate = select('#desk-gate');
+const refresh = select<HTMLButtonElement>('#desk-refresh');
+const retry = select('#desk-retry');
+const list = select('#moderation-list');
+const back = select<HTMLButtonElement>('#desk-back');
+const trail: Query[] = [];
+const message = select('#desk-message');
+const form = select<HTMLFormElement>('#desk-search');
+const input = form.querySelector('input')!;
+const filter = select<HTMLSelectElement>('#desk-filter');
+const order = select<HTMLSelectElement>('#desk-order');
+const pager = select('.desk-pager');
+const prev = select<HTMLButtonElement>('#desk-prev');
+const next = select<HTMLButtonElement>('#desk-next');
+const dialog = select<HTMLDialogElement>('#desk-detail');
+const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-admin-tab]');
+const metrics = document.querySelectorAll<HTMLButtonElement>('[data-metric]');
+let generation = 0,
+  identity: string | undefined,
+  timer: ReturnType<typeof setTimeout>;
+let tab: Tab = 'users',
+  page = 0;
+
+function clearDetails() {
+  if (dialog.open) dialog.close();
+  select('#desk-info').replaceChildren();
+  clearDecision();
 }
-const status = document.querySelector('#admin-status')!;
-const panel = document.querySelector<HTMLElement>('#admin-panel')!;
-try {
-  const cap = await rpc<{ is_admin: boolean } | null>('account_capabilities');
-  if (!cap?.is_admin) {
-    status.textContent = '此页面仅对社区管理员开放。';
-  } else {
-    status.textContent = '管理权限已核验。';
-    panel.hidden = false;
-    let tab = 'pending';
-    let page = 0;
-    const more = document.querySelector<HTMLButtonElement>('#admin-more')!;
-    async function render() {
-      const rows = await rpc<Entry[]>('moderation_queue', { p_tab: tab, p_page: page });
-      const list = document.querySelector('#moderation-list')!;
-      list.replaceChildren();
-      if (!rows.length) list.textContent = '这一页没有待查看的记录。';
-      for (const r of rows) {
-        const card = document.createElement('article');
-        card.className = 'discussion-card';
-        const text = document.createElement('p');
-        text.textContent = r.display_name
-          ? `${r.display_name} · @${r.username} · ${r.id}`
-          : (r.target_content ?? r.content ?? '内容已不存在');
-        const state = document.createElement('p');
-        state.className = 'muted';
-        state.textContent = `状态：${r.status}${r.reason ? ' · 举报原因：' + r.reason : ''}${r.resolution ? ' · 处理说明：' + r.resolution : ''}`;
-        card.append(text, state);
-        if (tab !== 'resolved' && !r.is_admin) {
-          const form = document.createElement('form');
-          form.className = 'form-stack admin-decision';
-          const label = document.createElement('label');
-          label.className = 'field';
-          const caption = document.createElement('span');
-          caption.className = 'field__label';
-          caption.textContent = '处理方式';
-          const select = document.createElement('select');
-          select.className = 'select';
-          const kind =
-            r.target_kind ??
-            (tab === 'users'
-              ? 'profile'
-              : r.kind === 'article'
-                ? 'comment'
-                : r.kind === 'post'
-                  ? 'community_post'
-                  : 'community_post_comment');
-          const choices =
-            kind === 'profile'
-              ? [
-                  ['restricted', '限制互动'],
-                  ['suspended', '暂停账号互动'],
-                  ['normal', '恢复正常'],
-                ]
-              : [
-                  ['hidden', '隐藏内容'],
-                  ['spam', '标记垃圾内容'],
-                  ['visible', '恢复显示'],
-                ];
-          if (r.target_kind) choices.push(['dismiss', '驳回举报']);
-          for (const [value, name] of choices) {
-            const o = document.createElement('option');
-            o.value = value!;
-            o.textContent = name!;
-            select.append(o);
-          }
-          label.append(caption, select);
-          const reason = document.createElement('label');
-          reason.className = 'field';
-          const reasonCaption = document.createElement('span');
-          reasonCaption.className = 'field__label';
-          reasonCaption.textContent = '处理原因';
-          const area = document.createElement('textarea');
-          area.className = 'textarea';
-          reason.append(reasonCaption);
-          area.required = true;
-          area.minLength = 5;
-          area.maxLength = 1000;
-          reason.append(area);
-          const submit = document.createElement('button');
-          submit.textContent = '执行处理';
-          submit.className = 'btn btn--line btn--sm';
-          form.append(label, reason, submit);
-          form.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            submit.disabled = true;
-            try {
-              await rpc('moderate', {
-                p_kind: kind,
-                p_id: r.target_id ?? r.id,
-                p_action: select.value,
-                p_reason: area.value,
-                p_report: r.target_kind ? r.id : null,
-              });
-              await render();
-              announce('处理已记录。');
-            } catch (error) {
-              announce((error as Error).message);
-            } finally {
-              submit.disabled = false;
-            }
-          });
-          card.append(form);
-        }
-        list.append(card);
-      }
-      more.hidden = rows.length < 30;
+select('#desk-close').onclick = clearDetails;
+dialog.addEventListener('close', () => {
+  if (!dialog.open) clearDetails();
+});
+
+function lock(text: string, login = false) {
+  generation++;
+  clearTimeout(timer);
+  identity = undefined;
+  clearDetails();
+  panel.hidden = select('#desk-sync').hidden = true;
+  gate.hidden = false;
+  select('#admin-status').textContent = text;
+  select('#desk-login').hidden = !login;
+  retry.hidden = false;
+  input.value = '';
+  trail.length = 0;
+  back.hidden = true;
+  list.replaceChildren();
+  select('#desk-count').textContent = '';
+  metrics.forEach((b) => (b.querySelector('strong')!.textContent = '—'));
+}
+async function authorize() {
+  lock('正在核验管理权限…');
+  retry.hidden = true;
+  const ticket = generation;
+  try {
+    const user = await getCurrentUser();
+    if (ticket !== generation) return;
+    if (!user) {
+      lock('登录后可核验社区管理权限。', true);
+      return;
     }
-    document.querySelectorAll<HTMLButtonElement>('[data-admin-tab]').forEach((b) =>
-      b.addEventListener('click', () => {
-        tab = b.dataset.adminTab!;
-        page = 0;
-        document
-          .querySelectorAll('[data-admin-tab]')
-          .forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
-        void render().catch((error) => announce((error as Error).message));
-      }),
-    );
-    more.addEventListener('click', () => {
-      page++;
-      void render().catch((error) => announce((error as Error).message));
-    });
-    await render();
-    const form = document.querySelector<HTMLFormElement>('#adjust-form')!;
-    let fingerprint = '';
-    let key = crypto.randomUUID();
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const d = new FormData(form);
-      const payload = {
-        p_user: String(d.get('user')),
-        p_eggs: Number(d.get('eggs')),
-        p_exp: Number(d.get('exp')),
-        p_reason: String(d.get('reason')),
-      };
-      const value = JSON.stringify(payload);
-      if (value !== fingerprint) {
-        key = crypto.randomUUID();
-        fingerprint = value;
-      }
-      const b = form.querySelector('button')!;
-      b.disabled = true;
-      try {
-        await rpc('admin_adjust_economy', { ...payload, p_key: key });
-        form.reset();
-        fingerprint = '';
-        announce('调整已入账并记录审计日志。');
-      } catch (error) {
-        announce((error as Error).message);
-      } finally {
-        b.disabled = false;
-      }
-    });
+    const { data, error } = await supabase.rpc('account_capabilities');
+    if (ticket !== generation) return;
+    checkError(error);
+    if (!data?.is_admin) {
+      lock('此页面仅对社区管理员开放。');
+      return;
+    }
+    identity = user.id;
+    gate.hidden = true;
+    panel.hidden = select('#desk-sync').hidden = false;
+    switchTo('users');
+  } catch (e) {
+    if (ticket === generation) lock((e as Error).message);
   }
-} catch (error) {
-  status.textContent = (error as Error).message;
 }
 
-const verification = document.querySelector<HTMLFormElement>('#author-verification-form');
-let verificationKey = crypto.randomUUID(),
-  verificationPayload = '';
-verification?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const data = new FormData(verification);
-  const payload = {
-    p_username: String(data.get('username')).trim(),
-    p_verified: data.get('verified') === 'true',
-    p_reason: String(data.get('reason')).trim(),
-    p_author: String(data.get('author')),
+function showDetails(r: Entry, legacy: boolean) {
+  const ticket = generation;
+  select('#desk-title').textContent = tabs[tab] + ' · 详情';
+  select('#desk-info').replaceChildren(
+    detail(r, tab, legacy, (to, id) => {
+      trail.push(currentQuery(page));
+      clearDetails();
+      switchTo(to, { query: id }, true);
+    }),
+  );
+  prepareDecision(
+    tab,
+    r,
+    legacy,
+    () => {
+      if (ticket !== generation) return;
+      clearDetails();
+      announce('操作成功，已写入审计记录。');
+      void load(page);
+    },
+    (text) => {
+      if (ticket === generation) lock(text);
+    },
+  );
+  dialog.showModal();
+  dialog.querySelector('.panel__body')!.scrollTop = 0;
+}
+function switchTo(to: Tab, options: Partial<Query> = {}, linked = false) {
+  if (!linked) trail.length = 0;
+  const origin = trail.at(-1);
+  back.hidden = !origin;
+  back.textContent = origin ? '← 返回' + tabs[origin.tab] + '的筛选结果' : '';
+  tab = to;
+  input.value = options.query ?? '';
+  input.placeholder = hints[tab];
+  order.value = options.oldest ? 'old' : 'new';
+  filter.replaceChildren(
+    new Option('全部记录', ''),
+    ...filters[tab].map((f) => new Option(label(f), f)),
+  );
+  filter.value = options.filter ?? '';
+  for (const b of tabButtons) b.setAttribute('aria-pressed', String(b.dataset.adminTab === tab));
+  void load(options.page ?? 0);
+}
+back.onclick = () => {
+  const last = trail.pop();
+  if (last) switchTo(last.tab, last, true);
+};
+function assistance(text: string, title: string, cb: () => void) {
+  const button = el('button', title, 'link-btn');
+  button.onclick = cb;
+  message.replaceChildren(text, button);
+}
+function currentQuery(requested: number): Query {
+  return {
+    tab,
+    page: requested,
+    query: input.value.trim(),
+    filter: filter.value,
+    oldest: order.value === 'old',
   };
-  if (JSON.stringify(payload) !== verificationPayload) {
-    verificationPayload = JSON.stringify(payload);
-    verificationKey = crypto.randomUUID();
-  }
-  const button = verification.querySelector('button')!;
-  button.disabled = true;
-  const status = verification.querySelector('[data-author-verification-status]')!;
+}
+async function load(requested: number) {
+  clearTimeout(timer);
+  if (!identity) return;
+  const state = currentQuery(requested);
+  const ticket = ++generation;
+  pager.hidden = true;
+  refresh.disabled = true;
+  list.replaceChildren();
+  message.textContent = '正在读取记录…';
   try {
-    await rpc('set_author_verification', { ...payload, p_key: verificationKey });
-    status.textContent = '作者认证已更新，公开主页与作品署名同步生效。';
-    verificationKey = crypto.randomUUID();
-  } catch (error) {
-    status.textContent = (error as Error).message;
+    const { rows, total, stats, legacyNext } = await loadRecords(state);
+    if (ticket !== generation) return;
+    const legacy = !stats;
+    const pages = Math.ceil(total / 20);
+    if (!legacy && requested > 0 && requested >= pages) {
+      void load(Math.max(0, pages - 1));
+      return;
+    }
+    page = requested;
+    select('#desk-legacy').hidden = !legacy;
+    select('.desk-metrics').hidden = legacy;
+    select('[data-admin-tab=audit]').hidden = legacy;
+    for (const b of metrics)
+      b.querySelector('strong')!.textContent =
+        stats?.[b.dataset.metric!]?.toLocaleString('zh-CN') ?? '—';
+    select('#desk-time').textContent =
+      '更新于 ' + dateTime(new Date().toISOString()).slice(11) + ' · 北京时间';
+    message.replaceChildren();
+    if (rows.length) list.replaceChildren(listRecords(tab, rows, (r) => showDetails(r, legacy)));
+    else if (state.query || state.filter)
+      assistance('没有匹配记录。', '清空筛选', () => switchTo(tab));
+    else message.textContent = tab === 'pending' ? '暂无待处理举报。' : '暂无记录。';
+    select('#desk-count').textContent = legacy ? `本页匹配 ${total} 条` : `共 ${total} 条`;
+    select('#desk-page').textContent = legacy
+      ? `第 ${page + 1} 页`
+      : `${page + 1} / ${Math.max(1, pages)}`;
+    prev.disabled = page === 0;
+    next.disabled = legacy ? !legacyNext : page + 1 >= pages;
+    pager.hidden = false;
+  } catch (e) {
+    if (ticket !== generation) return;
+    if (e instanceof AccessDenied) {
+      lock(e.message);
+      return;
+    }
+    assistance((e as Error).message, '重试', () => void load(requested));
   } finally {
-    button.disabled = false;
+    if (ticket === generation) refresh.disabled = false;
+  }
+}
+tabButtons.forEach((b) => (b.onclick = () => switchTo(b.dataset.adminTab as Tab)));
+metrics.forEach(
+  (b) =>
+    (b.onclick = () =>
+      b.dataset.metric === 'today'
+        ? switchTo('users', { filter: 'today' })
+        : switchTo(b.dataset.metric as Tab)),
+);
+form.onsubmit = (e) => {
+  e.preventDefault();
+  void load(0);
+};
+input.oninput = (e) => {
+  clearTimeout(timer);
+  generation++;
+  pager.hidden = true;
+  list.replaceChildren();
+  message.textContent = '正在搜索…';
+  if (!(e as InputEvent).isComposing) timer = setTimeout(() => void load(0), 300);
+};
+filter.onchange = order.onchange = () => void load(0);
+select('#desk-clear').onclick = () => switchTo(tab);
+prev.onclick = next.onclick = (e) => {
+  void load(page + (e.currentTarget === prev ? -1 : 1));
+  form.scrollIntoView({ block: 'start' });
+};
+refresh.onclick = () => void load(page);
+retry.onclick = () => void authorize();
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') lock('请重新登录管理员账号。', true);
+  else if (event === 'SIGNED_IN' && identity && session?.user.id !== identity) {
+    lock('当前登录账号已变更，请重新核验。');
   }
 });
+window.addEventListener('pagehide', () => lock('正在核验管理权限…'));
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) void authorize();
+});
+void authorize();

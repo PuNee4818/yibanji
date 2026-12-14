@@ -1,0 +1,56 @@
+---
+import { articleUrl, type Article } from '../lib/book';
+import { selectedWorks } from '../lib/illustrations';
+import { genreOf, genreNames, readingMinutes } from '../lib/presentation';
+import Icon from './Icon.astro';
+
+interface Props {
+  articles: Article[];
+  hidden: boolean;
+}
+const { articles, hidden } = Astro.props;
+// Use the book's existing editorial selection and its original excerpt.
+const pick = selectedWorks().find((p) => articles.some((a) => a.id === p.article.id));
+const list = articles.filter((a) => a !== pick?.article);
+---
+
+<section class="profile-catalog-works" {hidden} aria-label="收录于一班集">
+  {pick && (
+    <a class="profile-pick" href={articleUrl(pick.article)}>
+      <div class="profile-pick-art">
+        <img src={pick.art.src} width="1100" height="825" alt={pick.art.alt} />
+      </div>
+      <div class="profile-pick-copy">
+        <p>
+          文集选读 <span> / </span> {genreNames[pick.genre]}
+        </p>
+        <h2>{pick.article.title}</h2>
+        <p class="profile-excerpt">{pick.excerpt}</p>
+        <span class="profile-read">
+          {pick.opening ? '查看全书' : '阅读全文'} <Icon name="arrow" size={17} />
+        </span>
+      </div>
+    </a>
+  )}
+  {list.length > 0 && (
+    <div class="profile-index">
+      <h2>{pick ? '其他收录篇目' : '收录于一班集'}</h2>
+      <ol class="profile-titles">
+        {list.map((a, i) => (
+          <li>
+            <a href={articleUrl(a)}>
+              <span class="profile-no" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="profile-work-title">{a.title}</span>
+              <span class="profile-work-info">
+                {genreNames[genreOf(a)]} · {readingMinutes(a.chars)} 分钟
+              </span>
+              <Icon name="arrow" size={16} />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</section>

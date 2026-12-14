@@ -26,6 +26,7 @@ export function setupRelations(root: HTMLElement, id: string) {
       target = append ? page + 1 : 0;
     busy = true;
     more.disabled = true;
+    if (!append) more.hidden = true;
     list.setAttribute('aria-busy', 'true');
     list.querySelector('.error-state')?.remove();
     if (!append)
@@ -72,9 +73,14 @@ export function setupRelations(root: HTMLElement, id: string) {
         const detail = document.createElement('span');
         const name = document.createElement('strong');
         name.textContent = person.display_name;
-        const bio = document.createElement('small');
-        bio.textContent = person.bio || '@' + person.username;
-        detail.append(name, bio);
+        const handle = document.createElement('small');
+        handle.textContent = '@' + person.username;
+        detail.append(name, handle);
+        if (person.bio) {
+          const intro = document.createElement('span');
+          intro.textContent = person.bio;
+          detail.append(intro);
+        }
         a.append(avatar, detail);
         list.append(a);
       }

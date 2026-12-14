@@ -12,7 +12,7 @@ const { data } = works.length
   ? await supabase.from('catalog_author_profiles').select('username').eq('name', name).maybeSingle()
   : { data: null };
 if (data?.username)
-  return Astro.redirect('/u/' + encodeURIComponent(data.username) + '/?stream=works');
+  return Astro.redirect('/u/' + encodeURIComponent(data.username) + '/?stream=catalog');
 ---
 
 <Layout title={works.length ? name + '的作品' : '未找到作者'}>
@@ -25,7 +25,9 @@ if (data?.username)
       <h1>{works.length ? name : '未找到这位作者'}</h1>
       {works.length ? (
         <div class="page-head__foot">
-          <p class="lede">收录于文集的 {works.length} 篇文字。作者账号关联后，这里将通往个人主页。</p>
+          <p class="lede">
+            收录于文集的 {works.length} 篇文字。作者账号关联后，这里将通往个人主页。
+          </p>
         </div>
       ) : (
         <p class="lede">回到目录，继续寻找喜欢的文字。</p>

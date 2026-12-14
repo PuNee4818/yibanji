@@ -41,7 +41,11 @@ test('real login, profile edit, public profile and logout', async ({ page }) => 
       page.getByRole('heading', { name: '真实联调书友', exact: true }),
     ).toBeVisible();
     await expectLive(page.locator('#main')).not.toContainText(user.email);
-    await page.locator('.profile-growth-panel summary').click();
+    if (!(await page.locator('[data-open-growth]').isVisible()))
+      await page.locator('[data-profile-private] summary').click();
+    await page.locator('[data-open-growth]').click();
+    await expectLive(page.locator('#profile-growth')).toContainText('墨迹');
+    await page.getByRole('button', { name: '关闭成长记录' }).click();
     await expectLive(page.locator('[data-profile-level]')).toContainText('初次赴约');
     await page.locator('.user-menu summary').click();
     await page.getByRole('button', { name: '退出登录' }).click();

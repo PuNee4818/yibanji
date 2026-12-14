@@ -22,6 +22,15 @@ test('profile owns editing and growth, visitor preview and social lists behave l
     await page.getByRole('button', { name: '继续', exact: true }).click();
     await live(page).toHaveURL(new RegExp('/u/' + own + '/'));
     await live(page.locator('[data-profile-edit]')).toBeVisible();
+    await live(page.locator('.profile-empty a')).toHaveAttribute('href', '/write/');
+    await expect(page.locator('[data-profile-stream="catalog"]')).toHaveCount(0);
+    await page.locator('[data-profile-stream="comments"]').click();
+    await live(page.locator('.profile-empty a')).toHaveAttribute('href', '/catalog/');
+    await page.goBack();
+    await expect(page.locator('[data-profile-stream="works"]')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
     await page.locator('[data-profile-relations="following"]').click();
     await live(page.locator('[data-relations-list] a')).toHaveAttribute(
       'href',
@@ -45,15 +54,20 @@ test('profile owns editing and growth, visitor preview and social lists behave l
       fullPage: true,
       animations: 'disabled',
     });
-    await page.locator('.profile-growth-panel summary').click();
+    if (!(await page.locator('[data-open-growth]').isVisible()))
+      await page.locator('[data-profile-private] summary').click();
+    await page.locator('[data-open-growth]').click();
     await live(page.locator('#profile-growth')).toContainText('墨迹');
     await page.locator('[data-level-preview="6"]').click();
     await expect(page.locator('[data-level-example]')).toContainText('长伴');
+    await page.getByRole('button', { name: '关闭成长记录' }).click();
     await page.locator('[data-profile-preview]').click();
     await expect(page.locator('[data-profile-private]')).toBeHidden();
     await expect(page.locator('[data-profile-edit]')).toBeHidden();
     await expect(page.locator('[data-follow-user]')).toBeDisabled();
     await expect(page.locator('[data-profile-owner]')).toBeHidden();
+    await live(page.locator('.profile-empty')).toContainText('这位书友');
+    await expect(page.locator('.profile-empty a')).toHaveCount(0);
     await expect(page.locator('[data-profile-level] .level-badge')).toBeVisible();
     const viewport = page.viewportSize()!;
     for (const width of [viewport.width, 320]) {
@@ -66,13 +80,13 @@ test('profile owns editing and growth, visitor preview and social lists behave l
         return {
           lines: range.getClientRects().length,
           height: bounds.height,
-          inActionColumn: innerWidth <= 680 || bounds.left >= identity.right,
+          separated: bounds.top >= identity.bottom || bounds.left >= identity.right,
           fitsPage: document.documentElement.scrollWidth <= innerWidth,
         };
       });
       expect(layout.lines).toBe(1);
       expect(layout.height).toBeLessThanOrEqual(56);
-      expect(layout.inActionColumn).toBe(true);
+      expect(layout.separated).toBe(true);
       expect(layout.fitsPage).toBe(true);
     }
     await page.setViewportSize(viewport);
