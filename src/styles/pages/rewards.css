@@ -21,14 +21,6 @@
   margin-top: 34px;
 }
 
-.reward-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-}
-
 /* —— 墨迹总览 —— */
 .growth-card {
   display: grid;

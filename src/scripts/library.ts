@@ -1,6 +1,38 @@
+import { setListQuery } from './list-navigation';
 import { supabase, getCurrentUser } from '../lib/supabase';
 import { announce } from './site';
 import { parseBookmarks, readStorage } from '../lib/storage';
+const filters = document.querySelectorAll<HTMLButtonElement>('[data-source-filter]');
+function restoreSource() {
+  const source = new URLSearchParams(location.search).get('source');
+  const current = source === 'works' || source === 'submissions' ? source : 'all';
+  filters.forEach((b) =>
+    b.setAttribute('aria-pressed', String(current === b.dataset.sourceFilter)),
+  );
+  document.querySelector<HTMLElement>('#collection')!.hidden = current === 'submissions';
+  document.querySelector<HTMLElement>('#submissions')!.hidden = current === 'works';
+}
+filters.forEach((b) =>
+  b.addEventListener('click', () => {
+    const source = b.dataset.sourceFilter!;
+    setListQuery(new URLSearchParams(source === 'all' ? {} : { source }));
+    restoreSource();
+  }),
+);
+window.addEventListener('popstate', restoreSource);
+restoreSource();
+function updateCount() {
+  const count = document.querySelector('[data-book-count]')!;
+  if (!document.querySelector<HTMLElement>('[data-library-loading]')!.hidden) {
+    count.textContent = '';
+    return;
+  }
+  count.textContent = String(
+    document.querySelectorAll(
+      '[data-history-item]:not([hidden]),[data-bookmark-item]:not([hidden])',
+    ).length,
+  );
+}
 function renderLocal() {
   const ids = parseBookmarks(readStorage('yb_favs'));
   let bookmarks = 0,
@@ -87,9 +119,13 @@ try {
     renderLocal();
     loading.hidden = true;
     window.addEventListener('storage', () => {
-      if (document.documentElement.dataset.authState === 'guest') renderLocal();
+      if (document.documentElement.dataset.authState === 'guest') {
+        renderLocal();
+        updateCount();
+      }
     });
   }
+  updateCount();
 } catch {
   loading.textContent = '记录暂时无法读取，请刷新重试。';
 }

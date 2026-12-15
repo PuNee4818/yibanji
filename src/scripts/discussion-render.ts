@@ -76,7 +76,7 @@ export function discussionCard(
     });
     if (item.kind !== 'post') card.append(expand);
   }
-  if (item.target && item.kind !== 'post_comment') {
+  if (item.target && item.kind !== 'post_comment' && !(detailed && item.kind === 'post')) {
     catalog ??= fetch('/article-index.json').then((r) => {
       if (!r.ok) throw new Error('Catalog unavailable');
       return r.json();

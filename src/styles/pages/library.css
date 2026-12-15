@@ -4,15 +4,15 @@
   /* 收藏与阅读记录：两类条目，一条细线。 */
 
   .library-block {
-    margin-top: 30px;
+    margin-top: 10px;
   }
 
   .library-block .work-list {
-    border-top: 1px solid var(--rule);
+    border-top: 0;
   }
 
-  .history-list {
-    border-top: 1px solid var(--rule);
+  .history-list:empty {
+    display: none;
   }
 
   .history-list li {
@@ -45,8 +45,24 @@
     color: var(--ink-3);
   }
 
-  .submission-library {
-    margin-top: 44px;
+  .library-group {
+    margin-top: 28px;
+  }
+  .library-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--fs-sm);
+  }
+  .library-heading h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .library-heading [data-book-count] {
+    font: 400 var(--fs-sm)/1.5 var(--sans);
+    color: var(--ink-3);
+    margin-left: 6px;
   }
 
   .submission-library__state {

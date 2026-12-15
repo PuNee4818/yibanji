@@ -60,6 +60,9 @@
   top: calc(100% + 10px);
   z-index: var(--z-float);
   width: 276px;
+  max-height: calc(100dvh - var(--header-h) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 10px;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -91,6 +94,11 @@
     color var(--dur-2) var(--ease-out);
 }
 
+.account__row[aria-current='page'] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
 .account__row:hover {
   background: var(--surface-2);
   color: var(--ink);

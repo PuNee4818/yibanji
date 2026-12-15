@@ -1,31 +1,28 @@
 ---
+import TaskHeader from '../../components/TaskHeader.astro';
 import Layout from '../../layouts/Layout.astro';
 import { book } from '../../lib/book';
 ---
 
 <Layout title="发布帖子">
   <div class="narrow-page post-editor">
-    <nav class="reader-breadcrumb" aria-label="当前位置">
-      <a href="/community/">社区</a>
-      <span aria-hidden="true">/</span>
-      <span>写帖子</span>
-    </nav>
+    <TaskHeader title="发布帖子">
+      <span slot="title" data-editor-heading>
+        发布帖子
+      </span>
+      <a class="link-btn" href="/community/">
+        ← 返回社区
+      </a>
+    </TaskHeader>
 
-    <header class="page-head">
-      <div class="page-head__meta">
-        <span class="label">书友之间</span>
-        <span class="label">新帖子</span>
-      </div>
-      <h1 data-editor-heading>写一篇帖子</h1>
-      <p class="lede">读书时的发现、一段随想，或者想和大家讨论的问题。</p>
-    </header>
-
-    <div class="missing-page post-editor__guest" data-guest-only>
+    <div class="post-editor__guest empty-state" data-guest-only>
       <h2>登录后即可发帖</h2>
       <p>草稿会保存在这台设备上，登录后可以继续写完并发布。</p>
       <a class="btn btn--primary" href="/auth/?next=/community/new/">
         登录并发帖
-        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="btn__arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </div>
 
@@ -34,11 +31,14 @@ import { book } from '../../lib/book';
         <span class="field__label">帖子标题</span>
         <input
           name="title"
+          aria-label="帖子标题"
           class="input post-editor__title"
           maxlength="80"
           required
+          aria-describedby="title-error"
           placeholder="一句话，说清你想聊什么"
         />
+        <span id="title-error" class="field-error" hidden></span>
       </label>
 
       <div class="post-editor-meta">
@@ -53,39 +53,49 @@ import { book } from '../../lib/book';
             </select>
           </span>
         </label>
-        <div class="reference-field">
-          <label class="field" for="post-article">
-            <span class="field__label">引用作品（可选）</span>
-          </label>
-          <input
-            class="input"
-            type="search"
-            data-reference-search
-            aria-label="查找引用作品"
-            placeholder="输入标题或作者，缩小作品列表"
-          />
-          <span class="select-wrap">
-            <select id="post-article" name="article_id" class="select">
-              <option value="">不引用作品</option>
-              {book.articles.map((a) => (
-                <option value={a.id}>{a.title} · {a.author}</option>
-              ))}
-            </select>
-          </span>
-          <span data-reference-status class="field__hint" role="status"></span>
-        </div>
+        <details class="reference-picker">
+          <summary>
+            引用作品 <span data-reference-label>可选</span>
+          </summary>
+          <div class="reference-field">
+            <label class="field" for="post-article">
+              <span class="sr-only">引用作品（可选）</span>
+            </label>
+            <input
+              class="input"
+              type="search"
+              data-reference-search
+              aria-label="查找引用作品"
+              placeholder="输入标题或作者，缩小作品列表"
+            />
+            <span class="select-wrap">
+              <select id="post-article" name="article_id" class="select">
+                <option value="">不引用作品</option>
+                {book.articles.map((a) => (
+                  <option value={a.id}>
+                    {a.title} · {a.author}
+                  </option>
+                ))}
+              </select>
+            </span>
+            <span data-reference-status class="field__hint" role="status"></span>
+          </div>
+        </details>
       </div>
 
       <label class="field">
         <span class="field__label">帖子正文</span>
         <textarea
           name="content"
+          aria-label="帖子正文"
           class="textarea post-editor__body"
           maxlength="10000"
           required
-          rows="12"
+          aria-describedby="content-error"
+          rows="9"
           placeholder="可以分段慢慢写。发布后仍可编辑，评论会留在这篇帖子下面。"
         ></textarea>
+        <span id="content-error" class="field-error" hidden></span>
       </label>
 
       <div class="composer-foot">
@@ -94,19 +104,32 @@ import { book } from '../../lib/book';
       </div>
 
       <div class="post-editor-actions">
-        <button type="submit" class="btn btn--primary" data-post-submit>发布帖子</button>
-        <button type="button" class="link-btn" data-post-preview aria-expanded="false">
+        <button type="submit" class="btn btn--primary" data-post-submit>
+          发布帖子
+        </button>
+        <button
+          type="button"
+          class="link-btn"
+          data-post-preview
+          aria-expanded="false"
+          aria-controls="post-preview"
+        >
           预览帖子
         </button>
-        <a class="action action--sm" href="/community/">
-          返回社区
-          <span class="action__arrow" aria-hidden="true">→</span>
+        <a class="link-btn" href="/community/guidelines/" target="_blank" rel="noopener">
+          社区规范 ↗
         </a>
       </div>
       <p class="account-status" data-post-status role="status"></p>
     </form>
 
-    <section class="post-draft-preview" data-post-draft-preview aria-label="帖子预览" hidden></section>
+    <section
+      id="post-preview"
+      class="post-draft-preview"
+      data-post-draft-preview
+      aria-label="帖子预览"
+      hidden
+    ></section>
   </div>
   <script>
     import '../../scripts/post-editor';

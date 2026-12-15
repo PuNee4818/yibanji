@@ -13,7 +13,7 @@ const { kind, target } = Astro.props;
   data-discussion-target={target}
 >
   <header class="discussion-head">
-    <h2>读到这里，聊两句</h2>
+    <h2>{kind === 'article' ? '文章评论' : '帖子回复'}</h2>
     <label class="discussion-sort">
       <span class="label">排序</span>
       <span class="select-wrap">
@@ -27,24 +27,34 @@ const { kind, target } = Astro.props;
   </header>
 
   <p class="discussion-login" data-guest-only>
-    <a class="action action--sm" href={`/auth/?next=${encodeURIComponent(Astro.url.pathname + '#comments')}`}>
+    <a
+      class="action action--sm"
+      href={`/auth/?next=${encodeURIComponent(Astro.url.pathname + '#comments')}`}
+    >
       登录后参与讨论
-      <span class="action__arrow" aria-hidden="true">→</span>
+      <span class="action__arrow" aria-hidden="true">
+        →
+      </span>
     </a>
   </p>
 
   <form class="discussion-form" data-comment-form data-auth-only hidden>
-    <label class="sr-only" for="comment-body">留下你的感想</label>
+    <label class="sr-only" for="comment-body">
+      留下你的感想
+    </label>
     <textarea
       id="comment-body"
       name="content"
       maxlength="2000"
       required
-      placeholder="哪一句让你停了停？"></textarea>
+      placeholder="哪一句让你停了停？"
+    ></textarea>
     <p data-reply-hint hidden></p>
     <div class="discussion-form__foot">
       <button class="btn btn--primary btn--sm">发表</button>
-      <button type="button" class="btn btn--quiet btn--sm" data-cancel-reply hidden>取消回复</button>
+      <button type="button" class="btn btn--quiet btn--sm" data-cancel-reply hidden>
+        取消回复
+      </button>
     </div>
   </form>
 
@@ -52,7 +62,9 @@ const { kind, target } = Astro.props;
     <p class="meta">正在加载评论…</p>
   </div>
 
-  <button data-more-comments class="btn btn--line btn--sm" hidden>查看更多讨论</button>
+  <button data-more-comments class="btn btn--line btn--sm" hidden>
+    查看更多讨论
+  </button>
 </section>
 
 <script>

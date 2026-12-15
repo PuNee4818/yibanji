@@ -1,4 +1,5 @@
 ---
+import TaskHeader from '../components/TaskHeader.astro';
 import Layout from '../layouts/Layout.astro';
 import ArticleList from '../components/ArticleList.astro';
 import Icon from '../components/Icon.astro';
@@ -7,71 +8,94 @@ import { genreNames } from '../lib/presentation';
 ---
 
 <Layout title="目录" description="一班集九卷目录：散文、诗歌与小说。">
-  <header class="shell page-head">
-    <div class="page-head__meta">
-      <span class="label">一班集 · 二〇二六</span>
-      <span class="label">九卷 · {book.articles.length} 篇</span>
+  <div class="shell workspace catalog-page">
+    <TaskHeader title="文集目录">
+      <a class="link-btn" href="/search/">
+        搜索全文 →
+      </a>
+    </TaskHeader>
+    <div class="catalog-controls">
+      <label class="feed-filter__search">
+        <Icon name="search" size={16} />
+        <input
+          type="search"
+          maxlength="64"
+          data-catalog-query
+          aria-label="按篇名或作者筛选"
+          placeholder="筛选篇名或作者"
+        />
+      </label>
+      <div class="seg seg--pill catalog-genres" role="group" aria-label="按文体筛选">
+        <button type="button" data-genre-filter="" aria-pressed="true">
+          全部
+        </button>
+        {Object.entries(genreNames).map(([key, label]) => (
+          <button type="button" data-genre-filter={key} aria-pressed="false">
+            {label}
+          </button>
+        ))}
+      </div>
+      <p data-catalog-count class="catalog-count meta" role="status">
+        {book.articles.length} 篇
+      </p>
     </div>
-    <h1>目录</h1>
-    <div class="page-head__foot">
-      <p class="lede">按文体筛选，或顺着卷目读下去。</p>
-      <div class="catalog-controls">
-        <div class="seg seg--pill catalog-genres" role="group" aria-label="按文体筛选">
-          <button type="button" data-genre-filter="" aria-pressed="true">全部</button>
-          {Object.entries(genreNames).map(([key, label]) => (
-            <button type="button" data-genre-filter={key} aria-pressed="false">{label}</button>
+
+    <div class="catalog-layout">
+      <details class="catalog-index" open>
+        <summary class="catalog-index__summary">
+          <span class="label">卷目</span>
+          <Icon name="chevron" size={14} />
+        </summary>
+        <nav class="catalog-volumes" aria-label="卷目">
+          {volumes.map((volume, i) => (
+            <a href={`#${volume.id}`}>
+              <span class="folio">{String(i + 1).padStart(2, '0')}</span>
+              <span class="catalog-volumes__name">{volume.name}</span>
+              <small data-volume-count>{volume.articles.length}</small>
+            </a>
           ))}
+        </nav>
+      </details>
+
+      <div class="catalog-grid">
+        {volumes.map((volume, i) => (
+          <section
+            class="volume-block"
+            id={volume.id}
+            data-volume={volume.name}
+            aria-labelledby={`${volume.id}-title`}
+          >
+            <header class="volume-block__head">
+              <span class="folio">{String(i + 1).padStart(2, '0')}</span>
+              <h2 id={`${volume.id}-title`} tabindex="-1">
+                {volume.name}
+              </h2>
+              <span class="label" data-section-count>
+                {volume.articles.length} 篇
+              </span>
+            </header>
+            <ArticleList articles={volume.articles} />
+          </section>
+        ))}
+        <div data-catalog-empty class="empty-state" hidden>
+          <p>没有符合条件的作品。</p>
+          <a class="btn btn--line btn--sm" href="/catalog/">
+            清除筛选
+          </a>
         </div>
-        <p data-catalog-count class="catalog-count meta" role="status">{book.articles.length} 篇</p>
       </div>
     </div>
-  </header>
 
-  <div class="shell catalog-layout">
-    <details class="catalog-index" open>
-      <summary class="catalog-index__summary">
-        <span class="label">卷目</span>
-        <Icon name="chevron" size={14} />
-      </summary>
-      <nav class="catalog-volumes" aria-label="卷目">
-        {volumes.map((volume, i) => (
-          <a href={`#${volume.id}`}>
-            <span class="folio">{String(i + 1).padStart(2, '0')}</span>
-            <span class="catalog-volumes__name">{volume.name}</span>
-            <small data-volume-count>{volume.articles.length}</small>
-          </a>
-        ))}
-      </nav>
-    </details>
-
-    <div class="catalog-grid">
-      {volumes.map((volume, i) => (
-        <section
-          class="volume-block"
-          id={volume.id}
-          data-volume={volume.name}
-          aria-labelledby={`${volume.id}-title`}
-        >
-          <header class="volume-block__head">
-            <span class="folio">{String(i + 1).padStart(2, '0')}</span>
-            <h2 id={`${volume.id}-title`} tabindex="-1">{volume.name}</h2>
-            <span class="label">{volume.articles.length} 篇</span>
-          </header>
-          <ArticleList articles={volume.articles} />
-        </section>
-      ))}
-      <p data-catalog-empty class="empty-state" hidden>这个文体暂无作品。</p>
+    <div class="page-foot">
+      <span>九卷读完，可以去社区说两句。</span>
+      <a class="action action--sm" href="/community/">
+        进入社区
+        <span class="action__arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
     </div>
   </div>
-
-  <div class="shell page-foot">
-    <span>九卷读完，可以去社区说两句。</span>
-    <a class="action action--sm" href="/community/">
-      进入社区
-      <span class="action__arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
-
   <script>
     import '../scripts/catalog';
   </script>

@@ -1,38 +1,29 @@
 ---
+import Study from '../../components/Study.astro';
 import '../../styles/pages/library.css';
-import SubmissionLibrary from '../../components/SubmissionLibrary.astro';
+import LibraryView from '../../components/LibraryView.astro';
 import Layout from '../../layouts/Layout.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { book } from '../../lib/book';
 ---
 
 <Layout title="我的收藏">
-  <div class="narrow-page">
-    <header class="page-head account-head">
-      <div class="page-head__meta">
-        <span class="label">我的书房</span>
-        <span class="label">收藏</span>
-      </div>
-      <h1>我的收藏</h1>
-      <p class="lede">读到喜欢的地方，折个角。</p>
-    </header>
+  <Study>
+    <LibraryView kind="bookmarks">
+      <p class="account-status" data-library-loading role="status">
+        正在读取收藏…
+      </p>
+      <p class="account-status" id="bookmark-empty" hidden>
+        还没有收藏文集作品。点击文章中的“收藏”，下次就能在这里找到。
+      </p>
 
-    <p class="account-status" data-library-loading role="status">正在读取收藏…</p>
-    <p class="account-status" id="bookmark-empty" hidden>
-      还没有收藏。点击文章中的“收藏”，下次就能在这里找到。
-    </p>
+      <section class="library-block" aria-label="收藏的文章">
+        <ArticleList articles={book.articles} bookmarkList />
+      </section>
 
-    <section class="library-block" aria-label="收藏的文章">
-      <ArticleList articles={book.articles} bookmarkList />
-    </section>
-
-    <noscript>
-      <p class="account-status">启用 JavaScript 后，可查看此设备保存的收藏。</p>
-    </noscript>
-
-    <SubmissionLibrary kind="bookmarks" />
-  </div>
-  <script>
-    import '../../scripts/library';
-  </script>
+      <noscript>
+        <p class="account-status">启用 JavaScript 后，可查看此设备保存的收藏。</p>
+      </noscript>
+    </LibraryView>
+  </Study>
 </Layout>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TaskHeader from './TaskHeader.astro';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -10,86 +11,106 @@ const posts = stream === 'posts';
 ---
 
 <Layout title={posts ? '社区' : '社区 · 文章评论'} description="一班集的社区讨论：读完聊两句。">
-  <header class="shell page-head community-head">
-    <div class="page-head__meta">
-      <span class="label">社区</span>
-      <span class="label">{posts ? '帖子' : '文章评论'}</span>
-    </div>
-    <h1>{posts ? '说两句' : '读后的话'}</h1>
-    <div class="page-head__foot">
-      <p class="lede">
-        {posts ? '读完一本书，总有一句想说的。' : '散在各篇下面的评论，收在这里。'}
-      </p>
-      <nav class="seg seg--line community-streams" aria-label="社区内容类型">
-        <a href="/community/" aria-current={posts ? 'page' : undefined}>讨论</a>
-        <a href="/community/comments/" aria-current={!posts ? 'page' : undefined}>文章评论</a>
-      </nav>
-    </div>
-  </header>
+  <div class="shell workspace">
+    <TaskHeader title="书友社区">
+      <a
+        class="btn btn--primary btn--sm guest-compose"
+        data-guest-only
+        href={'/auth/?next=' + encodeURIComponent('/community/new/')}
+      >
+        <Icon name="pen" size={16} />
+        登录参与
+      </a>
+      <a
+        class="btn btn--primary btn--sm compose-entry"
+        href="/community/new/"
+        data-auth-only
+        hidden
+      >
+        <Icon name="pen" size={16} />
+        发布帖子
+      </a>
+    </TaskHeader>
+    <div class="workspace-grid">
+      <section
+        class="community-feed"
+        data-community-stream={stream}
+        aria-label={posts ? '讨论' : '文章评论'}
+      >
+        <div class="feed-bar">
+          <nav class="seg seg--line community-streams" aria-label="社区内容类型">
+            <a href="/community/" aria-current={posts ? 'page' : undefined}>
+              讨论
+            </a>
+            <a href="/community/comments/" aria-current={!posts ? 'page' : undefined}>
+              文章评论
+            </a>
+          </nav>
+          <a class="link-btn" href="/search/?source=community">
+            <Icon name="search" size={16} />
+            搜索社区
+          </a>
+        </div>
+        <div class="list-toolbar feed-controls">
+          <nav class="seg seg--pill" aria-label="排序">
+            <a href="?tab=latest" data-feed-tab="latest">
+              最新
+            </a>
+            <a href="?tab=hot" data-feed-tab="hot">
+              热门
+            </a>
+            <a href="?tab=following" data-feed-tab="following">
+              关注
+            </a>
+          </nav>
+          {posts && (
+            <label class="topic-filter">
+              <span class="sr-only">话题</span>
+              <span class="select-wrap">
+                <select data-feed-topic class="select select--bare">
+                  <option value="">全部话题</option>
+                  <option>读书</option>
+                  <option>随笔</option>
+                  <option>提问</option>
+                  <option>闲谈</option>
+                </select>
+              </span>
+            </label>
+          )}
+        </div>
 
-  <div class="shell community-layout">
-    <section class="community-feed" data-community-stream={stream} aria-label={posts ? '讨论' : '文章评论'}>
-      <div id="compose" class="composer">
-        <a
-          class="composer__guest guest-compose"
-          data-guest-only
-          href={'/auth/?next=' + encodeURIComponent('/community/new/')}
-        >
-          <span class="composer__glyph" aria-hidden="true"><Icon name="pen" size={16} /></span>
-          <span class="composer__hint">想说什么？登录后可以发帖</span>
-          <span class="composer__go">登录参与</span>
-        </a>
-        <a class="composer__entry compose-entry" href="/community/new/" data-auth-only hidden>
-          <span class="composer__glyph" aria-hidden="true"><Icon name="pen" size={16} /></span>
-          <span class="composer__hint">写点什么…</span>
-          <span class="btn btn--primary btn--sm">发帖</span>
-        </a>
-      </div>
+        <p class="sr-only" data-feed-description role="status">
+          正在加载{posts ? '帖子' : '文章评论'}…
+        </p>
 
-      <div class="feed-controls">
-        <nav class="seg seg--pill" aria-label="排序">
-          <a href="?tab=hot" data-feed-tab="hot">热门</a>
-          <a href="?tab=latest" data-feed-tab="latest">最新</a>
-          <a href="?tab=following" data-feed-tab="following">关注</a>
-        </nav>
-        {posts && (
-          <label class="topic-filter">
-            <span class="label">话题</span>
-            <span class="select-wrap">
-              <select data-feed-topic class="select select--bare">
-                <option value="">全部</option>
-                <option>读书</option>
-                <option>随笔</option>
-                <option>提问</option>
-                <option>闲谈</option>
-              </select>
-            </span>
-          </label>
-        )}
-      </div>
+        <div data-feed class="feed-list">
+          <div class="skeleton" role="status" aria-label="正在加载讨论"></div>
+        </div>
 
-      <p class="sr-only" data-feed-description>
-        正在加载{posts ? '帖子' : '文章评论'}…
-      </p>
-
-      <div data-feed class="feed-list" aria-live="polite">
-        <div class="skeleton" role="status" aria-label="正在加载讨论"></div>
-      </div>
-
-      <button data-more-feed class="btn btn--line btn--sm feed-more" hidden>
-        查看更多{posts ? '帖子' : '评论'}
-      </button>
-    </section>
-
-    <aside class="community-aside">
-      <section class="aside-block">
-        <h2 class="label">{posts ? '去哪里' : '从一篇开始'}</h2>
-        <a href="/catalog/">浏览文集</a>
-        <a href="/me/rewards/">积分与等级</a>
-        <a href="/community/guidelines/">社区规范</a>
+        <button data-more-feed class="btn btn--line btn--sm feed-more" hidden>
+          查看更多{posts ? '帖子' : '评论'}
+        </button>
       </section>
-      <div data-highlights class="aside-highlights"></div>
-    </aside>
+
+      <aside class="workspace-index" aria-label="社区导览">
+        <section class="index-links">
+          <h2>社区指南</h2>
+          <a href="/community/guidelines/">
+            <Icon name="note" size={17} />
+            社区规范
+          </a>
+          <a href="/catalog/">
+            <Icon name="book" size={17} />
+            文集目录
+          </a>
+          <a href="/me/rewards/">
+            <Icon name="egg" size={17} />
+            积分与等级
+          </a>
+        </section>
+        <div data-highlights class="aside-highlights"></div>
+      </aside>
+    </div>
   </div>
 
   <script>

@@ -10,7 +10,9 @@ const prefix = full ? 'search' : 'quick';
 
 <div data-search-panel data-full={String(full)} class="search-panel">
   <form id={prefix + '-form'} role="search">
-    <label class="sr-only" for={full ? 'query' : 'quick-query'}>搜索内容</label>
+    <label class="sr-only" for={full ? 'query' : 'quick-query'}>
+      搜索内容
+    </label>
     <div class="search-field">
       <Icon name="search" size={18} />
       <input
@@ -22,7 +24,11 @@ const prefix = full ? 'search' : 'quick';
         autocomplete="off"
         placeholder="篇名、作者，或记得的一句话"
       />
-      {full && <button class="btn btn--primary btn--sm" type="submit">搜索</button>}
+      {full && (
+        <button class="btn btn--primary btn--sm" type="submit">
+          搜索
+        </button>
+      )}
     </div>
     <div class="search-scope">
       <label class="search-scope__item">
@@ -54,6 +60,9 @@ const prefix = full ? 'search' : 'quick';
           </select>
         </span>
       </label>
+      <button class="link-btn" type="button" data-clear-search hidden>
+        清除筛选
+      </button>
     </div>
   </form>
 
@@ -61,19 +70,32 @@ const prefix = full ? 'search' : 'quick';
   <p id={prefix + '-state'} data-search-state role="status" class="search-state"></p>
 
   <div class="search-starters" data-search-starters>
-    <span class="label">试例</span>
+    <span class="label">试着搜</span>
     <div class="search-chips">
-      <button type="button" class="chip" data-search-suggest="管中赋">管中赋</button>
-      <button type="button" class="chip" data-search-suggest="第三关节">第三关节</button>
-      <button type="button" class="chip" data-search-suggest="飞鸟">飞鸟</button>
+      <button type="button" class="chip" data-search-suggest="管中赋">
+        管中赋
+      </button>
+      <button type="button" class="chip" data-search-suggest="第三关节">
+        第三关节
+      </button>
+      <button type="button" class="chip" data-search-suggest="飞鸟">
+        飞鸟
+      </button>
     </div>
   </div>
 
   <div class="search-workspace">
     <ul id={prefix + '-results'} data-search-results class="search-results"></ul>
-    <button data-search-more class="btn btn--line btn--sm" hidden>更多结果</button>
+    <button data-search-more class="btn btn--line btn--sm" hidden>
+      更多结果
+    </button>
     <aside data-search-preview class="search-preview" aria-label="内容预览" hidden>
-      <button type="button" class="panel__close search-preview__close" data-preview-close aria-label="关闭预览">
+      <button
+        type="button"
+        class="panel__close search-preview__close"
+        data-preview-close
+        aria-label="关闭预览"
+      >
         <Icon name="close" size={18} />
       </button>
       <div data-preview-body class="search-preview__body"></div>

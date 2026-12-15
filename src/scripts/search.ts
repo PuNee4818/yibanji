@@ -80,6 +80,8 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
   const previewBody = panel.querySelector<HTMLElement>('[data-preview-body]')!;
   const historyBox = panel.querySelector<HTMLElement>('[data-search-history]')!;
   const starters = panel.querySelector<HTMLElement>('[data-search-starters]');
+  const clearFilters = panel.querySelector<HTMLButtonElement>('[data-clear-search]')!;
+  const browse = document.querySelector<HTMLElement>('.search-browse');
   const full = panel.dataset.full === 'true';
   let version = 0;
   let controller: AbortController | undefined;
@@ -103,12 +105,17 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
       button.type = 'button';
       button.textContent = query;
       button.addEventListener('click', () => {
+        input.focus();
         input.value = query;
         void search();
       });
       historyBox.append(button);
     }
     if (historyBox.childElementCount) {
+      const caption = document.createElement('span');
+      caption.className = 'label';
+      caption.textContent = '最近搜索';
+      historyBox.prepend(caption);
       const clear = document.createElement('button');
       clear.type = 'button';
       clear.className = 'btn btn--quiet';
@@ -170,12 +177,14 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
         }
         const open = document.createElement('a');
         open.href = result.href;
-        open.className = 'button';
+        open.className = 'btn btn--line btn--sm';
         open.textContent = '打开命中位置 →';
         open.addEventListener('click', remember);
         previewBody.append(open);
         preview.hidden = false;
         preview.scrollTop = 0;
+        if (full && matchMedia('(max-width:899px)').matches)
+          preview.scrollIntoView({ block: 'start' });
         preview.querySelector<HTMLButtonElement>('[data-preview-close]')?.focus();
       });
       li.append(a, meta, p, button);
@@ -197,10 +206,6 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
       li.append(retry);
       list.append(li);
     }
-    const all = document.querySelector<HTMLAnchorElement>('[data-all-search]');
-    if (all)
-      all.href =
-        '/search/?' + new URLSearchParams({ q: query, source: source.value, genre: genre.value });
   }
   async function search(append = false) {
     const pageBefore = remotePage;
@@ -223,9 +228,33 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     remoteMore = false;
     more.hidden = true;
     genre.disabled = !['works', 'all', 'submissions'].includes(source.value);
-    if (starters) starters.hidden = !!query;
+    genre.closest<HTMLElement>('.search-scope__item')!.hidden = genre.disabled;
+    if (genre.disabled) genre.value = '';
+    const inBook = source.value === 'works';
+    for (const option of genre.options) {
+      option.hidden = inBook && !!option.value && !(option.value in genreNames);
+      if (option.hidden && option.selected) genre.value = '';
+    }
+    input.placeholder =
+      source.value === 'people'
+        ? '昵称或用户名'
+        : source.value === 'community'
+          ? '帖子标题或讨论内容'
+          : '篇名、作者，或记得的一句话';
+    if (starters)
+      starters.hidden = !!query || !!genre.value || !['works', 'all'].includes(source.value);
+    if (full && browse) browse.hidden = !!query || !inBook || !!genre.value;
+    clearFilters.hidden = inBook && !genre.value;
+    historyBox.hidden = !!query;
+    const allLink = panel.closest('dialog')?.querySelector<HTMLAnchorElement>('[data-all-search]');
+    if (allLink)
+      allLink.href =
+        '/search/?' + new URLSearchParams({ q: query, source: source.value, genre: genre.value });
     if (!query) {
-      state.textContent = '';
+      state.textContent =
+        full && (!inBook || genre.value)
+          ? '输入关键词搜索' + (source.selectedOptions[0]?.textContent ?? '') + '。'
+          : '';
       if (full) historyReplace();
       return;
     }
@@ -313,12 +342,23 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
   });
   panel.querySelectorAll<HTMLButtonElement>('[data-search-suggest]').forEach((button) =>
     button.addEventListener('click', () => {
+      input.focus();
       input.value = button.dataset.searchSuggest ?? '';
       clearTimeout(debounce);
       void search();
     }),
   );
-  for (const select of [source, genre]) select.addEventListener('change', () => void search());
+  clearFilters.addEventListener('click', () => {
+    source.value = 'works';
+    genre.value = '';
+    input.focus();
+    void search();
+  });
+  for (const select of [source, genre])
+    select.addEventListener('change', () => {
+      clearTimeout(debounce);
+      void search();
+    });
   more.addEventListener('click', () => {
     remotePage++;
     localLimit += 30;
@@ -349,8 +389,8 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
     }
   });
   panel.addEventListener('search-opened', () => {
-    if (input.value.trim()) void search();
-    else history();
+    history();
+    void search();
   });
   panel.addEventListener('search-reset', () => {
     clearTimeout(debounce);
@@ -372,7 +412,7 @@ document.querySelectorAll<HTMLElement>('[data-search-panel]').forEach((panel) =>
       ? p.get('source')!
       : 'works';
     genre.value = p.get('genre') ?? '';
-    if (input.value) void search();
+    void search();
   }
   history();
 });

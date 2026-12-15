@@ -5,13 +5,8 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="登录与注册">
   <section class="auth-shell">
     <div class="auth-intro">
-      <div class="page-head__meta">
-        <span class="label">账号</span>
-        <span class="label">一班集</span>
-      </div>
-      <h1>登录一班集</h1>
+      <h1 data-auth-heading>登录一班集</h1>
       <p class="lede">同步你的收藏和阅读进度，继续写作与讨论。</p>
-      <p class="auth-hint">不登录也可以读完全部正文。</p>
     </div>
 
     <div class="auth-card">
@@ -52,16 +47,24 @@ import Layout from '../../layouts/Layout.astro';
           />
         </label>
         <div class="auth-row">
-          <button class="btn btn--primary auth-submit" disabled>继续</button>
-          <button type="button" class="quiet-link" data-auth-forgot>忘记密码</button>
+          <button class="btn btn--primary auth-submit" disabled>
+            继续
+          </button>
+          <button type="button" class="quiet-link" data-auth-forgot>
+            忘记密码
+          </button>
         </div>
-        <p id="auth-message" role="status">登录服务尚未就绪。若按钮持续不可用，请刷新页面或联系管理员。</p>
+        <p id="auth-message" role="status">
+          登录服务尚未就绪。若按钮持续不可用，请刷新页面或联系管理员。
+        </p>
         <noscript>登录与注册需要启用 JavaScript，文章正文仍可直接阅读。</noscript>
-        <p class="auth-terms">
+        <p class="auth-terms" hidden>
           注册即表示同意<a href="/community/guidelines/">社区规范</a>。新账号可能需要邮箱确认。
         </p>
       </form>
-      <a class="auth-skip" href="/catalog/">先浏览文集 →</a>
+      <a class="auth-skip" href="/catalog/">
+        免登录阅读文集 →
+      </a>
     </div>
   </section>
 </Layout>

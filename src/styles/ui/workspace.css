@@ -1,0 +1,209 @@
+.workspace {
+  max-width: 1160px;
+  padding-block: clamp(22px, 3.8vw, 52px) 76px;
+}
+.task-head,
+.task-actions,
+.list-toolbar,
+.list-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.task-head,
+.task-actions,
+.list-toolbar {
+  gap: 12px;
+}
+.task-head,
+.list-toolbar {
+  justify-content: space-between;
+}
+.task-head {
+  margin-bottom: 24px;
+}
+.task-head h1 {
+  font: 500 clamp(1.75rem, 3.1vw, 2.35rem)/1.25 var(--serif);
+  letter-spacing: 0.02em;
+}
+.task-head p {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+.list-toolbar {
+  padding-block: 12px;
+  border-block: 1px solid var(--rule);
+}
+.list-options {
+  gap: 8px 18px;
+  font-size: var(--fs-sm);
+}
+.feed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.feed-filter__search {
+  display: flex;
+  flex: 1 1 220px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.feed-filter__search:focus-within {
+  border-color: var(--accent-ink);
+  color: var(--ink);
+}
+
+.feed-filter__search input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  outline: none;
+}
+
+.feed-filter__search input::placeholder {
+  color: var(--ink-3);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 25%);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.workspace-index {
+  display: grid;
+  gap: 26px;
+  padding-inline-start: 26px;
+  border-inline-start: 1px solid var(--rule);
+  font-size: var(--fs-sm);
+}
+.workspace-index h2 {
+  font: 600 var(--fs-sm)/1.6 var(--sans);
+  margin-bottom: 10px;
+}
+.index-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  color: var(--ink-2);
+}
+.index-links a:hover {
+  color: var(--accent-ink);
+}
+.study {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 5vw, 72px);
+  max-width: 1110px;
+  padding-block: clamp(24px, 4vw, 58px) 80px;
+}
+.study-nav {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: grid;
+  gap: 4px;
+  border-right: 1px solid var(--rule);
+  padding-right: 20px;
+}
+.study-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: var(--r-1);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.study-nav .study-profile {
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}
+.study-profile svg:last-child {
+  margin-left: auto;
+}
+.study-nav a:hover {
+  background: var(--surface);
+}
+.study-nav a[aria-current] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.study-main {
+  min-width: 0;
+}
+.study-main [id] {
+  scroll-margin-top: calc(var(--header-h) + 22px);
+}
+.study-main .seg--line {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (max-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace-index {
+    border-inline-start: none;
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+    grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  }
+  .study {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-top: 14px;
+  }
+  .study-nav {
+    position: static;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 0 12px;
+  }
+  .study-nav .study-profile {
+    display: none;
+  }
+  .study-nav a {
+    gap: 6px;
+    justify-content: center;
+    font-size: var(--fs-xs);
+    min-height: 38px;
+    padding: 0;
+  }
+}
+@media (max-width: 600px) {
+  .task-head {
+    margin-bottom: 16px;
+  }
+  .task-actions {
+    gap: 8px;
+  }
+  .workspace-index {
+    gap: 18px;
+  }
+}

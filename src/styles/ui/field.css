@@ -107,10 +107,6 @@
   letter-spacing: -0.01em;
 }
 
-.search-field input::-webkit-search-cancel-button {
-  appearance: none;
-}
-
 .check {
   display: inline-flex;
   align-items: center;

@@ -1,24 +1,21 @@
 ---
+import Study from '../../components/Study.astro';
 import Layout from '../../layouts/Layout.astro';
 import ReadingSettings from '../../components/ReadingSettings.astro';
 ---
 
 <Layout title="阅读设置">
-  <div class="narrow-page">
-    <header class="page-head account-head">
-      <div class="page-head__meta">
-        <span class="label">我的书房</span>
-        <span class="label">阅读设置</span>
-      </div>
-      <h1>让阅读更合心意</h1>
-      <p class="lede">选择舒适的外观和排版，设置会保存在此设备上。</p>
-    </header>
-    <ReadingSettings />
-    <p class="settings-profile-link">
-      <a class="action action--sm" href="/me/">
-        前往我的主页，编辑个人资料
-        <span class="action__arrow" aria-hidden="true">→</span>
-      </a>
-    </p>
-  </div>
+  <Study hint="调整后即时生效，设置保存在此设备上。">
+    <div class="settings-page">
+      <ReadingSettings />
+      <section class="sample-page" aria-label="排版预览">
+        <h2>排版预览</h2>
+        <div class="prose">
+          <p class="opening-paragraph">
+            翻过扉页，墨色从纸上慢慢浮起。你可以在这里试一试字的大小、行与行之间的距离，看看哪一种读起来最自在。
+          </p>
+        </div>
+      </section>
+    </div>
+  </Study>
 </Layout>

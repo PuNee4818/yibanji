@@ -11,7 +11,9 @@ const user = await getCurrentUser();
 let page = 0;
 async function load(append = false) {
   const next = append ? page + 1 : 0;
+  if (more.disabled) return;
   more.disabled = true;
+  state.textContent = '正在加载记录…';
   try {
     let rows: Submission[];
     let hasMore = false;
@@ -39,7 +41,7 @@ async function load(append = false) {
     page = next;
     more.hidden = !hasMore;
     state.textContent = list.childElementCount
-      ? '投稿作品 · ' + (kind === 'history' ? '阅读记录' : '收藏')
+      ? '已显示 ' + list.childElementCount + ' 篇'
       : '还没有记录，去投稿页读读新作吧。';
     if (!user)
       state.append(

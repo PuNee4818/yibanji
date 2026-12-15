@@ -5,15 +5,16 @@ interface Props {
 const { kind } = Astro.props;
 ---
 
-<section class="submission-library" data-submission-library={kind}>
-  <div class="section-bar section-bar--plain">
-    <h2 class="section-bar__title">{kind === 'bookmarks' ? '收藏的投稿作品' : '读过的投稿作品'}</h2>
-    <a class="action action--sm" href="/submissions/">
-      读读新作
-      <span class="action__arrow" aria-hidden="true">→</span>
+<section id="submissions" class="library-group submission-library" data-submission-library={kind}>
+  <div class="library-heading">
+    <h2>投稿作品</h2>
+    <a class="link-btn" href="/submissions/">
+      浏览来稿 →
     </a>
   </div>
-  <p class="submission-library__state" data-submission-library-state role="status">正在加载记录…</p>
+  <p class="submission-library__state" data-submission-library-state role="status">
+    正在加载记录…
+  </p>
   <div class="submission-list" data-submission-library-list></div>
   <button class="btn btn--line btn--sm account-more" data-submission-library-more hidden>
     查看更多

@@ -1,3 +1,4 @@
+import { setListQuery } from './list-navigation';
 import { getCurrentUser, rpc } from '../lib/supabase';
 import { submissionGenres, submissionUrl, type WritingDraft } from '../lib/submissions';
 import { listLocalWriting, removeLocalWriting } from '../lib/writing-storage';
@@ -7,6 +8,7 @@ const user = await getCurrentUser(),
 const list = document.querySelector<HTMLElement>('[data-writing-list]')!,
   state = document.querySelector<HTMLElement>('[data-writing-list-status]')!;
 type Row = WritingDraft & { excerpt?: string; localOnly?: boolean; localDirty?: boolean };
+let loaded = false;
 let rows: Row[] = [],
   tab = 'draft';
 async function load() {
@@ -43,9 +45,11 @@ async function load() {
         updated_at: new Date(entry.savedAt).toISOString(),
         excerpt: entry.draft.body.slice(0, 140),
       });
+  loaded = true;
   render();
 }
 function render() {
+  if (!loaded) return;
   list.replaceChildren();
   const visible = rows.filter((row) =>
     tab === 'draft'
@@ -83,7 +87,11 @@ function render() {
       el('small', '上次编辑 · ' + new Date(row.updated_at!).toLocaleString('zh-CN'), 'muted'),
     );
     actions.append(
-      link(tab === 'draft' ? '继续写作 →' : '编辑', '/write/?draft=' + row.id, 'btn btn--line btn--sm'),
+      link(
+        tab === 'draft' ? '继续写作 →' : '编辑',
+        '/write/?draft=' + row.id,
+        'btn btn--line btn--sm',
+      ),
     );
     if (row.status === 'published') {
       actions.append(link('阅读', submissionUrl(row.id), 'btn btn--quiet btn--sm'));
@@ -144,13 +152,21 @@ function render() {
     list.append(empty);
   }
 }
-document.querySelectorAll<HTMLButtonElement>('[data-writing-tab]').forEach((button) =>
+
+const buttons = document.querySelectorAll<HTMLButtonElement>('[data-writing-tab]');
+function selectTab() {
+  const requested = new URLSearchParams(location.search).get('status');
+  tab = requested === 'published' || requested === 'withdrawn' ? requested : 'draft';
+  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.writingTab === tab)));
+  render();
+}
+buttons.forEach((button) =>
   button.addEventListener('click', () => {
-    tab = button.dataset.writingTab!;
-    document
-      .querySelectorAll('[data-writing-tab]')
-      .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    render();
+    const choice = button.dataset.writingTab!;
+    setListQuery(new URLSearchParams(choice === 'draft' ? {} : { status: choice }));
+    selectTab();
   }),
 );
+window.addEventListener('popstate', selectTab);
+selectTab();
 void load();

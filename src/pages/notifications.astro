@@ -1,43 +1,47 @@
 ---
+import Study from '../components/Study.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="消息">
-  <div class="narrow-page">
-    <header class="page-head account-head">
-      <div class="page-head__meta">
-        <span class="label">我的书房</span>
-        <span class="label">消息</span>
-      </div>
-      <h1>有人捎来一句话</h1>
-      <p class="lede">查看回复、点赞、关注和系统通知。</p>
-    </header>
-
-    <p class="account-status" data-guest-only>
-      <a class="action action--sm" href="/auth/?next=/notifications/">
-        登录后查看消息
-        <span class="action__arrow" aria-hidden="true">→</span>
+  <Study>
+    <section class="empty-state" data-guest-only>
+      <h2>登录后查看消息</h2>
+      <p>回复、点赞、关注和系统通知都会汇集在这里。</p>
+      <a class="btn btn--primary btn--sm" href="/auth/?next=/notifications/">
+        登录查看
       </a>
-    </p>
+    </section>
 
     <div data-auth-only hidden>
-      <div class="notification-tools">
-        <label class="select-wrap">
-          <span class="label">分类</span>
-          <select id="notification-filter" class="select select--bare">
-            <option value="all">全部</option>
-            <option value="reply">回复</option>
-            <option value="like">点赞</option>
-            <option value="follow">关注</option>
-            <option value="system">系统</option>
-          </select>
-        </label>
-        <button id="read-all" class="link-btn">全部标为已读</button>
+      <div class="list-toolbar">
+        <div class="list-options">
+          <label class="inbox-filter">
+            <span class="label">分类</span>
+            <span class="select-wrap">
+              <select id="notification-filter" class="select select--bare">
+                <option value="all">全部</option>
+                <option value="reply">回复</option>
+                <option value="like">点赞</option>
+                <option value="follow">关注</option>
+                <option value="system">系统</option>
+              </select>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="unread-only" />
+            只看未读
+          </label>
+        </div>
+        <button id="read-all" class="link-btn">
+          全部标为已读
+        </button>
       </div>
-      <div id="notification-list" aria-live="polite"></div>
+      <p class="sr-only" role="status" id="inbox-state"></p>
+      <div id="notification-list"></div>
       <button id="notification-more" class="btn btn--line btn--sm account-more" hidden>
         查看更多消息
       </button>
     </div>
-  </div>
+  </Study>
 </Layout>

@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import TaskHeader from './TaskHeader.astro';
+interface Props {
+  hint?: string;
+}
+import { studyLinks as links } from '../lib/study';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = links.find(([href]) => path === href)!;
+---
+
+<div class="shell study">
+  <nav class="study-nav" aria-label="我的书房">
+    <a href="/me/" class="study-profile">
+      <Icon name="user" size={17} />
+      个人主页
+      <Icon name="arrow" size={14} />
+    </a>
+    {links.map(([href, icon, name]) => (
+      <a {href} aria-current={path === href ? 'page' : undefined}>
+        <Icon name={icon} size={17} />
+        {name}
+      </a>
+    ))}
+  </nav>
+  <div class="study-main">
+    <TaskHeader title={current[2]} hint={Astro.props.hint}>
+      <slot name="actions" />
+    </TaskHeader>
+    <slot />
+  </div>
+</div>

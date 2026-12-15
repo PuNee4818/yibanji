@@ -3,7 +3,16 @@
 @layer pages {
   /* 目录：左边一条卷目脊，右边一张作品清单。 */
 
+  .catalog-page .catalog-layout {
+    padding-bottom: 0;
+  }
+  .catalog-page .feed-filter__search {
+    max-width: 420px;
+  }
   .catalog-controls {
+    border-block: 1px solid var(--rule);
+    padding-block: 12px;
+    margin-bottom: 26px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -11,6 +20,7 @@
   }
 
   .catalog-count {
+    margin-left: auto;
     white-space: nowrap;
   }
 
@@ -264,10 +274,24 @@
       opacity: 1;
       transform: none;
     }
+    .catalog-page .feed-filter__search {
+      max-width: none;
+      flex-basis: 0;
+    }
+    .catalog-controls {
+      gap: 10px;
+    }
     .catalog-genres {
+      order: 3;
+      flex-basis: 100%;
       overflow-x: auto;
       max-width: 100%;
       scrollbar-width: none;
+    }
+    .catalog-genres button {
+      padding-inline: clamp(4px, 1.6vw, 10px);
+      flex: 1 0 auto;
+      justify-content: center;
     }
     .catalog-genres::-webkit-scrollbar {
       display: none;

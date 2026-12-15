@@ -1,31 +1,26 @@
 ---
+import TaskHeader from '../components/TaskHeader.astro';
 import Layout from '../layouts/Layout.astro';
 import SearchPanel from '../components/SearchPanel.astro';
 import { book } from '../lib/book';
 ---
 
 <Layout title="搜索">
-  <header class="shell page-head">
-    <div class="page-head__meta">
-      <span class="label">搜索</span>
-      <span class="label">文集 · 投稿 · 社区</span>
-    </div>
-    <h1>找一段文字</h1>
-    <div class="page-head__foot">
-      <p class="lede">记得一句话，或者一个名字，都可以从这里开始。</p>
-    </div>
-  </header>
-
-  <div class="shell search-page">
+  <div class="shell workspace search-page">
+    <TaskHeader title="站内搜索" />
     <SearchPanel full />
 
     <section class="search-browse" aria-labelledby="search-browse-title">
       <div class="section-bar">
         <span class="label">九卷</span>
-        <h2 id="search-browse-title" class="section-bar__title">按卷翻阅</h2>
+        <h2 id="search-browse-title" class="section-bar__title">
+          按卷翻阅
+        </h2>
         <a class="action action--sm" href="/catalog/">
           完整目录
-          <span class="action__arrow" aria-hidden="true">→</span>
+          <span class="action__arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
       <div class="search-volumes">

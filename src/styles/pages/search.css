@@ -1,7 +1,7 @@
 /* 搜索页：一条大输入，下面九卷。 */
 
 .search-page {
-  padding-bottom: clamp(40px, 6vw, 80px);
+  max-width: 960px;
 }
 
 .search-page .search-panel {
@@ -9,13 +9,28 @@
   overflow: visible;
 }
 
+.search-page .search-field {
+  background: var(--surface);
+  border: 1px solid var(--rule-2);
+  padding: 10px 14px;
+  border-radius: var(--r-2);
+}
+.search-page .search-field:focus-within {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.search-page .search-scope {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
+  gap: 6px 22px;
+}
 .search-page .search-field input {
   min-width: 0;
-  font-size: clamp(1.1rem, 2.4vw, 1.85rem);
+  font-size: clamp(1rem, 1.65vw, 1.25rem);
 }
 
 .search-browse {
-  margin-top: clamp(44px, 6vw, 76px);
+  margin-top: clamp(20px, 3vw, 40px);
 }
 
 .search-volumes {

@@ -25,6 +25,12 @@ function renderPreview() {
   meta.className = 'label';
   meta.textContent = topic.value + ' · 发布前预览';
   preview.append(meta, h);
+  if (article.value) {
+    const quote = document.createElement('p');
+    quote.className = 'quoted-article';
+    quote.textContent = article.selectedOptions[0]?.textContent ?? '';
+    preview.append(quote);
+  }
   for (const paragraph of content.value.split(/\n\s*\n/)) {
     const p = document.createElement('p');
     p.textContent = paragraph;
@@ -32,7 +38,13 @@ function renderPreview() {
     preview.append(p);
   }
 }
+function updateReference() {
+  form.querySelector('[data-reference-label]')!.textContent = article.value
+    ? article.selectedOptions[0]!.textContent
+    : '可选';
+}
 function saveDraft() {
+  updateReference();
   count.textContent = content.value.length + ' / 10000';
   if (loading) return;
   const saved = writeStorage(
@@ -85,6 +97,21 @@ if (!edit || !submit.disabled) {
   }
 }
 count.textContent = content.value.length + ' / 10000';
+updateReference();
+form.noValidate = true;
+const fields = [title, content];
+function validate(field: HTMLInputElement | HTMLTextAreaElement) {
+  const message = document.getElementById(field.name + '-error')!;
+  const valid = !!field.value.trim();
+  message.hidden = valid;
+  message.textContent = valid ? '' : field === title ? '请填写帖子标题。' : '请填写帖子正文。';
+  field.setAttribute('aria-invalid', String(!valid));
+  return valid;
+}
+for (const field of fields)
+  field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true') validate(field);
+  });
 const referenceSearch = form.querySelector<HTMLInputElement>('[data-reference-search]')!;
 const referenceStatus = form.querySelector('[data-reference-status]')!;
 referenceSearch.addEventListener('input', () => {
@@ -107,7 +134,7 @@ previewButton.addEventListener('click', () => {
   previewButton.textContent = preview.hidden ? '预览帖子' : '收起预览';
   if (!preview.hidden) {
     renderPreview();
-    preview.scrollIntoView({ block: 'nearest' });
+    preview.scrollIntoView({ block: 'start' });
   }
 });
 form.addEventListener('submit', async (event) => {
@@ -117,12 +144,18 @@ form.addEventListener('submit', async (event) => {
     return;
   }
   if (submit.disabled) return;
+  const invalid = fields.filter((field) => !validate(field));
+  if (invalid.length) {
+    invalid[0]!.focus();
+    return;
+  }
   const fingerprint = JSON.stringify([title.value, content.value, topic.value, article.value]);
   if (fingerprint !== submitted) {
     key = crypto.randomUUID();
     submitted = fingerprint;
   }
   submit.disabled = true;
+  for (const field of [...fields, article, topic]) field.disabled = true;
   status.textContent = edit ? '正在保存…' : '正在发布…';
   try {
     const id = await rpc<string>('save_post', {
@@ -138,5 +171,6 @@ form.addEventListener('submit', async (event) => {
   } catch (error) {
     status.textContent = (error as Error).message;
     submit.disabled = false;
+    for (const field of [...fields, article, topic]) field.disabled = false;
   }
 });

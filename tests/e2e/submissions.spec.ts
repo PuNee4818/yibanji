@@ -7,11 +7,14 @@ test('independent submissions and comfortable guest writing retain poetry, draft
 }, info) => {
   test.setTimeout(90000);
   await page.goto('/submissions/');
-  await expect(
-    page
-      .getByRole('navigation', { name: '主导航' })
-      .getByRole('link', { name: '投稿', exact: true }),
-  ).toHaveAttribute('aria-current', 'page');
+  const compact = await page.locator('[data-nav-open]').isVisible();
+  if (compact) await page.locator('[data-nav-open]').click();
+  const nav = page.getByRole('navigation', {
+    name: compact ? '移动端主导航' : '主导航',
+    exact: true,
+  });
+  await expect(nav.getByRole('link', { name: /^投稿/ })).toHaveAttribute('aria-current', 'page');
+  if (compact) await page.locator('[data-nav-close]').click();
   await expect(page.locator('#submission-filters [name=genre] option')).toHaveCount(17);
   await page.evaluate(() => {
     (document.activeElement as HTMLElement)?.blur();

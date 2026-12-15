@@ -137,7 +137,7 @@ document.addEventListener('growth-updated', (event) => {
     }
 });
 let activeLogin: string | undefined;
-supabase.auth.onAuthStateChange((event,session) => {
+supabase.auth.onAuthStateChange((event, session) => {
   const login = session?.user.last_sign_in_at;
   if (event === 'SIGNED_IN' && login && login !== activeLogin) {
     document.dispatchEvent(new Event('reader-signed-in'));
@@ -159,35 +159,39 @@ if (authForm) {
 const authModeInputs = authForm?.querySelectorAll<HTMLInputElement>('input[name="mode"]');
 function syncAuthMode() {
   if (!authForm) return;
-  const signup = authForm.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value === 'signup';
+  const signup =
+    authForm.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value === 'signup';
   const password = authForm.querySelector<HTMLInputElement>('input[name="password"]');
+  document.querySelector('[data-auth-heading]')!.textContent = signup ? '注册一班集' : '登录一班集';
+  authForm.querySelector<HTMLElement>('.auth-terms')!.hidden = !signup;
+  authForm.querySelector<HTMLButtonElement>('[data-auth-forgot]')!.hidden = signup;
+  document.querySelector('#auth-message')!.textContent = '';
   if (password) password.autocomplete = signup ? 'new-password' : 'current-password';
 }
 authModeInputs?.forEach((input) => input.addEventListener('change', syncAuthMode));
 syncAuthMode();
-authForm?.querySelector<HTMLButtonElement>('[data-auth-forgot]')?.addEventListener('click', async () => {
-  if (!authForm) return;
-  const emailInput = authForm.querySelector<HTMLInputElement>('input[name="email"]')!;
-  const message = document.querySelector('#auth-message')!;
-  const email = emailInput.value.trim();
-  if (!email) {
-    message.textContent = '先填写邮箱，再点“忘记密码”。';
-    emailInput.focus();
-    return;
-  }
-  message.textContent = '正在发送重设邮件…';
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: new URL('/auth/', location.origin).href,
+authForm
+  ?.querySelector<HTMLButtonElement>('[data-auth-forgot]')
+  ?.addEventListener('click', async () => {
+    if (!authForm) return;
+    const emailInput = authForm.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const message = document.querySelector('#auth-message')!;
+    const email = emailInput.value.trim();
+    if (!emailInput.reportValidity()) return;
+    message.textContent = '正在发送重设邮件…';
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: new URL('/auth/', location.origin).href,
+    });
+    message.textContent = error
+      ? friendlyError(error)
+      : '如果这个邮箱注册过，重设链接已经发出，请查收。';
   });
-  message.textContent = error
-    ? friendlyError(error)
-    : '如果这个邮箱注册过，重设链接已经发出，请查收。';
-});
 authForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = new FormData(authForm);
   const button = authForm.querySelector('button')!;
   button.disabled = true;
+  authModeInputs?.forEach((input) => (input.disabled = true));
   const email = String(data.get('email'));
   const password = String(data.get('password'));
   const message = document.querySelector('#auth-message')!;
@@ -215,5 +219,6 @@ authForm?.addEventListener('submit', async (event) => {
     message.textContent = '网络暂时不可用，请稍后再试。';
   } finally {
     button.disabled = false;
+    authModeInputs?.forEach((input) => (input.disabled = false));
   }
 });

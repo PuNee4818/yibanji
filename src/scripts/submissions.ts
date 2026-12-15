@@ -1,3 +1,4 @@
+import { setListQuery } from './list-navigation';
 import { rpc, getCurrentUser } from '../lib/supabase';
 import { appendBadges } from '../lib/badges';
 import { submissionUrl, type Submission } from '../lib/submissions';
@@ -28,35 +29,35 @@ function readUrl() {
   sortValue = ['popular', 'following'].includes(nextSort) ? nextSort : 'latest';
   short.checked = params.get('short') === '1';
 }
-function address() {
+function address(replace: boolean) {
   const params = new URLSearchParams();
   if (query.value.trim()) params.set('q', query.value.trim());
   if (genre.value) params.set('genre', genre.value);
   if (tag.value) params.set('tag', tag.value);
   if (sortValue !== 'latest') params.set('sort', sortValue);
   if (short.checked) params.set('short', '1');
-  history.replaceState(null, '', '/submissions/' + (params.size ? '?' + params : ''));
+  setListQuery(params, replace);
   reset.hidden = !params.size;
 }
-async function load(append = false) {
+let appliedQuery = '';
+async function load(append = false, restore = false) {
+  if (append && query.value.trim() !== appliedQuery) append = false;
+  appliedQuery = query.value.trim();
   if (append && busy) return;
   const request = ++version,
     next = append ? page + 1 : 0;
   busy = true;
   more.disabled = true;
   list.setAttribute('aria-busy', 'true');
-  address();
+  address(restore);
   document
     .querySelectorAll<HTMLButtonElement>('[data-feed-tab]')
     .forEach((button) =>
       button.setAttribute('aria-pressed', String(button.dataset.feedTab === sortValue)),
     );
   document.querySelector('#submission-feed-title')!.textContent =
-    sortValue === 'popular'
-      ? '近期热门'
-      : sortValue === 'following'
-        ? '关注的作者'
-        : '最新来稿';
+    sortValue === 'popular' ? '近期热门' : sortValue === 'following' ? '关注的作者' : '最新来稿';
+  state.removeAttribute('title');
   state.textContent = '正在加载作品…';
   if (!append) list.replaceChildren();
   try {
@@ -76,7 +77,7 @@ async function load(append = false) {
       return;
     }
     const rows = await rpc<Submission[]>('submission_feed', {
-      p_query: query.value.trim(),
+      p_query: appliedQuery,
       p_genre: genre.value,
       p_tag: tag.value,
       p_sort: sortValue,
@@ -104,7 +105,7 @@ async function load(append = false) {
       empty.append(
         following || filtered
           ? link('浏览全部作品 →', '/submissions/', 'btn btn--line btn--sm')
-          : link('写一篇文章 →', '/write/', 'btn btn--line btn--sm'),
+          : link('开始写作', '/write/', 'btn btn--line btn--sm'),
       );
       list.append(empty);
     }
@@ -113,7 +114,7 @@ async function load(append = false) {
       : '暂时没有更多作品';
   } catch (error) {
     if (request !== version) return;
-    console.error(error);
+    state.title = (error as Error).message;
     state.textContent = '作品暂时没有加载出来。';
     const retry = el('button', '重新加载', 'btn btn--line btn--sm feed-retry');
     retry.dataset.feedError = '';
@@ -135,16 +136,20 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   void load();
 });
+query.addEventListener('input', () => {
+  if (!query.value && appliedQuery) void load();
+});
 for (const input of [genre, tag, short]) input.addEventListener('change', () => void load());
 reset.addEventListener('click', () => {
   form.reset();
+  query.value = '';
   sortValue = 'latest';
   void load();
 });
 more.addEventListener('click', () => void load(true));
 window.addEventListener('popstate', () => {
   readUrl();
-  void load();
+  void load(false, true);
 });
 const random = document.querySelector<HTMLButtonElement>('[data-submission-random]')!;
 random.addEventListener('click', async () => {
@@ -160,14 +165,14 @@ random.addEventListener('click', async () => {
     if (rows[0]) location.href = submissionUrl(rows[0].id);
     else state.textContent = '当前筛选下没有作品，换个条件再试试。';
   } catch (error) {
-    console.error(error);
+    state.title = (error as Error).message;
     state.textContent = '暂时没能翻到一篇，稍后再试。';
   } finally {
     random.disabled = false;
   }
 });
 readUrl();
-void load();
+void load(false, true);
 
 document.querySelectorAll<HTMLButtonElement>('[data-feed-tab]').forEach((button) =>
   button.addEventListener('click', () => {
@@ -187,7 +192,11 @@ async function highlights() {
       const content = el('div', '', 'spotlight__body');
       const identity = el('div', '', 'spotlight__by');
       identity.append(
-        link(item.display_name, '/u/' + encodeURIComponent(item.username) + '/', 'spotlight__author'),
+        link(
+          item.display_name,
+          '/u/' + encodeURIComponent(item.username) + '/',
+          'spotlight__author',
+        ),
       );
       appendBadges(identity, item);
       const title = el('h3', '', 'spotlight__title');
@@ -200,22 +209,11 @@ async function highlights() {
         .filter(([count]) => Number(count) > 0)
         .map(([count, label]) => count + ' ' + label)
         .join(' · ');
-      content.append(
-        identity,
-        title,
-        el('p', item.summary, 'spotlight__excerpt'),
-        el('span', stats || '新发表', 'spotlight__stats'),
-      );
+      content.append(title, identity, el('span', stats || '新发表', 'spotlight__stats'));
       row.append(el('span', String(index + 1).padStart(2, '0'), 'spotlight__rank'), content);
       target.append(row);
     });
-    if (!data.popular.length)
-      target.append(
-        emptySubmissions(
-          '这里还空着，留给新作。',
-          '还没有公开作品。发表后，你的文章会出现在下方列表中。',
-        ),
-      );
+    target.closest('section')!.hidden = !data.popular.length;
     const topics = document.querySelector<HTMLElement>('[data-submission-topics-list]')!;
     for (const item of data.topics)
       topics.append(
@@ -227,7 +225,7 @@ async function highlights() {
     const panel = topics.closest<HTMLElement>('[data-submission-topics]');
     if (panel) panel.hidden = !data.topics.length;
   } catch {
-    target.replaceChildren(el('p', '推荐暂时没有加载出来，下面仍可浏览与搜索作品。', 'spotlight__error'));
+    target.replaceChildren(el('p', '推荐暂时无法加载。', 'spotlight__error'));
     const retry = el('button', '重新加载推荐', 'btn btn--line btn--sm spotlight__retry');
     retry.addEventListener('click', () => {
       retry.disabled = true;

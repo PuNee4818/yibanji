@@ -96,13 +96,16 @@ const destinations = [
       </a>
     </nav>
     <div class="nav-sheet__foot">
-      <a class="link" href="/me/">
+      <a class="link" href="/me/bookmarks/">
         我的书房
       </a>
       <a class="link" href="/community/guidelines/">
         社区规范
       </a>
-      <a class="link" href="/auth/">
+      <a class="link" href="/me/" data-auth-only hidden>
+        个人主页
+      </a>
+      <a class="link" href="/auth/" data-guest-only>
         登录 / 注册
       </a>
     </div>

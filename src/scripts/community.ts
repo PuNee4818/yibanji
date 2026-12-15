@@ -1,3 +1,4 @@
+import { plainClick, retryNotice, setListQuery } from './list-navigation';
 import { readingUrl } from '../lib/reading';
 import { supabase, rpc, getCurrentUser } from '../lib/supabase';
 import type { Discussion } from '../lib/discussion';
@@ -12,14 +13,15 @@ async function initializeCommunity() {
       document.querySelector<HTMLElement>('[data-community-stream]')!.dataset.communityStream!;
     const topicSelect = document.querySelector<HTMLSelectElement>('[data-feed-topic]');
     let topic = new URLSearchParams(location.search).get('topic') ?? '';
+    if (!topicSelect) topic = '';
     if (topicSelect) {
       topicSelect.value = topic;
       topic = topicSelect.value;
     }
-    function address() {
-      const params = new URLSearchParams({ tab });
-      if (topic) params.set('topic', topic);
-      return '?' + params;
+    function address(sort = tab, filter = topic) {
+      const params = new URLSearchParams({ tab: sort });
+      if (filter) params.set('topic', filter);
+      return params;
     }
     let tab = validTab(new URLSearchParams(location.search).get('tab'));
     let page = 0;
@@ -29,6 +31,7 @@ async function initializeCommunity() {
     const description = document.querySelector('[data-feed-description]')!;
     function selected() {
       document.querySelectorAll<HTMLAnchorElement>('[data-feed-tab]').forEach((a) => {
+        a.href = '?' + address(a.dataset.feedTab);
         if (a.dataset.feedTab === tab) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
       });
@@ -54,13 +57,19 @@ async function initializeCommunity() {
       const a = document.createElement('a');
       a.href =
         tab === 'latest' ? (stream === 'posts' ? '/community/new/' : '/catalog/') : '?tab=latest';
-      a.className = 'button';
+
       a.textContent =
         tab === 'latest'
           ? stream === 'posts'
             ? '发布第一篇帖子 →'
             : '挑一篇文章来读 →'
           : '看看最新内容 →';
+      if (topic) {
+        p.textContent = '“' + topic + '”下暂时没有符合条件的帖子。';
+        a.href = '?' + address(tab, '');
+        a.textContent = '查看全部话题 →';
+      }
+      a.className = 'btn btn--line btn--sm';
       box.append(p, a);
       return box;
     }
@@ -71,17 +80,25 @@ async function initializeCommunity() {
       loading = true;
       more.disabled = true;
       selected();
+      more.hidden = true;
       list!.querySelector('.error-state')?.remove();
+      if (!append && page === 0) {
+        const loader = document.createElement('div');
+        loader.className = 'skeleton';
+        list!.replaceChildren(loader);
+      }
+      list!.setAttribute('aria-busy', 'true');
       if (tab === 'following' && !user) {
         list!.replaceChildren();
         const p = document.createElement('p');
         p.className = 'empty-state';
         p.textContent = '登录后，看看你关注的书友最近聊了什么。';
         const a = document.createElement('a');
-        a.href = '/auth/?next=' + encodeURIComponent(location.pathname + '?tab=following');
+        a.href = '/auth/?next=' + encodeURIComponent(location.pathname + '?' + address());
         a.textContent = '登录查看 →';
         p.append(document.createElement('br'), a);
         list!.append(p);
+        list!.setAttribute('aria-busy', 'false');
         more.hidden = true;
         loading = false;
         more.disabled = false;
@@ -105,23 +122,36 @@ async function initializeCommunity() {
         if (!rows.length && !append) list!.append(empty());
         for (const row of rows) {
           if (list!.querySelector('#comment-' + CSS.escape(row.id))) continue;
-          list!.append(discussionCard(row, user?.id, () => refresh()));
+          const card = discussionCard(row, user?.id, () => refresh());
+          const kind = card.querySelector('.discussion-kind')!;
+          if (row.kind === 'post' && topicSelect) {
+            const tag = document.createElement('a');
+            tag.className = 'topic-link';
+            tag.textContent = row.topic || '闲谈';
+            tag.href = '?' + address(tab, tag.textContent);
+            tag.addEventListener('click', (event) => {
+              if (!plainClick(event)) return;
+              event.preventDefault();
+              topicSelect.value = tag.textContent!;
+              topicSelect.dispatchEvent(new Event('change'));
+              topicSelect.focus();
+            });
+            card.querySelector('.discussion-meta')!.append(tag);
+          }
+          kind.remove();
+          list!.append(card);
         }
+        description.textContent +=
+          ' 已显示 ' + list!.querySelectorAll('.discussion-card').length + ' 条。';
         more.hidden = groups[groups.length - 1]!.length < 20;
       } catch (error) {
         if (version !== request) return;
         list!.querySelector('.skeleton')?.remove();
-        const box = document.createElement('div');
-        box.className = 'error-state';
-        const p = document.createElement('p');
-        p.textContent = (error as Error).message;
-        const retry = document.createElement('button');
-        retry.textContent = '重新加载';
-        retry.addEventListener('click', () => void refresh(append));
-        box.append(p, retry);
-        list!.append(box);
+        description.textContent = '讨论加载失败';
+        list!.append(retryNotice((error as Error).message, () => void refresh(append)));
       } finally {
         if (version === request) {
+          list!.setAttribute('aria-busy', 'false');
           loading = false;
           more.disabled = false;
         }
@@ -129,16 +159,18 @@ async function initializeCommunity() {
     }
     document.querySelectorAll<HTMLAnchorElement>('[data-feed-tab]').forEach((a) =>
       a.addEventListener('click', (event) => {
+        if (!plainClick(event)) return;
         event.preventDefault();
         tab = validTab(a.dataset.feedTab ?? null);
         page = 0;
-        history.pushState(null, '', address());
+        setListQuery(address());
         void refresh();
       }),
     );
     window.addEventListener('popstate', () => {
       tab = validTab(new URLSearchParams(location.search).get('tab'));
       topic = new URLSearchParams(location.search).get('topic') ?? '';
+      if (!topicSelect) topic = '';
       if (topicSelect) {
         topicSelect.value = topic;
         topic = topicSelect.value;
@@ -150,7 +182,7 @@ async function initializeCommunity() {
     topicSelect?.addEventListener('change', () => {
       topic = topicSelect.value;
       page = 0;
-      history.pushState(null, '', address());
+      setListQuery(address());
       void refresh();
     });
     void refresh();
@@ -186,22 +218,22 @@ async function initializeCommunity() {
         ['讨论最多', most],
         ['鸡蛋横飞', data.eggs],
       ] as const) {
+        if (!rows.length) continue;
         const h = document.createElement('h2');
         h.textContent = label;
         highlights.append(h);
-        if (!rows.length) {
-          const p = document.createElement('p');
-          p.className = 'muted';
-          p.textContent = '本周暂无排行，去目录挑一篇读读吧。';
-          highlights.append(p);
-        }
+        const ranking = document.createElement('ol');
+        highlights.append(ranking);
         for (const row of rows) {
-          const p = document.createElement('p');
+          const p = document.createElement('li');
           const a = document.createElement('a');
           a.href = readingUrl(row.id);
           a.textContent = row.title;
+          const count = document.createElement('small');
+          count.textContent = 'eggs' in row ? row.eggs + ' 枚' : row.discussions + ' 条讨论';
+          a.append(count);
           p.append(a);
-          highlights.append(p);
+          ranking.append(p);
         }
       }
     } catch {
@@ -223,6 +255,12 @@ async function initializeCommunity() {
         .maybeSingle();
       if (!error && (!data || data.status !== 'visible')) {
         location.replace('/community/');
+        return;
+      }
+      if (error) {
+        document
+          .querySelector('[data-post-body]')!
+          .replaceChildren(retryNotice('帖子暂时无法加载。', () => void render()));
         return;
       }
       if (data) {

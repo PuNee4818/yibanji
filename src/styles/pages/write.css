@@ -35,7 +35,7 @@
     flex: 1;
     min-width: 0;
     text-align: center;
-    font-size: var(--fs-label);
+    font-size: var(--fs-xs);
     letter-spacing: 0.03em;
     color: var(--ink-3);
   }
@@ -47,6 +47,7 @@
   }
 
   .writing-bar__actions .link-btn {
+    min-height: 36px;
     border-bottom: 0;
     font-size: var(--fs-xs);
     color: var(--ink-2);
@@ -202,6 +203,8 @@
   .writing-sidebar {
     position: sticky;
     top: calc(var(--header-h) + 58px + 22px);
+    max-height: calc(100dvh - var(--header-h) - 100px);
+    overflow-y: auto;
     display: grid;
     gap: 20px;
     align-content: start;
@@ -322,14 +325,12 @@
 
   /* —— 专注：只留下纸 —— */
   body.writing-focus .site-header {
-    transform: translateY(-100%);
+    display: none;
   }
 
   body.writing-focus .writing-bar {
     top: 0;
-    background: transparent;
-    border-bottom-color: transparent;
-    backdrop-filter: none;
+    background: var(--bg);
   }
 
   body.writing-focus .writing-layout {
@@ -355,6 +356,8 @@
     }
     .writing-sidebar {
       position: static;
+      max-height: none;
+      overflow: visible;
     }
   }
 

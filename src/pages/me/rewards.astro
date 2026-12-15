@@ -1,4 +1,5 @@
 ---
+import Study from '../../components/Study.astro';
 import BadgeManager from '../../components/BadgeManager.astro';
 import WritingRewards from '../../components/WritingRewards.astro';
 import LevelGallery from '../../components/LevelGallery.astro';
@@ -6,34 +7,29 @@ import Layout from '../../layouts/Layout.astro';
 ---
 
 <Layout title="奖励与任务">
-  <div class="narrow-page">
-    <header class="page-head account-head">
-      <div class="page-head__meta">
-        <span class="label">我的书房</span>
-        <span class="label">奖励与任务</span>
+  <Study>
+    <nav class="list-toolbar" aria-label="奖励分区">
+      <div class="list-options">
+        <a href="#tasks" data-auth-only hidden>
+          本日与本周
+        </a>
+        <a href="#ledger" data-auth-only hidden>
+          收支记录
+        </a>
+        <a href="#badges">我的徽标</a>
+        <a href="#levels">等级一览</a>
+        <a href="#writing-rewards">创作奖励</a>
       </div>
-      <h1>一点一滴，积成墨迹</h1>
-      <p class="lede">
-        发表作品、签到、完成阅读与交流任务，都有机会获得墨迹。积攒墨迹，可以提升等级。
-      </p>
-    </header>
-
-    <section class="badge-entry" id="badges">
-      <div>
-        <h2>我的徽标</h2>
-        <p>选出至多三枚，展示在主页和公开署名旁。</p>
-      </div>
-      <button type="button" class="btn btn--line btn--sm" data-manage-badges>
-        <span data-guest-only>试戴徽标</span>
-        <span data-auth-only hidden>
-          管理徽标
-        </span>
+      <button
+        type="button"
+        class="btn btn--primary btn--sm"
+        data-auth-only
+        hidden
+        data-open-checkin
+      >
+        每日签到
       </button>
-    </section>
-    <BadgeManager />
-    <LevelGallery />
-    <WritingRewards />
-
+    </nav>
     <p class="account-status" data-guest-only>
       <a class="action action--sm" href="/auth/?next=/me/rewards/">
         登录后查看奖励与任务
@@ -47,16 +43,12 @@ import Layout from '../../layouts/Layout.astro';
       <div id="reward-summary" class="reward-summary" aria-live="polite">
         正在加载墨迹记录…
       </div>
-      <div class="reward-actions">
-        <button type="button" class="btn btn--primary btn--sm" data-open-checkin>
-          每日签到
-        </button>
-      </div>
+
       <p class="reward-note">
         以北京时间零点划分每日。每周一开始新的任务；达成条件后奖励自动入账。连续签到每七天循环一轮，断签后从第一档重新开始。
       </p>
 
-      <section class="reward-section">
+      <section class="reward-section" id="tasks">
         <h2>今日任务</h2>
         <p class="reward-note">
           有效阅读需前台停留至少 30 秒并读过 30%。有效讨论至少 8
@@ -70,7 +62,7 @@ import Layout from '../../layouts/Layout.astro';
         <div id="weekly-tasks" class="task-grid"></div>
       </section>
 
-      <section class="reward-section">
+      <section class="reward-section" id="ledger">
         <div class="section-bar">
           <span class="label">记录</span>
           <h2 class="section-bar__title">收支</h2>
@@ -91,7 +83,24 @@ import Layout from '../../layouts/Layout.astro';
         </button>
       </section>
     </div>
-  </div>
+    <section class="badge-entry" id="badges">
+      <div>
+        <h2>我的徽标</h2>
+        <p>选出至多三枚，展示在主页和公开署名旁。</p>
+      </div>
+      <button type="button" class="btn btn--line btn--sm" data-manage-badges>
+        <span data-guest-only>试戴徽标</span>
+        <span data-auth-only hidden>
+          管理徽标
+        </span>
+      </button>
+    </section>
+    <BadgeManager />
+    <div id="levels">
+      <LevelGallery />
+    </div>
+    <WritingRewards />
+  </Study>
   <script>
     import '../../scripts/rewards';
   </script>

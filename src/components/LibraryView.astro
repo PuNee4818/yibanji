@@ -1,0 +1,34 @@
+---
+import SubmissionLibrary from './SubmissionLibrary.astro';
+interface Props {
+  kind: 'history' | 'bookmarks';
+}
+const { kind } = Astro.props;
+---
+
+<nav class="seg seg--line account-tabs" aria-label="作品来源">
+  <button type="button" data-source-filter="all" aria-pressed="true">
+    全部
+  </button>
+  <button type="button" data-source-filter="works" aria-pressed="false">
+    文集作品
+  </button>
+  <button type="button" data-source-filter="submissions" aria-pressed="false">
+    投稿作品
+  </button>
+</nav>
+<section id="collection" class="library-group" aria-label="文集作品">
+  <div class="library-heading">
+    <h2>
+      文集作品 <span data-book-count></span>
+    </h2>
+    <a class="link-btn" href="/catalog/">
+      浏览目录 →
+    </a>
+  </div>
+  <slot />
+</section>
+<SubmissionLibrary {kind} />
+<script>
+  import '../scripts/library';
+</script>

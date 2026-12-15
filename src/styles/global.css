@@ -7,6 +7,7 @@
 @import './core/motion.css' layer(motion);
 
 @import './ui/badges.css' layer(components);
+@import './ui/workspace.css' layer(components);
 @import './ui/button.css' layer(components);
 @import './ui/field.css' layer(components);
 @import './ui/tabs.css' layer(components);

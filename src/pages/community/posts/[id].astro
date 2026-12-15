@@ -1,28 +1,32 @@
 ---
+import { articleById } from '../../../lib/book';
+import { readingUrl } from '../../../lib/reading';
 import Layout from '../../../layouts/Layout.astro';
 import Discussion from '../../../components/Discussion.astro';
 import { supabase } from '../../../lib/supabase';
 export const prerender = false;
-const { data: post } = await supabase
+const { data: post, error } = await supabase
   .from('community_posts')
   .select('*')
   .eq('id', Astro.params.id ?? '')
   .eq('status', 'visible')
   .maybeSingle();
-if (!post) Astro.response.status = 404;
+if (error) Astro.response.status = 503;
+else if (!post) Astro.response.status = 404;
 ---
 
 <Layout title={post?.title || '书友帖子'}>
   {post ? (
     <div class="narrow-page post-page" data-post-id={post.id}>
-      <nav class="reader-breadcrumb" aria-label="当前位置">
+      <nav class="list-options" aria-label="当前位置">
         <a href="/community/">社区</a>
         <span aria-hidden="true">/</span>
-        <span>帖子</span>
+        <a href={'/community/?topic=' + encodeURIComponent(post.topic || '闲谈')}>
+          {post.topic || '闲谈'}
+        </a>
       </nav>
 
       <header class="post-page__head">
-        <p class="label">书友帖子</p>
         <h1 data-post-title>{post.title || '书友帖子'}</h1>
       </header>
 
@@ -31,9 +35,9 @@ if (!post) Astro.response.status = 404;
       </div>
 
       {post.article_id && (
-        <a class="post-page__reference" href={`/articles/${post.article_id}/`}>
+        <a class="post-page__reference" href={readingUrl(post.article_id)}>
           <span class="label">引用的作品</span>
-          <span>阅读全文</span>
+          <span>{articleById.get(post.article_id)?.title ?? '阅读全文'}</span>
           <span aria-hidden="true">→</span>
         </a>
       )}
@@ -46,7 +50,9 @@ if (!post) Astro.response.status = 404;
         </a>
         <a class="action action--sm" href="/community/new/">
           写一篇帖子
-          <span class="action__arrow" aria-hidden="true">→</span>
+          <span class="action__arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
     </div>
@@ -54,10 +60,18 @@ if (!post) Astro.response.status = 404;
     <section class="missing-page">
       <p class="label">社区</p>
       <h1>这篇帖子暂时无法查看</h1>
-      <p>它可能已被作者删除，或转入仅自己可见。</p>
+      {error ? (
+        <a class="btn btn--primary" href={Astro.url.pathname}>
+          重新加载
+        </a>
+      ) : (
+        <p>它可能已被作者删除，或转入仅自己可见。</p>
+      )}
       <a class="btn btn--line" href="/community/">
         回到社区
-        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="btn__arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </section>
   )}

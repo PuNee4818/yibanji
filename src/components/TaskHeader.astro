@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  hint?: string;
+}
+const { title, hint } = Astro.props;
+---
+
+<header class="task-head">
+  <div>
+    <h1>
+      <slot name="title">{title}</slot>
+    </h1>
+    {hint && <p>{hint}</p>}
+  </div>
+  {Astro.slots.has('default') && (
+    <div class="task-actions">
+      <slot />
+    </div>
+  )}
+</header>

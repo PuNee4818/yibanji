@@ -1,7 +1,52 @@
 /* 书房与个人主页：一条细线，几行字，不铺卡片。 */
 
-.account-head h1 {
-  font-size: clamp(2.5rem, 5.4vw, 3.9rem);
+.study-main .list-options a {
+  padding-block: 6px;
+}
+.study-main .list-options a:hover {
+  color: var(--accent-ink);
+}
+
+.settings-page {
+  display: grid;
+  gap: 24px;
+}
+.settings-page .settings__row {
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.settings-page .settings__label {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+.settings-page .seg--mini button {
+  min-width: 46px;
+  min-height: 34px;
+  font-size: var(--fs-xs);
+}
+.settings-page .settings__reset {
+  font-size: var(--fs-xs);
+  min-height: 32px;
+}
+.sample-page {
+  grid-row: 1;
+  background: var(--surface);
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+}
+.sample-page h2 {
+  font: 500 var(--fs-xs)/1.5 var(--sans);
+  color: var(--ink-3);
+}
+.sample-page .prose {
+  display: flow-root;
+}
+.sample-page .opening-paragraph {
+  margin-bottom: 0;
 }
 
 .account-tabs {
@@ -21,10 +66,6 @@
 
 .account-more {
   margin-top: 22px;
-}
-
-.settings-profile-link {
-  margin-top: 30px;
 }
 
 /* —— 创作列表 —— */
@@ -141,12 +182,12 @@
 /* —— 登录 —— */
 .auth-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-  gap: clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
-  width: min(100% - var(--gutter) * 2, 1040px);
+  width: min(100% - var(--gutter) * 2, 460px);
   margin-inline: auto;
-  padding-block: clamp(48px, 8vw, 104px);
+  padding-block: clamp(24px, 5vw, 64px);
 }
 
 .auth-intro {
@@ -156,7 +197,7 @@
 }
 
 .auth-intro h1 {
-  font-size: clamp(2.7rem, 4.6vw, 3.9rem);
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
 }
@@ -168,11 +209,8 @@
   color: var(--ink-3);
 }
 
-.auth-hint {
-  color: var(--ink-3);
-}
-
 .auth-card {
+  border-radius: var(--r-2);
   padding: clamp(22px, 3vw, 34px);
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -210,6 +248,9 @@
   pointer-events: none;
 }
 
+.auth-tabs label:has(input:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+}
 .auth-tabs label:has(input:checked) {
   background: var(--surface);
   color: var(--ink);
@@ -268,6 +309,14 @@
 }
 
 /* —— 消息 —— */
+.inbox-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.inbox-filter .select-wrap::after {
+  right: 6px;
+}
 .notification-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -277,22 +326,16 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.notification-card:first-child {
-  border-top: 1px solid var(--rule);
+.notification-card[data-unread='true'] a {
+  font-weight: 600;
 }
-
-.notification-card[data-unread='true'] a::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: middle;
+.notification-card [data-flag] {
+  color: var(--accent-ink);
+  margin-right: 10px;
+  font-weight: 600;
 }
-
 .notification-card a {
+  overflow-wrap: anywhere;
   font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--ink);
@@ -305,36 +348,20 @@
 
 .notification-card small {
   grid-column: 1;
-  font-size: var(--fs-label);
+  font-size: var(--fs-xs);
   color: var(--ink-3);
 }
 
 .notification-card button {
+  min-height: 40px;
   grid-row: 1 / span 2;
   grid-column: 2;
-  font-size: var(--fs-label);
+  font-size: var(--fs-xs);
   color: var(--ink-3);
 }
 
 .notification-card button:hover {
   color: var(--accent-ink);
-}
-
-.notification-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--rule);
-}
-
-@media (max-width: 900px) {
-  .auth-shell {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
 }
 
 @media (max-width: 620px) {
